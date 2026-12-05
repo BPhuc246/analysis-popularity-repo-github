@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 
 PROJECT_ROOT = Path(__file__).resolve().parent
-RAW_FILENAME = "01_github_repos_chua_chuan_hoa_raw.csv"
+RAW_FILENAME = "github_repos_chua_chuan_hoa_raw.csv"
 NORMALIZED_FILENAMES = {
     "Scale": "scale_github_repos_binned.csv",
     "Z-Score": "zscore_github_repos_binned.csv",

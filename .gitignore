@@ -20,6 +20,8 @@ data/processed/*
 !data/processed/.gitkeep
 !data/README.md
 
+analysis/results/*.csv
+
 # OS
 .DS_Store
 Thumbs.db

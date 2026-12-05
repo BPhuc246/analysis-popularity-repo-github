@@ -5,7 +5,7 @@ Run:
 
 Optional:
     set GITHUB_REPO_DATA_DIR to the folder containing the CSV files.
-    Required raw file prefix: 01_github_repos_chua_chuan_hoa_raw
+    Required raw file prefix: github_repos_chua_chuan_hoa_raw
 """
 from __future__ import annotations
 
@@ -31,7 +31,7 @@ st.set_page_config(
 )
 
 ROOT = Path(__file__).resolve().parent
-RAW_PREFIX = "01_github_repos_chua_chuan_hoa_raw"
+RAW_PREFIX = "github_repos_chua_chuan_hoa_raw"
 NORMALIZED_PREFIXES = {
     "Min-Max": "minmax_github_repos_binned",
     "Scale": "scale_github_repos_binned",

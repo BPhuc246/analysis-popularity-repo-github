@@ -1,0 +1,110 @@
+{
+  "model_name": "Random Forest",
+  "dataset_version": "minmax",
+  "features": [
+    "repo_age_days",
+    "days_since_push",
+    "log_description_length",
+    "log_readme_length",
+    "num_topics",
+    "num_languages",
+    "log_open_issues",
+    "log_size_kb",
+    "has_issues",
+    "has_wiki",
+    "primary_language",
+    "license_key",
+    "default_branch"
+  ],
+  "thresholds": [
+    0.33586111111111105,
+    0.6374722222222222
+  ],
+  "best_params": {
+    "model__max_depth": 16,
+    "model__min_samples_leaf": 5
+  },
+  "test_metrics": {
+    "r2": 0.2983035804123174,
+    "mse": 0.051166270866606745,
+    "rmse": 0.22619962614161576,
+    "mae": 0.18586578676590412
+  },
+  "top_features": [
+    {
+      "feature": "log_open_issues",
+      "importance": 0.41570247779589325
+    },
+    {
+      "feature": "repo_age_days",
+      "importance": 0.13947928379012686
+    },
+    {
+      "feature": "days_since_push",
+      "importance": 0.025257757821253245
+    },
+    {
+      "feature": "primary_language",
+      "importance": 0.01750011335896092
+    },
+    {
+      "feature": "log_size_kb",
+      "importance": 0.015271066680316114
+    },
+    {
+      "feature": "num_topics",
+      "importance": 0.009792977751565424
+    },
+    {
+      "feature": "license_key",
+      "importance": 0.008144736417720677
+    },
+    {
+      "feature": "log_description_length",
+      "importance": 0.004098344269348719
+    },
+    {
+      "feature": "num_languages",
+      "importance": 0.003176547965564125
+    },
+    {
+      "feature": "has_issues",
+      "importance": 0.0009587631899037996
+    },
+    {
+      "feature": "log_readme_length",
+      "importance": 6.765997155211423e-06
+    },
+    {
+      "feature": "has_wiki",
+      "importance": -4.861796215275271e-05
+    },
+    {
+      "feature": "default_branch",
+      "importance": -0.000571821966122854
+    }
+  ],
+  "target": {
+    "name": "popularity_score",
+    "definition": "(StarPercentile + ForkPercentile) / 2, tính trên dataset raw",
+    "excluded_from_features": [
+      "star_count",
+      "forks_count",
+      "repo_id",
+      "owner",
+      "repo_name",
+      "full_name"
+    ]
+  },
+  "python_version": "3.14.6",
+  "library_versions": {
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "matplotlib": "3.11.2",
+    "streamlit": "1.68.0"
+  },
+  "random_state": 42,
+  "created_at": "2026-12-05T06:22:39+00:00"
+}
