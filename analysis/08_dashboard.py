@@ -1,0 +1,263 @@
+"""Giai đoạn 7 – Dashboard (Deliverable D7, D8).
+
+Hai chế độ trong cùng một file:
+1) Chạy thường: `python analysis/08_dashboard.py`
+   - Sinh outputs/figures/dashboard_static.png (KPI và 9 biểu đồ).
+   - Sinh outputs/reports/rq_answers.md: trả lời RQ1–RQ6 từ các bảng đã tính.
+2) Chạy Streamlit: `streamlit run analysis/08_dashboard.py`
+   - Bộ lọc: bản dữ liệu (raw / minmax / scale / zscore), ngôn ngữ, giấy phép, năm tạo, Wiki, Issues.
+   - Mỗi biểu đồ kèm câu hỏi, cách đọc, nhận xét tính từ dữ liệu đang lọc, giới hạn và syntax.
+"""
+import importlib
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+import pandas as pd  # noqa: E402
+
+import config as cfg  # noqa: E402
+from utils.data_io import read_analysis, read_processed, save_figure, save_text  # noqa: E402
+from utils.logger import get_logger  # noqa: E402
+
+chart_mod = importlib.import_module("05_visualization_25_charts")
+CHARTS = chart_mod.CHARTS
+OTHER = "Khác (nhóm hiếm)"
+VERSION_COLS = ["star_count", "forks_count", "open_issues_count", "size_kb"]
+STATIC_CHARTS = [1, 3, 5, 7, 11, 15, 17, 20, 21]
+
+log = get_logger("08_dashboard")
+
+
+def in_streamlit() -> bool:
+    try:
+        from streamlit.runtime.scriptrunner import get_script_run_ctx
+        return get_script_run_ctx() is not None
+    except Exception:
+        return False
+
+
+# ------------------------- Dữ liệu và KPI -------------------------
+def kpis(df: pd.DataFrame) -> dict:
+    return {
+        "Tổng repo": f"{len(df):,}",
+        "Median stars": f"{df['star_count'].median():,.0f}",
+        "Median forks": f"{df['forks_count'].median():,.0f}",
+        "% có Wiki": f"{100 * df['has_wiki'].astype(float).mean():.1f}%",
+        "% có Issues": f"{100 * df['has_issues'].astype(float).mean():.1f}%",
+        "% có README": f"{100 * df['has_readme'].astype(float).mean():.1f}%",
+        "Số ngôn ngữ": f"{df['primary_language'].nunique():,}",
+    }
+
+
+def version_view(df: pd.DataFrame, version: str) -> pd.DataFrame:
+    """Thay các cột số bằng giá trị của bản chuẩn hóa đã chọn (ghép theo repo_id). raw giữ nguyên."""
+    if version == "raw":
+        return df
+    proc = read_processed(version).drop_duplicates(cfg.ID_COL, keep="first")  # tránh nhân đôi hàng khi ghép
+    cols = [c for c in VERSION_COLS if c in proc.columns]
+    p = proc[[cfg.ID_COL, *cols]].rename(columns={c: f"{c}__{version}" for c in cols})
+    out = df.merge(p, on=cfg.ID_COL, how="inner")
+    for c in cols:
+        out[c] = pd.to_numeric(out[f"{c}__{version}"], errors="coerce")
+    return out.drop(columns=[f"{c}__{version}" for c in cols])
+
+
+# ------------------------- Chế độ tĩnh -------------------------
+def static_dashboard(df: pd.DataFrame) -> None:
+    fig = plt.figure(figsize=(18, 14))
+    kp = kpis(df)
+    fig.text(0.02, 0.965, "GitHub Repository Popularity – Dashboard", fontsize=18, fontweight="bold")
+    fig.text(0.02, 0.935, "   |   ".join(f"{k}: {v}" for k, v in kp.items()), fontsize=10, color="dimgray")
+    gs = fig.add_gridspec(3, 3, top=0.90, bottom=0.04, hspace=0.55, wspace=0.28)
+    for i, n in enumerate(STATIC_CHARTS):
+        spec = next(c for c in CHARTS if c["n"] == n)
+        ax = fig.add_subplot(gs[i // 3, i % 3])
+        spec["fn"](df, ax)
+        ax.set_title(f"{n:02d}. {ax.get_title()}", fontsize=10)
+    save_figure(fig, "dashboard_static.png")
+    log.info("Đã lưu dashboard_static.png")
+
+
+def rq_answers(df: pd.DataFrame) -> None:
+    desc = pd.read_csv(cfg.TABLE_DIR / "descriptive_stats.csv").set_index("variable")
+    pairs = pd.read_csv(cfg.TABLE_DIR / "correlation_pairs.csv")
+    anova = pd.read_csv(cfg.TABLE_DIR / "anova_results.csv")
+    clusters = pd.read_csv(cfg.TABLE_DIR / "cluster_profile.csv") if (cfg.TABLE_DIR / "cluster_profile.csv").exists() else None
+    years = df["created_year"].dropna().astype(int).value_counts().sort_index()
+    s = df["star_count"].dropna()
+    lines = ["# Trả lời các câu hỏi nghiên cứu RQ1–RQ6 (tự sinh từ kết quả tính toán)", "",
+             "Lưu ý: dữ liệu là snapshot tại collected_at; không suy ra tăng trưởng stars/forks theo thời gian; "
+             "tương quan và khác biệt nhóm không chứng minh nhân quả.", ""]
+
+    r = desc.loc["star_count"]
+    lines += ["## RQ1. Phân phối stars/forks lệch ra sao? Có ngoại lệ lớn?", "",
+              f"- Median stars = {r['median']:,.0f}, mean = {r['mean']:,.1f}; mean lớn hơn median {r['mean_minus_median']:,.1f} stars.",
+              f"- Skewness = {r['skewness']:.2f}; excess kurtosis = {r['excess_kurtosis_fisher']:.2f}: phân phối lệch phải mạnh.",
+              f"- {r['outlier_pct_iqr']:.2f}% repo nằm ngoài hàng rào IQR (chỉ đánh dấu, không loại bỏ).",
+              f"- {100 * (s == 0).mean():.1f}% repo có 0 stars; {100 * (s > 1000).mean():.2f}% có hơn 1 000 stars.", ""]
+
+    lines += ["## RQ2. Thuộc tính số nào liên hệ với stars/forks?", ""]
+    lg = pairs[(pairs["scale"] == "log1p") & (pairs["x"] == "star_count")]
+    for _, p in lg.iterrows():
+        lines.append(f"- stars ~ {p['y']} (log1p, n={p['n']:,}): Spearman ρ = {p['spearman_rho']:.3f} "
+                     f"({p['strength_spearman']}), p_Holm = {p['spearman_p_holm']:.2g}.")
+    lines += ["", "Tương quan là quan hệ thống kê, không phải nhân quả.", ""]
+
+    lines += ["## RQ3. Ngôn ngữ, giấy phép, Wiki, Issues có khác biệt về độ phổ biến không?", ""]
+    for _, a in anova[anova["dependent"] == "log_stars"].iterrows():
+        verdict = "có khác biệt sau hiệu chỉnh Holm" if a["significant_after_holm"] else "chưa đủ bằng chứng"
+        extra = " (cohort phản ánh chủ yếu tuổi repo, không phải hiệu quả của năm tạo)" if a["factor"] == "created_year" else ""
+        lines.append(f"- {a['factor']} (k = {a['k_groups']}, n = {a['n_total']:,}): {verdict}; "
+                     f"p_Holm = {a['p_primary_holm']:.2g}; η² = {a['eta_squared']:.4f}{extra}.")
+    lines += ["", "η² nhỏ nghĩa là nhóm giải thích phần rất nhỏ sự biến thiên stars, dù p-value có thể nhỏ.", ""]
+
+    lines += ["## RQ4. Một repo nằm ở đâu so với toàn tập?", ""]
+    for thr in (10, 100, 1000, 10000):
+        if (s >= thr).any():
+            lines.append(f"- Repo có ≥ {thr:,} stars nằm ở khoảng {100 - 100 * (s < thr).mean():.2f} phần trăm cao nhất của tập.")
+    lines += [f"- Median stars = {s.median():,.0f} ứng với percentile 50.", ""]
+
+    lines += ["## RQ5. Cơ cấu repo theo năm tạo và ngôn ngữ thay đổi thế nào?", ""]
+    if not years.empty:
+        lines.append(f"- Năm có nhiều repo nhất: {years.idxmax()} ({years.max():,} repo); năm cuối trong dữ liệu: "
+                     f"{years.index[-1]} ({years.iloc[-1]:,} repo, có thể chưa đủ).")
+        d = df.dropna(subset=["created_year"]).copy()
+        d["created_year"] = d["created_year"].astype(int)
+        mid = int(np.median(d["created_year"]))
+        top_lang = df["language_group"].value_counts().drop(OTHER, errors="ignore").index[0]
+        early = d[d["created_year"] <= mid]["language_group"].eq(top_lang).mean() * 100
+        late = d[d["created_year"] > mid]["language_group"].eq(top_lang).mean() * 100
+        lines.append(f"- Ngôn ngữ đứng đầu {top_lang}: chiếm {early:.1f}% repo tạo đến {mid} và {late:.1f}% repo tạo sau {mid}.")
+    lines += ["- Đây là cohort theo năm tạo của repo còn tồn tại; không phải lịch sử tăng trưởng.", ""]
+
+    lines += ["## RQ6. Các nhóm repo có đặc trưng nào giống nhau?", ""]
+    if clusters is not None and not clusters.empty:
+        big = clusters.loc[clusters["repo_count"].idxmax()]
+        hi = clusters.loc[clusters["median_stars_(không dùng để cụm)"].idxmax()]
+        lines.append(f"- K-Means tạo {len(clusters)} cụm (đặc trưng không gồm stars/forks).")
+        lines.append(f"- Cụm lớn nhất: cụm {int(big['cluster_id'])} chiếm {big['share_pct']:.1f}% repo.")
+        lines.append(f"- Cụm có median stars cao nhất: cụm {int(hi['cluster_id'])} (median = "
+                     f"{hi['median_stars_(không dùng để cụm)']:,.0f}); đây là mô tả hậu kiểm, chưa đặt tên cụm.")
+    else:
+        lines.append("- Chưa có kết quả cluster_profile.csv; chạy 06_group_analysis.py trước.")
+    lines += ["", "## Giới hạn tổng quát", "",
+              "- Một snapshot; không có lịch sử stars.",
+              "- Dữ liệu có thể có repo đã bị xóa hoặc chuyển quyền riêng tư tại thời điểm thu thập.",
+              "- Kết luận chỉ đúng với mẫu này."]
+    save_text("\n".join(lines) + "\n", "rq_answers.md")
+    log.info("Đã ghi rq_answers.md")
+
+
+# ------------------------- Streamlit -------------------------
+def run_streamlit() -> None:
+    import streamlit as st
+
+    st.set_page_config(page_title="GitHub Repository Popularity – Dashboard", layout="wide")
+
+    @st.cache_data(show_spinner=False)
+    def load():
+        return read_analysis()
+
+    base = load()
+    st.title("GitHub Repository Popularity – Dashboard EDA")
+    st.caption("Mỗi biểu đồ kèm câu hỏi, cách đọc, nhận xét tính từ dữ liệu đang lọc, giới hạn và syntax.")
+
+    with st.sidebar:
+        st.header("Bộ lọc")
+        version = st.selectbox("Bản dữ liệu", ["raw", "minmax", "scale", "zscore"],
+                               help="raw là số thật. Các bản chuẩn hóa chỉ dùng để so thang đo, không diễn giải như stars thật.")
+        langs = sorted(base["language_group"].dropna().unique())
+        sel_langs = st.multiselect("Ngôn ngữ chính (nhóm)", langs, default=langs)
+        lics = sorted(base["license_group"].dropna().unique())
+        sel_lics = st.multiselect("Giấy phép (nhóm)", lics, default=lics)
+        years = base["created_year"].dropna().astype(int)
+        y0, y1 = int(years.min()), int(years.max())
+        yr = st.slider("Năm tạo repo", y0, y1, (y0, y1))
+        wiki = st.selectbox("Có Wiki", ["Tất cả", "Có", "Không"])
+        issues = st.selectbox("Có Issues", ["Tất cả", "Có", "Không"])
+
+    d = base[base["language_group"].isin(sel_langs) & base["license_group"].isin(sel_lics)]
+    d = d[d["created_year"].between(yr[0], yr[1]) | d["created_year"].isna()]
+    if wiki != "Tất cả":
+        d = d[d["has_wiki"].astype(float) == (1.0 if wiki == "Có" else 0.0)]
+    if issues != "Tất cả":
+        d = d[d["has_issues"].astype(float) == (1.0 if issues == "Có" else 0.0)]
+    if version != "raw":
+        d = version_view(d, version)
+        st.warning(f"Đang xem bản '{version}': các cột số là giá trị chuẩn hóa, KHÔNG phải số stars/forks thật.")
+    st.write(f"Số repo sau khi lọc: **{len(d):,}** / {len(base):,}")
+    if d.empty:
+        st.error("Không có repo nào khớp bộ lọc. Hãy nới bộ lọc.")
+        return
+
+    tabs = st.tabs(["Tổng quan", "Độ phân bố–độ trải", "Tương quan", "So sánh",
+                    "So sánh với tổng thể", "Tiến triển", "Gom nhóm & ANOVA", "Kết luận"])
+    with tabs[0]:
+        c1, c2, c3, c4 = st.columns(4)
+        for col, (k, v) in zip([c1, c2, c3, c4], list(kpis(d).items())[:4]):
+            col.metric(k, v)
+        c1, c2, c3 = st.columns(3)
+        for col, (k, v) in zip([c1, c2, c3], list(kpis(d).items())[4:]):
+            col.metric(k, v)
+        st.subheader("Thiếu dữ liệu theo cột (toàn bộ dữ liệu gốc)")
+        miss = pd.read_csv(cfg.TABLE_DIR / "missing_report.csv") if (cfg.TABLE_DIR / "missing_report.csv").exists() else None
+        if miss is not None:
+            st.dataframe(miss.sort_values("missing_pct", ascending=False), hide_index=True)
+
+    families = {"Độ phân bố–độ trải": tabs[1], "Tương quan": tabs[2], "So sánh": tabs[3],
+                "So sánh với tổng thể": tabs[4], "Tiến triển": tabs[5]}
+    for fam, tab in families.items():
+        with tab:
+            for spec in [c for c in CHARTS if c["family"] == fam]:
+                st.subheader(f"{spec['n']:02d}. {spec['name']}")
+                st.markdown(f"**Câu hỏi:** {spec['question']}  \n**Dữ liệu:** {spec['data']}  \n"
+                            f"**Cách đọc:** {spec['reading']}")
+                if spec["kind"] == "fig":
+                    fig = plt.figure(figsize=(7.5, 7.5))
+                    facts = spec["fn"](d, fig)
+                else:
+                    fig, ax = plt.subplots(figsize=(9.5, 5.5))
+                    facts = spec["fn"](d, ax)
+                st.pyplot(fig, clear_figure=True)
+                plt.close("all")
+                st.markdown("**Nhận xét (từ dữ liệu đang lọc):**")
+                for f_ in facts:
+                    st.markdown(f"- {f_}")
+                st.markdown(f"**Giới hạn:** {spec['limits']}")
+                with st.expander("Syntax Matplotlib"):
+                    st.code(spec["syntax"], language="python")
+
+    with tabs[6]:
+        st.subheader("ANOVA (kết quả chạy trên toàn bộ dữ liệu, không theo bộ lọc)")
+        ap = cfg.TABLE_DIR / "anova_results.csv"
+        if ap.exists():
+            st.dataframe(pd.read_csv(ap), hide_index=True)
+        st.subheader("Bảng gom nhóm")
+        gp = cfg.TABLE_DIR / "groupby_summary.csv"
+        if gp.exists():
+            st.dataframe(pd.read_csv(gp), hide_index=True)
+        st.subheader("Hồ sơ cụm K-Means (mô tả, không đặt tên)")
+        cp = cfg.TABLE_DIR / "cluster_profile.csv"
+        if cp.exists():
+            st.dataframe(pd.read_csv(cp), hide_index=True)
+    with tabs[7]:
+        rq = cfg.REPORT_DIR / "rq_answers.md"
+        st.markdown(rq.read_text(encoding="utf-8") if rq.exists() else "Chưa có rq_answers.md; chạy 08_dashboard.py.")
+
+
+def main() -> None:
+    if in_streamlit():
+        run_streamlit()
+        return
+    df = read_analysis()
+    log.info("Số repo: %d", len(df))
+    static_dashboard(df)
+    rq_answers(df)
+    log.info("Hoàn tất 08_dashboard")
+
+
+if __name__ == "__main__":
+    main()

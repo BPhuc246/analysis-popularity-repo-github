@@ -1,7 +1,7 @@
 # GitHub Repository Popularity Prediction
 
 Dự án Machine Learning dự đoán mức độ phổ biến (Popularity Score) của GitHub Repository từ metadata.
-Theo kế hoạch "Training – Evaluation – Deployment & Demo". Chi tiết xem `HUONG_DAN_VA_REVIEW.docx`.
+Theo kế hoạch "Training - Evaluation - Deployment & Demo". Chi tiết xem `HUONG_DAN_VA_REVIEW.docx`.
 
 ## Cài đặt
 
@@ -32,24 +32,24 @@ Thời gian chạy `run_pipeline.py` phụ thuộc kích thước dữ liệu (R
 
 ## Cấu trúc
 
-| Đường dẫn | Vai trò |
-|---|---|
-| `src/config.py` | Toàn bộ tham số: đường dẫn, random_state, cột, danh sách feature, các cờ thử nghiệm |
-| `src/data_validation.py` | Kiểm tra raw và 3 phiên bản; suy luận phép scaling từ dữ liệu |
-| `src/target.py` | PopularityScore = (StarPercentile + ForkPercentile) / 2 |
-| `src/features.py` | Tạo feature; whitelist cột + kiểm tra leakage |
-| `src/training.py` | Ghép dữ liệu, chia Train/Test, ngưỡng phân nhóm |
-| `src/modeling.py` | 5 mô hình, Pipeline tiền xử lý, không gian tham số |
-| `src/evaluation.py` | CV, GridSearch, đánh giá Test, permutation importance |
-| `src/visualization.py` | 6 nhóm biểu đồ |
-| `src/packaging.py` | Lưu/tải Pipeline (joblib), cấu hình JSON, requirements |
-| `src/predict.py` | `predict_repository(repo_data)` |
-| `scripts/run_pipeline.py` | Chạy toàn bộ quy trình headless |
-| `notebooks/01–04` | Notebook bàn giao, gọi các hàm trong `src/` |
-| `demo/app.py` | Giao diện Streamlit |
-| `tools/synthetic_data.py` | Dữ liệu TỔNG HỢP để kiểm thử code (không phải kết quả thực nghiệm) |
-| `tools/build_notebooks.py` | Sinh notebook |
-| `tests/` | Kiểm thử: target, feature, leakage, pipeline, validation, predict |
+| Đường dẫn                  | Vai trò                                                                             |
+| -------------------------- | ----------------------------------------------------------------------------------- |
+| `src/config.py`            | Toàn bộ tham số: đường dẫn, random_state, cột, danh sách feature, các cờ thử nghiệm |
+| `src/data_validation.py`   | Kiểm tra raw và 3 phiên bản; suy luận phép scaling từ dữ liệu                       |
+| `src/target.py`            | PopularityScore = (StarPercentile + ForkPercentile) / 2                             |
+| `src/features.py`          | Tạo feature; whitelist cột + kiểm tra leakage                                       |
+| `src/training.py`          | Ghép dữ liệu, chia Train/Test, ngưỡng phân nhóm                                     |
+| `src/modeling.py`          | 5 mô hình, Pipeline tiền xử lý, không gian tham số                                  |
+| `src/evaluation.py`        | CV, GridSearch, đánh giá Test, permutation importance                               |
+| `src/visualization.py`     | 6 nhóm biểu đồ                                                                      |
+| `src/packaging.py`         | Lưu/tải Pipeline (joblib), cấu hình JSON, requirements                              |
+| `src/predict.py`           | `predict_repository(repo_data)`                                                     |
+| `scripts/run_pipeline.py`  | Chạy toàn bộ quy trình headless                                                     |
+| `notebooks/01-04`          | Notebook bàn giao, gọi các hàm trong `src/`                                         |
+| `demo/app.py`              | Giao diện Streamlit                                                                 |
+| `tools/synthetic_data.py`  | Dữ liệu TỔNG HỢP để kiểm thử code (không phải kết quả thực nghiệm)                  |
+| `tools/build_notebooks.py` | Sinh notebook                                                                       |
+| `tests/`                   | Kiểm thử: target, feature, leakage, pipeline, validation, predict                   |
 
 ## Nguyên tắc chống Data Leakage
 

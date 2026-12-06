@@ -32,7 +32,7 @@ def code(text):
 
 NB01 = [
     md("""
-# 01 – Huấn luyện mô hình (Deliverable 01)
+# 01 - Huấn luyện mô hình (Deliverable 01)
 Mục tiêu: kiểm tra dữ liệu, tạo target và feature, chia Train/Test, huấn luyện 5 mô hình trên cùng một cách chia.
 Chạy cùng quy trình trên cả ba phiên bản (MinMax, Scale, Z-score) để so sánh tác động của preprocessing.
 """),
@@ -60,7 +60,7 @@ for v in VERSIONS:
     md("## 3.1 Target: PopularityScore = (StarPercentile + ForkPercentile) / 2"),
     code("target = build_popularity_score(raw)\ntarget['popularity_score'].describe()"),
     md("""
-## 3.2 – 3.3 Feature, chống leakage và chia Train/Test
+## 3.2 - 3.3 Feature, chống leakage và chia Train/Test
 X không chứa star/fork/bin hay cột định danh. Chia 80/20, random_state cố định, kiểm tra repo không trùng giữa hai tập.
 """),
     code("""
@@ -70,7 +70,7 @@ print('X:', X.shape, '| Train:', len(tr), '| Test:', len(te))
 print('repo_id trùng giữa Train và Test:', len(set(ids.iloc[tr]) & set(ids.iloc[te])))
 X.head()
 """),
-    md("## 3.4 – 3.5 Huấn luyện, Cross Validation 5-fold (trên Train) và tuning"),
+    md("## 3.4 - 3.5 Huấn luyện, Cross Validation 5-fold (trên Train) và tuning"),
     code("""
 cv = KFold(n_splits=C.N_SPLITS, shuffle=True, random_state=C.RANDOM_STATE)
 rows = []
@@ -93,7 +93,7 @@ summary
 
 NB02 = [
     md("""
-# 02 – Đánh giá và lựa chọn mô hình (Deliverable 02)
+# 02 - Đánh giá và lựa chọn mô hình (Deliverable 02)
 Đọc kết quả đã sinh bởi `scripts/run_pipeline.py`. Lựa chọn mô hình dựa trên CV, không dựa trên Test.
 """),
     code(SETUP + "\nimport matplotlib.pyplot as plt"),
@@ -117,7 +117,7 @@ grid.sort_values(['model', 'rank_test_r2']).groupby('model').head(3)
 """),
     md("""
 ## 4.5 Tiêu chí lựa chọn mô hình cuối cùng
-Chọn mô hình có CV R² cao, độ lệch chuẩn nhỏ, khoảng cách Train–Validation không lớn, và đủ đơn giản để demo.
+Chọn mô hình có CV R² cao, độ lệch chuẩn nhỏ, khoảng cách Train-Validation không lớn, và đủ đơn giản để demo.
 Sau khi chốt, đánh giá Test **một lần**. Không quay lại chỉnh grid dựa trên Test.
 """),
     md("""
@@ -129,7 +129,7 @@ Sau khi chốt, đánh giá Test **một lần**. Không quay lại chỉnh grid
 
 NB03 = [
     md("""
-# 03 – Trực quan hóa và phân tích (Deliverable 03)
+# 03 - Trực quan hóa và phân tích (Deliverable 03)
 Biểu đồ được lưu vào `figures/`. Mỗi biểu đồ cần đi kèm nhận xét; phần nhận xét phải điền từ kết quả thật.
 """),
     code(SETUP + "\nfrom IPython.display import Image, display\nfrom src import visualization as V\n"
@@ -179,7 +179,7 @@ imp
 
 NB04 = [
     md("""
-# 04 – Đóng gói mô hình và Demo (Deliverable 04)
+# 04 - Đóng gói mô hình và Demo (Deliverable 04)
 """),
     code(SETUP + "\nimport subprocess\nfrom src.packaging import load_bundle\nfrom src.predict import predict_repository"),
     md("## 6.1 Kiểm tra load lại Pipeline trong tiến trình mới"),
