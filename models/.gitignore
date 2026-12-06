@@ -1,9 +1,0 @@
-__pycache__/
-.pytest_cache/
-.ipynb_checkpoints/
-data/raw/*.csv
-data/processed/**/*.csv
-outputs/*.csv
-outputs/*.json
-figures/*.png
-saved_model/*.joblib
