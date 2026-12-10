@@ -1,8 +1,8 @@
-"""Giai đoạn 6 – ANOVA theo Bài 05 (Deliverable D5).
+"""Giai đoạn 6 - ANOVA theo Bài 05 (Deliverable D5).
 
 Các bước: chọn biến nhóm và biến kết quả; boxplot; kiểm tra cỡ mẫu và phương sai (Levene);
-One-way ANOVA cổ điển; Welch ANOVA khi phương sai không đồng nhất; Kruskal–Wallis; eta²;
-hậu kiểm Tukey (phương sai đồng nhất) hoặc Games–Howell (không đồng nhất); Holm trên toàn bộ kiểm định.
+One-way ANOVA cổ điển; Welch ANOVA khi phương sai không đồng nhất; Kruskal-Wallis; eta²;
+hậu kiểm Tukey (phương sai đồng nhất) hoặc Games-Howell (không đồng nhất); Holm trên toàn bộ kiểm định.
 
 Kết luận chỉ là khác biệt trung bình thống kê; không chứng minh nhân quả.
 """
@@ -82,7 +82,7 @@ def run_test(df: pd.DataFrame, dv: str, factor: str):
         posthoc = games_howell(groups, labels) if hetero else tukey_pairs(groups, labels)
         posthoc.insert(0, "factor", factor)
         posthoc.insert(0, "dependent", dv)
-        posthoc["method"] = "Games–Howell" if hetero else "Tukey HSD"
+        posthoc["method"] = "Games-Howell" if hetero else "Tukey HSD"
     if len(groups) == 2:
         t, pt = stats.ttest_ind(groups[0], groups[1], equal_var=not hetero)
         row["t_test_stat"] = float(t)

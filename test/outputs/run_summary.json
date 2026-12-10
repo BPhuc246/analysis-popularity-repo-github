@@ -1,0 +1,22 @@
+{
+  "target_version": "popularity_v1",
+  "features": "github_features.csv",
+  "n_rows": 11926,
+  "n_train": 9540,
+  "n_holdout": 2386,
+  "target": {
+    "cv_r2_gt": 0.7,
+    "cv_mae_lt": 0.3
+  },
+  "models_meeting_target": 0,
+  "skipped_or_failed": [
+    {
+      "model": "Dummy Mean",
+      "status": "ok"
+    },
+    {
+      "model": "TabPFN",
+      "status": "failed: ValueError: \nAll the 5 fits failed.\nIt is very likely that your model is misconfigured.\nYou can try to debug the error by setting error_score='raise'.\n\nBelow are more details about the failures:\n-----------------"
+    }
+  ]
+}

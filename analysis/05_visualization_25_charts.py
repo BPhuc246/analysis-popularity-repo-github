@@ -1,4 +1,4 @@
-"""Giai đoạn 4 – 25 biểu đồ Matplotlib theo 5 nhóm × 5 dạng (Deliverable D3, D9).
+"""Giai đoạn 4 - 25 biểu đồ Matplotlib theo 5 nhóm × 5 dạng (Deliverable D3, D9).
 
 Mỗi biểu đồ là một hàm riêng (c01..c25) nhận (df, ax) hoặc (df, fig) và trả về danh sách nhận xét
 TÍNH TỪ DỮ LIỆU đang vẽ. Dashboard (08) dùng lại các hàm này với bộ lọc.
@@ -48,7 +48,7 @@ def _langs(df, n=cfg.TOP_N):
     return top_levels(df["language_group"], n, cfg.MIN_GROUP_SIZE, exclude=[OTHER])
 
 
-# ================= Nhóm 1: Độ phân bố – độ trải =================
+# ================= Nhóm 1: Độ phân bố - độ trải =================
 def c01_histogram(df, ax):
     s = _num(df, "star_count").dropna()
     if s.empty:
@@ -204,7 +204,7 @@ def c10_joint(df, fig):
     top.tick_params(labelbottom=False)
     right.tick_params(labelleft=False)
     a.set(xlabel="log(1 + stars)", ylabel="log(1 + forks)")
-    top.set_title("Stars–forks: quan hệ (giữa) và phân phối biên (trên, phải)")
+    top.set_title("Stars-forks: quan hệ (giữa) và phân phối biên (trên, phải)")
     rho, _ = spearmanr(d["stars"], d["forks"])
     return [f"Spearman ρ = {rho:.3f}; biên trên cho thấy stars lệch phải, biên phải cho forks."]
 
@@ -286,7 +286,7 @@ def c15_pointrange(df, ax):
     y = np.arange(len(g))
     ax.errorbar(g["med"], y, xerr=[g["med"] - g["q1"], g["q3"] - g["med"]], fmt="o", capsize=3)
     ax.set_yticks(y, [f"{l} (n={n:,})" for l, n in zip(g["lang"], g["n"])], fontsize=8)
-    ax.set(title="Median và khoảng Q1–Q3 của stars theo ngôn ngữ", xlabel="log(1 + star_count)")
+    ax.set(title="Median và khoảng Q1-Q3 của stars theo ngôn ngữ", xlabel="log(1 + star_count)")
     g["iqr"] = g["q3"] - g["q1"]
     widest = g.loc[g["iqr"].idxmax()]
     return [f"Median log1p cao nhất: {g.iloc[-1]['lang']} ({g.iloc[-1]['med']:.2f}).",
@@ -384,7 +384,7 @@ def c20_reference_line(df, ax):
             f"Cao nhất: {med.index[-1]} ({med.iloc[-1]:,.0f} stars)."]
 
 
-# ================= Nhóm 5: Tiến triển (cohort theo năm tạo – snapshot) =================
+# ================= Nhóm 5: Tiến triển (cohort theo năm tạo - snapshot) =================
 def c21_line_year(df, ax):
     y = df["created_year"].dropna().astype(int).value_counts().sort_index()
     if y.empty:
@@ -460,7 +460,7 @@ def c25_heatmap_month_year(df, ax):
 
 
 # ================= Đặc tả 25 biểu đồ =================
-FAM1, FAM2, FAM3, FAM4, FAM5 = ("Độ phân bố–độ trải", "Tương quan", "So sánh",
+FAM1, FAM2, FAM3, FAM4, FAM5 = ("Độ phân bố-độ trải", "Tương quan", "So sánh",
                                 "So sánh với tổng thể", "Tiến triển")
 CHARTS = [
     dict(n=1, family=FAM1, name="Histogram", kind="ax", fn=c01_histogram, file="01_histogram_stars.png",
@@ -478,7 +478,7 @@ CHARTS = [
     dict(n=3, family=FAM1, name="Box plot", kind="ax", fn=c03_boxplot, file="03_boxplot_log_stars.png",
          question="Median, IQR và ngoại lệ của stars là gì?", data="log1p(star_count)",
          why="Box plot tóm tắt median, IQR và điểm ngoài trong một hình.",
-         reading="Vạch giữa là median; hộp là Q1–Q3; điểm ngoài nằm ngoài 1.5×IQR.",
+         reading="Vạch giữa là median; hộp là Q1-Q3; điểm ngoài nằm ngoài 1.5×IQR.",
          limits="Quy tắc IQR chỉ là sàng lọc; repo nổi bật có thể hợp lệ.",
          syntax="ax.boxplot(x, vert=False)"),
     dict(n=4, family=FAM1, name="Violin plot", kind="ax", fn=c04_violin, file="04_violin_by_language.png",
@@ -521,7 +521,7 @@ CHARTS = [
          reading="Màu là số repo trong mỗi ô.", limits="Phụ thuộc số bin.",
          syntax="ax.hist2d(x, y, bins=35, cmin=1)"),
     dict(n=10, family=FAM2, name="Joint marginal plot", kind="fig", fn=c10_joint, file="10_joint_stars_forks.png",
-         question="Stars–forks liên hệ ra sao và từng biến phân phối thế nào?",
+         question="Stars-forks liên hệ ra sao và từng biến phân phối thế nào?",
          data="log1p(star_count), log1p(forks_count)",
          why="Kết hợp quan hệ cặp và phân phối biên trong một hình.",
          reading="Giữa là scatter; trên và phải là histogram biên.",
@@ -553,10 +553,10 @@ CHARTS = [
          limits="Chỉ là đầu bảng xếp hạng.",
          syntax="ax.hlines(names, 0, stars); ax.plot(stars, names, 'o')"),
     dict(n=15, family=FAM3, name="Point-range plot", kind="ax", fn=c15_pointrange, file="15_pointrange_language.png",
-         question="Median stars và khoảng Q1–Q3 theo ngôn ngữ ra sao?",
+         question="Median stars và khoảng Q1-Q3 theo ngôn ngữ ra sao?",
          data="log1p(star_count): median, Q1, Q3 theo ngôn ngữ",
          why="Vừa vị trí trung tâm vừa độ trải trong một hình.",
-         reading="Chấm là median; thanh là Q1–Q3.",
+         reading="Chấm là median; thanh là Q1-Q3.",
          limits="Thanh là IQR, không phải khoảng tin cậy của median.",
          syntax="ax.errorbar(med, y, xerr=[med-q1, q3-med], fmt='o', capsize=3)"),
     dict(n=16, family=FAM4, name="Pie / Donut", kind="ax", fn=c16_pie, file="16_pie_language_share.png",
@@ -614,7 +614,7 @@ CHARTS = [
          reading="Mỗi cột là một năm; màu là ngôn ngữ.",
          limits="Số lượng tuyệt đối; cohort có cỡ khác nhau.",
          syntax="ax.bar(years, counts, bottom=bottom, label=lang)"),
-    dict(n=25, family=FAM5, name="Heatmap tháng–năm", kind="ax", fn=c25_heatmap_month_year, file="25_heatmap_month_year.png",
+    dict(n=25, family=FAM5, name="Heatmap tháng-năm", kind="ax", fn=c25_heatmap_month_year, file="25_heatmap_month_year.png",
          question="Repo được tạo nhiều vào tháng và năm nào?",
          data="created_year × created_month, đếm repo", why="Heatmap cho thấy mật độ theo hai chiều thời gian.",
          reading="Ô đậm là nhiều repo; ô trắng là không có repo.",

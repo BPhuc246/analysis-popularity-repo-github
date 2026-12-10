@@ -1,9 +1,9 @@
-"""Giai đoạn 7 – Dashboard (Deliverable D7, D8).
+"""Giai đoạn 7 - Dashboard (Deliverable D7, D8).
 
 Hai chế độ trong cùng một file:
 1) Chạy thường: `python analysis/08_dashboard.py`
    - Sinh outputs/figures/dashboard_static.png (KPI và 9 biểu đồ).
-   - Sinh outputs/reports/rq_answers.md: trả lời RQ1–RQ6 từ các bảng đã tính.
+   - Sinh outputs/reports/rq_answers.md: trả lời RQ1-RQ6 từ các bảng đã tính.
 2) Chạy Streamlit: `streamlit run analysis/08_dashboard.py`
    - Bộ lọc: bản dữ liệu (raw / minmax / scale / zscore), ngôn ngữ, giấy phép, năm tạo, Wiki, Issues.
    - Mỗi biểu đồ kèm câu hỏi, cách đọc, nhận xét tính từ dữ liệu đang lọc, giới hạn và syntax.
@@ -69,7 +69,7 @@ def version_view(df: pd.DataFrame, version: str) -> pd.DataFrame:
 def static_dashboard(df: pd.DataFrame) -> None:
     fig = plt.figure(figsize=(18, 14))
     kp = kpis(df)
-    fig.text(0.02, 0.965, "GitHub Repository Popularity – Dashboard", fontsize=18, fontweight="bold")
+    fig.text(0.02, 0.965, "GitHub Repository Popularity - Dashboard", fontsize=18, fontweight="bold")
     fig.text(0.02, 0.935, "   |   ".join(f"{k}: {v}" for k, v in kp.items()), fontsize=10, color="dimgray")
     gs = fig.add_gridspec(3, 3, top=0.90, bottom=0.04, hspace=0.55, wspace=0.28)
     for i, n in enumerate(STATIC_CHARTS):
@@ -88,7 +88,7 @@ def rq_answers(df: pd.DataFrame) -> None:
     clusters = pd.read_csv(cfg.TABLE_DIR / "cluster_profile.csv") if (cfg.TABLE_DIR / "cluster_profile.csv").exists() else None
     years = df["created_year"].dropna().astype(int).value_counts().sort_index()
     s = df["star_count"].dropna()
-    lines = ["# Trả lời các câu hỏi nghiên cứu RQ1–RQ6 (tự sinh từ kết quả tính toán)", "",
+    lines = ["# Trả lời các câu hỏi nghiên cứu RQ1-RQ6 (tự sinh từ kết quả tính toán)", "",
              "Lưu ý: dữ liệu là snapshot tại collected_at; không suy ra tăng trưởng stars/forks theo thời gian; "
              "tương quan và khác biệt nhóm không chứng minh nhân quả.", ""]
 
@@ -155,14 +155,14 @@ def rq_answers(df: pd.DataFrame) -> None:
 def run_streamlit() -> None:
     import streamlit as st
 
-    st.set_page_config(page_title="GitHub Repository Popularity – Dashboard", layout="wide")
+    st.set_page_config(page_title="GitHub Repository Popularity - Dashboard", layout="wide")
 
     @st.cache_data(show_spinner=False)
     def load():
         return read_analysis()
 
     base = load()
-    st.title("GitHub Repository Popularity – Dashboard EDA")
+    st.title("GitHub Repository Popularity - Dashboard EDA")
     st.caption("Mỗi biểu đồ kèm câu hỏi, cách đọc, nhận xét tính từ dữ liệu đang lọc, giới hạn và syntax.")
 
     with st.sidebar:
@@ -193,7 +193,7 @@ def run_streamlit() -> None:
         st.error("Không có repo nào khớp bộ lọc. Hãy nới bộ lọc.")
         return
 
-    tabs = st.tabs(["Tổng quan", "Độ phân bố–độ trải", "Tương quan", "So sánh",
+    tabs = st.tabs(["Tổng quan", "Độ phân bố-độ trải", "Tương quan", "So sánh",
                     "So sánh với tổng thể", "Tiến triển", "Gom nhóm & ANOVA", "Kết luận"])
     with tabs[0]:
         c1, c2, c3, c4 = st.columns(4)
@@ -207,7 +207,7 @@ def run_streamlit() -> None:
         if miss is not None:
             st.dataframe(miss.sort_values("missing_pct", ascending=False), hide_index=True)
 
-    families = {"Độ phân bố–độ trải": tabs[1], "Tương quan": tabs[2], "So sánh": tabs[3],
+    families = {"Độ phân bố-độ trải": tabs[1], "Tương quan": tabs[2], "So sánh": tabs[3],
                 "So sánh với tổng thể": tabs[4], "Tiến triển": tabs[5]}
     for fam, tab in families.items():
         with tab:

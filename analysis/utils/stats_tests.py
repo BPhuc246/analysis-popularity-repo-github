@@ -1,4 +1,4 @@
-"""Hàm thống kê: Welch ANOVA, eta², Games–Howell, Tukey, Holm, IQR, suy luận phép scaling."""
+"""Hàm thống kê: Welch ANOVA, eta², Games-Howell, Tukey, Holm, IQR, suy luận phép scaling."""
 from __future__ import annotations
 
 import numpy as np
@@ -53,7 +53,7 @@ def holm(pvalues) -> np.ndarray:
 
 
 def games_howell(groups: list, labels: list) -> pd.DataFrame:
-    """Games–Howell: hậu kiểm từng cặp, không giả định phương sai bằng nhau."""
+    """Games-Howell: hậu kiểm từng cặp, không giả định phương sai bằng nhau."""
     k = len(groups)
     means = [np.mean(g) for g in groups]
     vars_ = [np.var(g, ddof=1) for g in groups]

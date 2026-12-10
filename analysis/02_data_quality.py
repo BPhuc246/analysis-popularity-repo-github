@@ -1,4 +1,4 @@
-"""Giai đoạn 1 (tiếp) và Giai đoạn 2 – Chất lượng dữ liệu và tạo biến dẫn xuất.
+"""Giai đoạn 1 (tiếp) và Giai đoạn 2 - Chất lượng dữ liệu và tạo biến dẫn xuất.
 
 Chất lượng (D1): missing %, số âm, boolean không nhất quán, ngày sai định dạng, thứ tự thời gian sai,
 list hỏng, phân loại không đồng nhất (khoảng trắng, hoa/thường), nhóm hiếm, data dictionary.
@@ -203,7 +203,7 @@ def build_analysis_dataset(raw: pd.DataFrame) -> pd.DataFrame:
         ("language_count", "số phần tử trong languages (parse an toàn)", "số", "NaN nếu chuỗi hỏng"),
         ("topic_count", "số phần tử trong topics (không đếm chuỗi JSON như 1 topic)", "số", "NaN nếu hỏng"),
         ("has_readme", "read_me không rỗng sau khi trim", "boolean", "xác minh bằng readme_length"),
-        ("star_percentile", "percentile của star_count trong tập (0–100)", "phần trăm", "chỉ mô tả thứ hạng; không dùng làm feature giải thích stars"),
+        ("star_percentile", "percentile của star_count trong tập (0-100)", "phần trăm", "chỉ mô tả thứ hạng; không dùng làm feature giải thích stars"),
         ("language_group / license_group", "nhóm hiếm (< MIN_GROUP_SIZE) gom thành 'Khác (nhóm hiếm)'", "nhóm", "xem rare_category_rules.csv"),
         ("log_stars, log_forks, log_open_issues, log_size_kb", "log1p của biến đếm không âm", "log đơn vị", "dùng để trực quan/kiểm định"),
         ("analysis_valid", "có star_count và forks_count", "0/1", "điều kiện cho phân tích popularity"),

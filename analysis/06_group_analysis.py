@@ -1,4 +1,4 @@
-"""Giai đoạn 5 – Gom nhóm: groupby, pivot, value_counts; phần mở rộng K-Means (Deliverable D4, D6).
+"""Giai đoạn 5 - Gom nhóm: groupby, pivot, value_counts; phần mở rộng K-Means (Deliverable D4, D6).
 
 Groupby là gom các dòng theo danh mục có sẵn. K-Means là phân cụm không giám sát, chỉ là phần mở rộng.
 K-Means không dùng stars/forks và không dùng ID để cụm đặc trưng repo độc lập với popularity.

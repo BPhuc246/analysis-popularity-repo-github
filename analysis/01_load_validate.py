@@ -1,4 +1,4 @@
-"""Giai đoạn 1 – Nạp dữ liệu và kiểm tra cấu trúc (Deliverable D1, phần tổng quan).
+"""Giai đoạn 1 - Nạp dữ liệu và kiểm tra cấu trúc (Deliverable D1, phần tổng quan).
 
 - Đọc raw và ba file chuẩn hóa; in head, tail, sample, shape, info, dtypes.
 - Kiểm tra repo_id trùng; xác định một hàng có đại diện một repository hay không.

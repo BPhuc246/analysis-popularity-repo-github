@@ -13,12 +13,12 @@ pip install -r analysis/requirements.txt
 
 ## 2. Đặt dữ liệu
 
-| File | Vị trí |
-|---|---|
-| `github_repos_chua_chuan_hoa_raw.csv` | `analysis/data/raw/` |
-| `minmax_github_repos_binned.csv` | `analysis/data/processed/` |
-| `scale_github_repos_binned.csv` | `analysis/data/processed/` |
-| `zscore_github_repos_binned.csv` | `analysis/data/processed/` |
+| File                                  | Vị trí                     |
+| ------------------------------------- | -------------------------- |
+| `github_repos_chua_chuan_hoa_raw.csv` | `analysis/data/raw/`       |
+| `minmax_github_repos_binned.csv`      | `analysis/data/processed/` |
+| `scale_github_repos_binned.csv`       | `analysis/data/processed/` |
+| `zscore_github_repos_binned.csv`      | `analysis/data/processed/` |
 
 Dữ liệu không được đưa vào gói bàn giao.
 
@@ -63,11 +63,11 @@ analysis/
 ├── 05_visualization_25_charts.py   25 biểu đồ (5 nhóm × 5 dạng) + ghi chú bắt buộc
 ├── 06_group_analysis.py            groupby, pivot, value_counts; phần mở rộng K-Means
 ├── 07_anova.py                     boxplot, Levene, ANOVA/Welch/Kruskal, eta², hậu kiểm, Holm
-├── 08_dashboard.py                 dashboard tĩnh + Streamlit (bộ lọc, KPI, chart, nhận xét, syntax); RQ1–RQ6
+├── 08_dashboard.py                 dashboard tĩnh + Streamlit (bộ lọc, KPI, chart, nhận xét, syntax); RQ1-RQ6
 ├── utils/                          hàm dùng chung
 │   ├── logger.py                   log ra màn hình và file
 │   ├── parsing.py                  parse list/boolean an toàn, làm sạch phân loại
-│   ├── stats_tests.py              Welch ANOVA, eta², Games–Howell, Tukey, Holm, IQR, suy luận phép scaling
+│   ├── stats_tests.py              Welch ANOVA, eta², Games-Howell, Tukey, Holm, IQR, suy luận phép scaling
 │   ├── data_io.py                  đọc/ghi dữ liệu, bảng, hình
 │   ├── plotting.py                 tiện ích vẽ, nhóm lớn nhất, lấy mẫu
 │   └── clustering.py               ma trận đặc trưng, chuẩn hóa, đánh giá k
@@ -84,17 +84,17 @@ analysis/
 
 ## 5. Ánh xạ sản phẩm bàn giao
 
-| Mã | Sản phẩm | Nơi tạo |
-|---|---|---|
-| D1 | Báo cáo chất lượng dữ liệu | `01`, `02` → `missing_report.csv`, `invalid_values_report.csv`, `data_dictionary.csv`, `data_quality_notes.md` |
-| D2 | Thống kê mô tả | `03` → `descriptive_stats.csv`, `categorical_value_counts.csv`, `star_count_percentiles.csv` |
-| D3 | Bộ biểu đồ EDA | `05` → 25 PNG, `chart_catalog.csv`; `04` → bảng tương quan |
-| D4 | Bảng phân tích nhóm | `06` → `groupby_summary.csv`, `pivot_*.csv` |
-| D5 | Kết quả ANOVA | `07` → `anova_results.csv`, `anova_posthoc.csv`, `anova_report.md` |
-| D6 | Kết quả clustering (mở rộng) | `06` → `cluster_k_selection.csv`, `cluster_profile.csv`, `cluster_stability_ari.csv`, `cluster_labels.csv` |
-| D7 | Dashboard | `08` → `dashboard_static.png`; `streamlit run analysis/08_dashboard.py` |
-| D8 | Mã nguồn | toàn bộ `analysis/` |
-| D9 | Tài liệu giải thích biểu đồ | `05` → `chart_notes.md` (câu hỏi, dữ liệu, cách đọc, nhận xét, giới hạn, syntax) |
+| Mã  | Sản phẩm                     | Nơi tạo                                                                                                        |
+| --- | ---------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| D1  | Báo cáo chất lượng dữ liệu   | `01`, `02` → `missing_report.csv`, `invalid_values_report.csv`, `data_dictionary.csv`, `data_quality_notes.md` |
+| D2  | Thống kê mô tả               | `03` → `descriptive_stats.csv`, `categorical_value_counts.csv`, `star_count_percentiles.csv`                   |
+| D3  | Bộ biểu đồ EDA               | `05` → 25 PNG, `chart_catalog.csv`; `04` → bảng tương quan                                                     |
+| D4  | Bảng phân tích nhóm          | `06` → `groupby_summary.csv`, `pivot_*.csv`                                                                    |
+| D5  | Kết quả ANOVA                | `07` → `anova_results.csv`, `anova_posthoc.csv`, `anova_report.md`                                             |
+| D6  | Kết quả clustering (mở rộng) | `06` → `cluster_k_selection.csv`, `cluster_profile.csv`, `cluster_stability_ari.csv`, `cluster_labels.csv`     |
+| D7  | Dashboard                    | `08` → `dashboard_static.png`; `streamlit run analysis/08_dashboard.py`                                        |
+| D8  | Mã nguồn                     | toàn bộ `analysis/`                                                                                            |
+| D9  | Tài liệu giải thích biểu đồ  | `05` → `chart_notes.md` (câu hỏi, dữ liệu, cách đọc, nhận xét, giới hạn, syntax)                               |
 
 ## 6. Quy ước quan trọng
 

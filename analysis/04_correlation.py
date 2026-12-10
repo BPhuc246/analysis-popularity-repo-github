@@ -1,4 +1,4 @@
-"""Giai đoạn 3 (tương quan) – Pearson và Spearman (Deliverable D3, phần tương quan).
+"""Giai đoạn 3 (tương quan) - Pearson và Spearman (Deliverable D3, phần tương quan).
 
 - Pearson đo quan hệ tuyến tính; Spearman đo quan hệ đơn điệu trên thứ hạng (bền với ngoại lệ).
 - Báo cáo hệ số, p-value, cỡ mẫu, mức độ mạnh yếu (Cohen 1988) và p-value hiệu chỉnh Holm.

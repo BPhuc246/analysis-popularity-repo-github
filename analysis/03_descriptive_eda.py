@@ -1,7 +1,7 @@
-"""Giai đoạn 3 – Thống kê mô tả theo Bài 05 (Deliverable D2).
+"""Giai đoạn 3 - Thống kê mô tả theo Bài 05 (Deliverable D2).
 
 - Hướng trung tâm: mean, median, mode (raw). So sánh mean với median.
-- Độ phân tán: range, Q1–Q3, IQR, variance, std (ddof=1), CV = std/mean (chỉ khi mean != 0).
+- Độ phân tán: range, Q1-Q3, IQR, variance, std (ddof=1), CV = std/mean (chỉ khi mean != 0).
 - Hình dạng: skewness, excess kurtosis (bias=False, fisher=True); ghi rõ quy ước.
 - Ngoại lệ: quy tắc IQR chỉ đánh dấu, không xóa.
 - Biến phân loại: value_counts. Vị trí một repo so với toàn tập: percentile.
