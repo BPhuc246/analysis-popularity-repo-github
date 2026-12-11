@@ -1,0 +1,41 @@
+column,dtype,meaning,unit,role,missing_pct,n_unique
+repo_id,object,định danh repository,-,định danh,0.0,11926
+owner,object,chủ sở hữu repository,-,định danh,0.0,9068
+repo_name,object,tên repository,-,định danh,0.0,11639
+full_name,object,owner/repo_name,-,định danh,0.0,11926
+primary_language,object,ngôn ngữ chính,nhãn,phân loại,7.89,103
+languages,object,danh sách ngôn ngữ (dạng dict/list),list,phân loại/đếm,0.0,6338
+description,object,mô tả repository,văn bản,văn bản,5.341,11272
+read_me,bool,nội dung README,văn bản,văn bản,0.0,2
+topics,object,danh sách topic,list,phân loại/đếm,0.0,11701
+license_key,object,mã giấy phép,nhãn,phân loại,13.71,32
+created_at,object,thời điểm tạo,UTC,thời gian,0.0,11926
+updated_at,object,thời điểm cập nhật metadata,UTC,thời gian (không phải lịch sử),0.0,10853
+pushed_at,object,thời điểm push gần nhất,UTC,thời gian,0.0,11846
+collected_at,object,thời điểm thu thập snapshot,UTC,thời gian snapshot,0.0,1
+star_count,int64,số sao (chỉ số popularity chính),đếm,popularity,0.0,5035
+forks_count,int64,số fork (popularity bổ sung),đếm,popularity,0.0,1969
+open_issues_count,int64,số issue đang mở,đếm,quy mô/hoạt động,0.0,684
+size_kb,int64,kích thước repository,KB,quy mô,0.0,9833
+has_issues,bool,bật Issues,boolean,cấu hình,0.0,2
+has_wiki,bool,bật Wiki,boolean,cấu hình,0.0,2
+default_branch,object,nhánh mặc định,nhãn,cấu hình,0.0,152
+enrichment_status,object,(chưa có mô tả),-,khác,0.0,1
+enrichment_error,float64,(chưa có mô tả),-,khác,100.0,0
+enrichment_collected_at,object,(chưa có mô tả),-,khác,0.0,480
+subscribers_count,float64,(chưa có mô tả),-,khác,0.0,397
+closed_issues_count,float64,(chưa có mô tả),-,khác,0.0,1140
+total_issues_count,float64,(chưa có mô tả),-,khác,0.0,1274
+open_pull_requests_count,float64,(chưa có mô tả),-,khác,0.0,447
+closed_pull_requests_count,float64,(chưa có mô tả),-,khác,0.0,1767
+merged_pull_requests_count,float64,(chưa có mô tả),-,khác,0.0,1576
+commits_last_30_days,float64,(chưa có mô tả),-,khác,0.0,834
+commits_last_90_days,float64,(chưa có mô tả),-,khác,0.0,1418
+total_commits_count,float64,(chưa có mô tả),-,khác,0.0,2959
+total_contributors_count,float64,(chưa có mô tả),-,khác,100.0,0
+total_releases_count,float64,(chưa có mô tả),-,khác,0.0,499
+last_commit_date,float64,(chưa có mô tả),-,khác,100.0,0
+read_me_present,int64,(chưa có mô tả),-,khác,0.0,2
+has_issues_flag,int64,(chưa có mô tả),-,khác,0.0,2
+has_wiki_flag,int64,(chưa có mô tả),-,khác,0.0,2
+popularity,float64,(chưa có mô tả),-,khác,0.0,10562

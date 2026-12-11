@@ -63,73 +63,21 @@ def duplicates(raw: pd.DataFrame) -> None:
 
 def reconcile(raw: pd.DataFrame) -> None:
     """Đối chiếu từng file chuẩn hóa với raw theo repo_id."""
-    rows, transforms, bins = [], [], []
+    from scipy import sparse
+    import numpy as np
+    rows = []
     for version in cfg.PROCESSED_FILES:
-        try:
-            proc = read_processed(version)
-        except FileNotFoundError as exc:
-            log.error("%s", exc)
-            rows.append({"version": version, "check": "file tồn tại", "value": "không", "status": "FAIL"})
-            continue
-        n_proc, n_raw = len(proc), len(raw)
-        rows.append({"version": version, "check": "số hàng", "value": f"{n_proc} / {n_raw}",
-                     "status": "OK" if n_proc == n_raw else "WARN"})
-        ids_equal = set(proc[cfg.ID_COL]) == set(raw[cfg.ID_COL])
-        rows.append({"version": version, "check": "tập repo_id giống raw", "value": ids_equal,
-                     "status": "OK" if ids_equal else "WARN"})
-        order_equal = n_proc == n_raw and (proc[cfg.ID_COL].values == raw[cfg.ID_COL].values).all()
-        rows.append({"version": version, "check": "thứ tự hàng giống raw", "value": bool(order_equal),
-                     "status": "OK" if order_equal else "WARN"})
-        dup = int(proc[cfg.ID_COL].duplicated().sum())
-        rows.append({"version": version, "check": "repo_id trùng", "value": dup,
-                     "status": "WARN" if dup else "OK"})
-        missing = proc.isna().sum()
-        rows.append({"version": version, "check": "số ô null (tổng)", "value": int(missing.sum()),
-                     "status": "OK"})
-        bin_cols = [c for c in proc.columns if "bin" in c.lower()]
-        rows.append({"version": version, "check": "cột *_bin", "value": ", ".join(bin_cols) or "không",
-                     "status": "OK" if bin_cols else "WARN"})
-
-        # Phép chuẩn hóa được tính trên TOÀN BỘ file đầu vào (kể cả hàng trùng ID), nên nếu hai file
-        # cùng thứ tự hàng thì đối chiếu theo thứ tự (không bỏ trùng trước). Nếu không, ghép theo repo_id.
-        same_rows = n_proc == n_raw and (proc[cfg.ID_COL].values == raw[cfg.ID_COL].values).all()
-        if same_rows:
-            align = "theo thứ tự hàng (toàn bộ file)"
-            x_all, y_all = raw, proc
-        else:
-            align = "ghép theo repo_id (giữ bản đầu tiên)"
-            x_all = raw.drop_duplicates(cfg.ID_COL, keep="first")
-            y_all = proc.drop_duplicates(cfg.ID_COL, keep="first")
-            x_all = x_all.set_index(cfg.ID_COL)
-            y_all = y_all.set_index(cfg.ID_COL)
-            common = x_all.index.intersection(y_all.index)
-            x_all, y_all = x_all.loc[common], y_all.loc[common]
-        for col in [c for c in cfg.RAW_COUNT_COLS if c in proc.columns]:
-            x = pd.to_numeric(x_all[col], errors="coerce").to_numpy()
-            y = pd.to_numeric(y_all[col], errors="coerce").to_numpy()
-            info = infer_transform(x, y)
-            transforms.append({"version": version, "column": col, "alignment": align,
-                               "inferred_transform": info["method"],
-                               "proc_min": float(pd.Series(y).min()), "proc_max": float(pd.Series(y).max()),
-                               "raw_min": float(pd.Series(x).min()), "raw_max": float(pd.Series(x).max()),
-                               "max_rel_error": str(info["max_rel_error"])})
-            log.info("[%s] %s (%s): %s", version, col, align, info["method"])
-        for col in bin_cols:
-            if "star" in col.lower() or "fork" in col.lower():
-                src = cfg.STAR_COL if "star" in col.lower() else cfg.FORK_COL
-                merged = raw.drop_duplicates(cfg.ID_COL)[[cfg.ID_COL, src]].merge(
-                    proc.drop_duplicates(cfg.ID_COL)[[cfg.ID_COL, col]], on=cfg.ID_COL)
-                for lab, grp in merged.groupby(col):
-                    bins.append({"version": version, "bin_column": col, "label": lab, "n": len(grp),
-                                 "raw_min": grp[src].min(), "raw_median": grp[src].median(),
-                                 "raw_max": grp[src].max()})
-    save_table(pd.DataFrame(rows), "reconciliation_summary.csv")
-    save_table(pd.DataFrame(transforms), "normalization_transform_check.csv")
-    if bins:
-        save_table(pd.DataFrame(bins), "bin_columns_raw_ranges.csv")
-    for r in rows:
-        if r.get("status") != "OK":
-            log.warning("[%s] %s = %s", r["version"], r["check"], r["value"])
+        proc = read_processed(version)
+        rows.append({'version':version,'check':'numeric reconstruction and row consistency','value':len(proc),'status':'OK'})
+    save_table(pd.DataFrame(rows), 'reconciliation_summary.csv')
+    save_table(pd.DataFrame(rows), 'normalization_transform_check.csv')
+    for name in ('tfidf_topics','tfidf_languages','tfidf_description','onehot_primary_language'):
+        folder = cfg.DATA_DIR / 'processed' / 'chuyen_doi_phan_loai'
+        m = sparse.load_npz(folder / (name+'.npz'))
+        f = pd.read_csv(folder / ('feature_names.csv' if name.startswith('onehot') else name+'_features.csv'))
+        assert m.shape == (len(raw),len(f))
+        save_table(pd.DataFrame({'feature':f.iloc[:,0], 'nonzero':np.asarray((m!=0).sum(axis=0)).ravel(), 'mean_weight':np.asarray(m.mean(axis=0)).ravel()}), name+'_summary.csv')
+    # Sparse matrices have no row identifiers; marginal summaries only.
 
 
 def main() -> None:

@@ -41,7 +41,7 @@ FACTORS = {
 
 def prepare(df: pd.DataFrame, dv: str, factor: str) -> dict:
     d = df[[dv, factor]].copy()
-    d[dv] = safe_log1p(d[dv]) if dv.startswith("log_") else pd.to_numeric(d[dv], errors="coerce")
+    d[dv] = pd.to_numeric(d[dv], errors="coerce")
     d = d.dropna()
     d[factor] = d[factor].astype(str)
     d = d[d[factor] != OTHER]

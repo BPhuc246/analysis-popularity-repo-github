@@ -1,0 +1,3 @@
+cluster_id,repo_count,share_pct,median_repo_age_days,median_days_since_push,median_language_count,median_topic_count,median_open_issues_count,median_size_kb,median_stars_(không dùng để cụm),median_forks_(không dùng để cụm),share_has_wiki_pct,share_has_issues_pct,top_language_group,top_language_share_pct
+0,6090,52.033,680.1624594907407,162.7138483796296,2.0,4.0,11.0,2981.5,1447.5,141.5,65.12,97.14,Python,36.96
+1,5614,47.967,462.8047048611111,2.6598148148148146,6.0,7.0,30.0,39821.5,2124.0,216.0,57.18,98.9,Python,27.4

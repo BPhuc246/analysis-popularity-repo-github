@@ -6,7 +6,7 @@ TÍNH TỪ DỮ LIỆU đang vẽ. Dashboard (08) dùng lại các hàm này v�
 Đầu ra:
 - outputs/figures/NN_<tên>.png (200 dpi)
 - outputs/reports/chart_notes.md: câu hỏi, dữ liệu, lý do chọn, cách đọc, nhận xét, giới hạn, syntax
-- outputs/tables/chart_catalog.csv
+- data/tables/chart_catalog.csv
 
 Quy trình 5 bước (Bài 04): câu hỏi → hiểu dữ liệu → thông điệp → chọn họa đồ → hiệu chỉnh (tiêu đề,
 trục có đơn vị, n, chú thích, sắp xếp). Tiêu đề là câu hỏi để không khẳng định vượt quá dữ liệu.
@@ -471,7 +471,7 @@ CHARTS = [
          syntax="ax.hist(s.clip(upper=p99), bins=50, edgecolor='white')"),
     dict(n=2, family=FAM1, name="KDE / Density", kind="ax", fn=c02_kde, file="02_kde_log_stars.png",
          question="Phân phối log(1 + stars) có một hay nhiều đỉnh?",
-         data="log1p(star_count), mẫu tối đa 20 000 điểm", why="KDE cho hình dạng phân phối mượt, không phụ thuộc cỡ bin.",
+         data="log1p(star_count), mẫu tối đa 2 000 điểm", why="KDE cho hình dạng phân phối mượt, không phụ thuộc cỡ bin.",
          reading="Trục X: log(1 + stars); Y: mật độ; đỉnh là vùng giá trị phổ biến.",
          limits="Kết quả phụ thuộc bandwidth; số đỉnh là ước lượng.",
          syntax="xs.plot.kde(ax=ax); find_peaks(gaussian_kde(xs)(grid), prominence=0.02*max)"),

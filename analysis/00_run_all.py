@@ -23,6 +23,7 @@ STEPS = [
     "06_group_analysis.py",
     "07_anova.py",
     "08_dashboard.py",
+    "09_report.py",
 ]
 
 

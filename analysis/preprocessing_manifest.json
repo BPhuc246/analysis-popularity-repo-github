@@ -1,0 +1,75 @@
+{
+  "eda_only": true,
+  "note": "Các file EDA fit trên toàn dataset. Không dùng để đánh giá CV/Holdout.",
+  "snapshot_utc": "2026-10-26 02:04:57+00:00",
+  "generated_utc": "2026-12-10T08:13:10.539770+00:00",
+  "versions": {
+    "pandas": "3.0.6",
+    "numpy": "2.5.4",
+    "sklearn": "1.9.1"
+  },
+  "params": {
+    "tfidf_topics": {
+      "token_pattern": "(?u)\\b[\\w-]+\\b",
+      "min_df": 2,
+      "max_features": 1000,
+      "norm": "l2"
+    },
+    "tfidf_languages": {
+      "token_pattern": "(?u)\\b[\\w.+#-]+\\b",
+      "min_df": 2,
+      "max_features": 300,
+      "norm": "l2"
+    },
+    "tfidf_description": {
+      "stop_words": "english",
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2,
+      "max_features": 2000,
+      "sublinear_tf": true,
+      "norm": "l2"
+    },
+    "log1p_columns": [
+      "size_kb",
+      "open_issues_count",
+      "subscribers_count",
+      "closed_issues_count",
+      "total_issues_count",
+      "open_pull_requests_count",
+      "closed_pull_requests_count",
+      "merged_pull_requests_count",
+      "commits_last_30_days",
+      "commits_last_90_days",
+      "total_commits_count",
+      "total_releases_count"
+    ],
+    "scalers": [
+      "minmax",
+      "zscore (StandardScaler)",
+      "robust (RobustScaler)"
+    ]
+  },
+  "files": [
+    "eda_numeric_raw.csv",
+    "eda_numeric_log1p.csv",
+    "eda_numeric_minmax.csv",
+    "eda_numeric_zscore.csv",
+    "eda_numeric_robust.csv",
+    "tfidf_topics.npz",
+    "tfidf_topics_features.csv",
+    "tfidf_languages.npz",
+    "tfidf_languages_features.csv",
+    "tfidf_description.npz",
+    "tfidf_description_features.csv",
+    "onehot_primary_language.npz",
+    "feature_names.csv",
+    "github_model_input_metadata.csv",
+    "numeric_quality_report.csv"
+  ],
+  "normalize_dir": "D:\\HomeWork\\IE313\\Đồ án\\analysis-popularity-github-repository\\data\\processed\\chuan_hoa",
+  "encode_dir": "D:\\HomeWork\\IE313\\Đồ án\\analysis-popularity-github-repository\\data\\processed\\chuyen_doi_phan_loai",
+  "skipped": []
+}

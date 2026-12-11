@@ -1,6 +1,3 @@
 __pycache__/
 .pytest_cache/
-data/raw/*.csv
-data/processed/*.csv
-outputs/**/*
-!outputs/**/.gitkeep
+.venv/

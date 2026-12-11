@@ -22,7 +22,7 @@ def test_utils_is_a_package_folder():
 
 
 def test_output_folders_exist():
-    for d in ["outputs/figures", "outputs/tables", "outputs/reports"]:
+    for d in ["outputs/figures", "data/tables", "outputs/reports"]:
         assert (ANALYSIS / d).is_dir(), d
 
 

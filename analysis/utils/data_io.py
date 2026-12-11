@@ -5,6 +5,8 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 import pandas as pd
+import numpy as np
+from sklearn.preprocessing import MinMaxScaler, StandardScaler, RobustScaler
 
 import config as cfg
 
@@ -26,7 +28,16 @@ def read_processed(version: str) -> pd.DataFrame:
     if not path.exists():
         raise FileNotFoundError(f"Chưa có file chuẩn hóa: {path}")
     df = pd.read_csv(path, low_memory=False)
-    df[cfg.ID_COL] = df[cfg.ID_COL].astype(str)
+    raw = read_raw()
+    base = pd.read_csv(cfg.PROCESSED_FILES['raw'])
+    assert raw[cfg.ID_COL].is_unique and len(base) == len(raw) == len(df)
+    for c in set(base) & set(raw):
+        np.testing.assert_allclose(base[c], raw[c], equal_nan=True)
+    if version != 'raw':
+        log = np.log1p(base[df.columns].fillna(base[df.columns].median()))
+        expected = log if version == 'log1p' else {'minmax': MinMaxScaler, 'zscore': StandardScaler, 'robust': RobustScaler}[version]().fit_transform(log)
+        np.testing.assert_allclose(df, expected, atol=1e-8)
+    df.insert(0, cfg.ID_COL, raw[cfg.ID_COL].values)
     return df
 
 
