@@ -1,0 +1,18 @@
+{
+  "run_id": "87a345cc8dca2093",
+  "model": "Polynomial_Ridge",
+  "cv_r2": 0.5204210791259923,
+  "cv_r2_std": 0.011074406192937434,
+  "cv_mae": 0.15043202211604406,
+  "cv_mse": 0.0343346762526756,
+  "cv_rmse": 0.18528695643482282,
+  "train_r2_cv": 0.5281851037536459,
+  "gap_signed": 0.0077640246276536205,
+  "gap_cv": 0.012333605182064078,
+  "best_params": {
+    "model__alpha": 10,
+    "pre__poly__pf__degree": 2
+  },
+  "fit_seconds": 4.004107713699341,
+  "meets_targets": false
+}

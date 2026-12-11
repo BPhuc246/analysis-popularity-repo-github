@@ -1,0 +1,19 @@
+{
+  "run_id": "87a345cc8dca2093",
+  "model": "CatBoost",
+  "cv_r2": 0.6182921682130714,
+  "cv_r2_std": 0.008921414060058832,
+  "cv_mae": 0.1304514690195797,
+  "cv_mse": 0.02732531293337088,
+  "cv_rmse": 0.16529892590765097,
+  "train_r2_cv": 0.662653375817863,
+  "gap_signed": 0.04436120760479163,
+  "gap_cv": 0.04436120760479163,
+  "best_params": {
+    "model__depth": 6,
+    "model__iterations": 350,
+    "model__l2_leaf_reg": 15
+  },
+  "fit_seconds": 282.37202620506287,
+  "meets_targets": false
+}
