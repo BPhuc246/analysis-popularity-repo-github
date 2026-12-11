@@ -82,7 +82,7 @@ def normalized_versions(df_raw: pd.DataFrame) -> pd.DataFrame:
             proc = read_processed(version)
         except FileNotFoundError:
             continue
-        for col in [c for c in cfg.RAW_COUNT_COLS if c in proc.columns]:
+        for col in [c for c in proc.columns if c != cfg.ID_COL]:
             x = pd.to_numeric(proc[col], errors="coerce").dropna()
             rows.append({"version": version, "column": col, "n": len(x),
                          "mean": x.mean(), "median": x.median(), "min": x.min(), "max": x.max(),
@@ -94,7 +94,7 @@ def normalized_versions(df_raw: pd.DataFrame) -> pd.DataFrame:
 def main() -> None:
     df = read_analysis()
     log.info("Số repo phân tích: %d", len(df))
-    desc = describe_numeric(df, CENTRAL_VARS + ["log_stars", "log_forks"])
+    desc = describe_numeric(df, list(dict.fromkeys(cfg.ANALYSIS_NUMERIC + ["popularity", "log_stars", "log_forks"])))
     save_table(desc, "descriptive_stats.csv")
     for _, r in desc.iterrows():
         if r["variable"] in ("star_count", "forks_count"):

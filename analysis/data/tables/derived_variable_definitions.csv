@@ -1,0 +1,12 @@
+variable,definition,unit,note
+repo_age_days,(collected_at − created_at)/86400,ngày; âm -> NaN,tuổi repo tại snapshot
+days_since_push,(collected_at − pushed_at)/86400,ngày; âm -> NaN,thời gian từ lần push gần nhất
+days_since_update,(collected_at − updated_at)/86400,ngày,không phải lịch sử hoạt động
+created_year / created_month,năm/tháng của created_at (UTC),số nguyên,phân tích cohort
+language_count,số phần tử trong languages (parse an toàn),số,NaN nếu chuỗi hỏng
+topic_count,số phần tử trong topics (không đếm chuỗi JSON như 1 topic),số,NaN nếu hỏng
+has_readme,read_me không rỗng sau khi trim,boolean,xác minh bằng readme_length
+star_percentile,percentile của star_count trong tập (0-100),phần trăm,chỉ mô tả thứ hạng; không dùng làm feature giải thích stars
+language_group / license_group,nhóm hiếm (< MIN_GROUP_SIZE) gom thành 'Khác (nhóm hiếm)',nhóm,xem rare_category_rules.csv
+"log_stars, log_forks, log_open_issues, log_size_kb",log1p của biến đếm không âm,log đơn vị,dùng để trực quan/kiểm định
+analysis_valid,có star_count và forks_count,0/1,điều kiện cho phân tích popularity

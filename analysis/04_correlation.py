@@ -95,7 +95,7 @@ def invariance_check(df: pd.DataFrame, m_raw: pd.DataFrame) -> pd.DataFrame:
         rows.append({"version": version, "columns": ", ".join(cols), "n_matched": len(merged),
                      "max_abs_diff_spearman_vs_raw": diff, "max_abs_diff_pearson_vs_raw": diff_p,
                      "conclusion": "trùng raw (phép affine không đổi tương quan)" if max(diff, diff_p) < 1e-6
-                     else "khác raw: kiểm tra phép biến đổi phi tuyến hoặc ghép dữ liệu"})
+                     else "khác raw: log1p trước scaler có thể đổi Pearson; kiểm tra reconstruction ở bước 01"})
     _ = raw_sp
     return pd.DataFrame(rows)
 

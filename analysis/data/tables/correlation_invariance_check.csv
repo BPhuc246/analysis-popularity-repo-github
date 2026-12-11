@@ -1,0 +1,6 @@
+version,columns,n_matched,max_abs_diff_spearman_vs_raw,max_abs_diff_pearson_vs_raw,conclusion
+raw,"open_issues_count, size_kb",11926,0.0,0.0,trùng raw (phép affine không đổi tương quan)
+log1p,"open_issues_count, size_kb",11926,0.0,0.21503137299406427,khác raw: log1p trước scaler có thể đổi Pearson; kiểm tra reconstruction ở bước 01
+minmax,"open_issues_count, size_kb",11926,0.0,0.2150313729940635,khác raw: log1p trước scaler có thể đổi Pearson; kiểm tra reconstruction ở bước 01
+zscore,"open_issues_count, size_kb",11926,0.0,0.21503137299406433,khác raw: log1p trước scaler có thể đổi Pearson; kiểm tra reconstruction ở bước 01
+robust,"open_issues_count, size_kb",11926,0.0,0.2150313729940661,khác raw: log1p trước scaler có thể đổi Pearson; kiểm tra reconstruction ở bước 01

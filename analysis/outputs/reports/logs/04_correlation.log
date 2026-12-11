@@ -1,0 +1,25 @@
+2026-12-11 14:36:33,938 | WARNING | Bỏ biến hằng số khỏi ma trận tương quan: ['total_contributors_count']
+2026-12-11 14:36:34,104 | INFO | star_count ~ open_issues_count [raw] n=11926 | r=0.341 (p=6e-322) | ρ=0.367 (p_Holm=0) → trung bình
+2026-12-11 14:36:34,104 | INFO | star_count ~ open_issues_count [log1p] n=11926 | r=0.413 (p=0) | ρ=0.367 (p_Holm=0) → trung bình
+2026-12-11 14:36:34,104 | INFO | star_count ~ size_kb [raw] n=11926 | r=0.059 (p=1.2e-10) | ρ=0.153 (p_Holm=1.7e-62) → yếu
+2026-12-11 14:36:34,104 | INFO | star_count ~ size_kb [log1p] n=11926 | r=0.168 (p=5.4e-76) | ρ=0.153 (p_Holm=1.7e-62) → yếu
+2026-12-11 14:36:34,105 | INFO | star_count ~ repo_age_days [raw] n=11926 | r=-0.047 (p=2.8e-07) | ρ=-0.119 (p_Holm=1.7e-38) → yếu
+2026-12-11 14:36:34,105 | INFO | star_count ~ repo_age_days [log1p] n=11926 | r=-0.072 (p=2.6e-15) | ρ=-0.119 (p_Holm=1.7e-38) → yếu
+2026-12-11 14:36:34,105 | INFO | star_count ~ days_since_push [raw] n=11704 | r=-0.096 (p=3.1e-25) | ρ=-0.216 (p_Holm=2.4e-122) → yếu
+2026-12-11 14:36:34,105 | INFO | star_count ~ days_since_push [log1p] n=11704 | r=-0.223 (p=9.8e-132) | ρ=-0.216 (p_Holm=2.4e-122) → yếu
+2026-12-11 14:36:34,105 | INFO | forks_count ~ open_issues_count [raw] n=11926 | r=0.331 (p=1.2e-303) | ρ=0.361 (p_Holm=0) → trung bình
+2026-12-11 14:36:34,105 | INFO | forks_count ~ open_issues_count [log1p] n=11926 | r=0.405 (p=0) | ρ=0.361 (p_Holm=0) → trung bình
+2026-12-11 14:36:34,105 | INFO | forks_count ~ size_kb [raw] n=11926 | r=0.056 (p=1.1e-09) | ρ=0.149 (p_Holm=3.1e-59) → yếu
+2026-12-11 14:36:34,106 | INFO | forks_count ~ size_kb [log1p] n=11926 | r=0.158 (p=9.9e-68) | ρ=0.149 (p_Holm=3.1e-59) → yếu
+2026-12-11 14:36:34,106 | INFO | forks_count ~ repo_age_days [raw] n=11926 | r=-0.035 (p=0.00014) | ρ=-0.088 (p_Holm=8.8e-22) → rất yếu
+2026-12-11 14:36:34,106 | INFO | forks_count ~ repo_age_days [log1p] n=11926 | r=-0.037 (p=6.3e-05) | ρ=-0.088 (p_Holm=8.8e-22) → rất yếu
+2026-12-11 14:36:34,106 | INFO | forks_count ~ days_since_push [raw] n=11704 | r=-0.053 (p=7.5e-09) | ρ=-0.143 (p_Holm=4.6e-54) → yếu
+2026-12-11 14:36:34,106 | INFO | forks_count ~ days_since_push [log1p] n=11704 | r=-0.149 (p=2.7e-59) | ρ=-0.143 (p_Holm=4.6e-54) → yếu
+2026-12-11 14:36:34,106 | INFO | star_count ~ forks_count [raw] n=11926 | r=0.757 (p=0) | ρ=0.725 (p_Holm=0) → mạnh
+2026-12-11 14:36:34,107 | INFO | star_count ~ forks_count [log1p] n=11926 | r=0.760 (p=0) | ρ=0.725 (p_Holm=0) → mạnh
+2026-12-11 14:36:35,042 | INFO | Kiểm chứng [raw]: trùng raw (phép affine không đổi tương quan) (max sai khác Spearman = 0)
+2026-12-11 14:36:35,043 | INFO | Kiểm chứng [log1p]: khác raw: log1p trước scaler có thể đổi Pearson; kiểm tra reconstruction ở bước 01 (max sai khác Spearman = 0)
+2026-12-11 14:36:35,043 | INFO | Kiểm chứng [minmax]: khác raw: log1p trước scaler có thể đổi Pearson; kiểm tra reconstruction ở bước 01 (max sai khác Spearman = 0)
+2026-12-11 14:36:35,043 | INFO | Kiểm chứng [zscore]: khác raw: log1p trước scaler có thể đổi Pearson; kiểm tra reconstruction ở bước 01 (max sai khác Spearman = 0)
+2026-12-11 14:36:35,043 | INFO | Kiểm chứng [robust]: khác raw: log1p trước scaler có thể đổi Pearson; kiểm tra reconstruction ở bước 01 (max sai khác Spearman = 0)
+2026-12-11 14:36:35,043 | INFO | Hoàn tất 04_correlation

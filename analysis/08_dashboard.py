@@ -152,100 +152,220 @@ def rq_answers(df: pd.DataFrame) -> None:
 
 
 # ------------------------- Streamlit -------------------------
+# Lucide SVG icons (ISC; https://lucide.dev/license), bundled for offline use.
+ICONS = {
+    "sliders": '<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M2 14h4M10 8h4M18 16h4"/>',
+    "chart": '<path d="M3 3v18h18M8 16v-3M13 16V8M18 16V5"/>',
+    "tag": '<path d="M20 13.5 13.5 20a2 2 0 0 1-2.8 0L3 12.3V3h9.3l7.7 7.7a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r=".5"/>',
+    "star": '<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/>',
+    "database": '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/>',
+    "activity": '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+}
+
+LANGUAGE_CHARTS = {4, 11, 12, 13, 15, 16, 18, 19, 20, 22, 24}
+
+
+def visible_charts(df):
+    single = df["language_group"].nunique() <= 1
+    return [c for c in CHARTS if not (single and c["n"] in LANGUAGE_CHARTS)]
+
+
+def topic_list(value):
+    import json
+    import ast
+    if isinstance(value, str):
+        try:
+            value = json.loads(value)
+        except (ValueError, TypeError):
+            try:
+                value = ast.literal_eval(value)
+            except (ValueError, SyntaxError):
+                return []
+    if not isinstance(value, (list, tuple)):
+        return []
+    return sorted({v.strip().lower() for v in value if isinstance(v, str) and v.strip()})
+
+
+def topic_tables(df):
+    cols = [cfg.ID_COL, "created_year", "star_count", "forks_count"]
+    x = df.drop_duplicates(cfg.ID_COL)[cols].copy()
+    x["topic"] = df.drop_duplicates(cfg.ID_COL)["topics"].map(topic_list)
+    long = x.explode("topic").dropna(subset=["topic"])
+    summary = long.groupby("topic").agg(repo_count=(cfg.ID_COL, "nunique"),
+        median_stars=("star_count", "median"), median_forks=("forks_count", "median"))
+    summary["share_pct"] = 100 * summary.repo_count / max(len(x), 1)
+    return long, summary.sort_values("repo_count", ascending=False).reset_index()
+
+
 def run_streamlit() -> None:
     import streamlit as st
+    from html import escape
 
-    st.set_page_config(page_title="GitHub Repository Popularity - Dashboard", layout="wide")
+    st.set_page_config(page_title="GitHub Repository Analytics", layout="wide")
+    st.markdown("""<style>
+    .block-container {max-width: 1450px; padding-top: 2rem;}
+    [data-testid="stMetric"] {border:1px solid #94a3b855; border-radius:14px; padding:16px;}
+    [data-testid="stSidebar"] {border-right:1px solid #94a3b844;}
+    .eda-heading {display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.2rem;margin-top:1rem;}
+    .eda-icon {display:inline-flex;color:#0d9488;align-items:center;}
+    .eda-hero {padding:24px;border:1px solid #94a3b855;border-radius:18px;background:linear-gradient(110deg,#0f766e18,#2563eb12);margin-bottom:18px;}
+    .eda-hero h1 {font-size:2rem;margin:0;}
+    </style>""", unsafe_allow_html=True)
+
+    def icon(name):
+        return '<span class="eda-icon"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+ICONS[name]+'</svg></span>'
+
+    def heading(title, description, symbol="chart"):
+        st.markdown(f'<div class="eda-heading">{icon(symbol)}<span>{escape(title)}</span></div>', unsafe_allow_html=True)
+        st.caption(description)
 
     @st.cache_data(show_spinner=False)
     def load():
         return read_analysis()
 
     base = load()
-    st.title("GitHub Repository Popularity - Dashboard EDA")
-    st.caption("Mỗi biểu đồ kèm câu hỏi, cách đọc, nhận xét tính từ dữ liệu đang lọc, giới hạn và syntax.")
-
+    st.markdown(f'<div class="eda-hero">{icon("activity")} IE313 / EXPLORATORY DATA ANALYSIS<h1>GitHub Repository Analytics</h1><p>Khám phá các yếu tố liên quan đến mức độ phổ biến của repository.</p></div>', unsafe_allow_html=True)
     with st.sidebar:
-        st.header("Bộ lọc")
-        version = st.selectbox("Bản dữ liệu", ["raw", "minmax", "scale", "zscore"],
-                               help="raw là số thật. Các bản chuẩn hóa chỉ dùng để so thang đo, không diễn giải như stars thật.")
+        heading("Bộ lọc", "Áp dụng cho KPI, biểu đồ và Topics.", "sliders")
+        version = st.selectbox("Bản dữ liệu", ["raw", "log1p", "minmax", "zscore", "robust"])
         langs = sorted(base["language_group"].dropna().unique())
-        sel_langs = st.multiselect("Ngôn ngữ chính (nhóm)", langs, default=langs)
+        mode = st.radio("Phạm vi ngôn ngữ", ["Tất cả", "Tùy chọn"], horizontal=True)
+        sel_langs = langs if mode == "Tất cả" else st.multiselect("Ngôn ngữ chính (nhóm)", langs, default=langs[:1])
         lics = sorted(base["license_group"].dropna().unique())
         sel_lics = st.multiselect("Giấy phép (nhóm)", lics, default=lics)
         years = base["created_year"].dropna().astype(int)
         y0, y1 = int(years.min()), int(years.max())
-        yr = st.slider("Năm tạo repo", y0, y1, (y0, y1))
+        yr = st.slider("Năm tạo repo", y0, y1, (y0, y1)) if y0 < y1 else (y0, y1)
         wiki = st.selectbox("Có Wiki", ["Tất cả", "Có", "Không"])
         issues = st.selectbox("Có Issues", ["Tất cả", "Có", "Không"])
-
-    d = base[base["language_group"].isin(sel_langs) & base["license_group"].isin(sel_lics)]
-    d = d[d["created_year"].between(yr[0], yr[1]) | d["created_year"].isna()]
-    if wiki != "Tất cả":
-        d = d[d["has_wiki"].astype(float) == (1.0 if wiki == "Có" else 0.0)]
-    if issues != "Tất cả":
-        d = d[d["has_issues"].astype(float) == (1.0 if issues == "Có" else 0.0)]
-    if version != "raw":
-        d = version_view(d, version)
-        st.warning(f"Đang xem bản '{version}': các cột số là giá trị chuẩn hóa, KHÔNG phải số stars/forks thật.")
-    st.write(f"Số repo sau khi lọc: **{len(d):,}** / {len(base):,}")
+    d = base[base.language_group.isin(sel_langs) & base.license_group.isin(sel_lics)]
+    d = d[d.created_year.between(*yr) | d.created_year.isna()]
+    for col, choice in [("has_wiki", wiki), ("has_issues", issues)]:
+        if choice != "Tất cả":
+            d = d[d[col].astype(float) == (1.0 if choice == "Có" else 0.0)]
+    st.caption(f"Đang xem {len(d):,} / {len(base):,} repository")
     if d.empty:
-        st.error("Không có repo nào khớp bộ lọc. Hãy nới bộ lọc.")
+        st.warning("Không có repository phù hợp. Hãy điều chỉnh bộ lọc.")
         return
-
-    tabs = st.tabs(["Tổng quan", "Độ phân bố-độ trải", "Tương quan", "So sánh",
-                    "So sánh với tổng thể", "Tiến triển", "Gom nhóm & ANOVA", "Kết luận"])
-    with tabs[0]:
-        c1, c2, c3, c4 = st.columns(4)
-        for col, (k, v) in zip([c1, c2, c3, c4], list(kpis(d).items())[:4]):
-            col.metric(k, v)
-        c1, c2, c3 = st.columns(3)
-        for col, (k, v) in zip([c1, c2, c3], list(kpis(d).items())[4:]):
-            col.metric(k, v)
-        st.subheader("Thiếu dữ liệu theo cột (toàn bộ dữ liệu gốc)")
-        miss = pd.read_csv(cfg.TABLE_DIR / "missing_report.csv") if (cfg.TABLE_DIR / "missing_report.csv").exists() else None
-        if miss is not None:
-            st.dataframe(miss.sort_values("missing_pct", ascending=False), hide_index=True)
-
-    families = {"Độ phân bố-độ trải": tabs[1], "Tương quan": tabs[2], "So sánh": tabs[3],
-                "So sánh với tổng thể": tabs[4], "Tiến triển": tabs[5]}
-    for fam, tab in families.items():
-        with tab:
-            for spec in [c for c in CHARTS if c["family"] == fam]:
-                st.subheader(f"{spec['n']:02d}. {spec['name']}")
-                st.markdown(f"**Câu hỏi:** {spec['question']}  \n**Dữ liệu:** {spec['data']}  \n"
-                            f"**Cách đọc:** {spec['reading']}")
-                if spec["kind"] == "fig":
-                    fig = plt.figure(figsize=(7.5, 7.5))
-                    facts = spec["fn"](d, fig)
-                else:
-                    fig, ax = plt.subplots(figsize=(9.5, 5.5))
-                    facts = spec["fn"](d, ax)
-                st.pyplot(fig, clear_figure=True)
-                plt.close("all")
-                st.markdown("**Nhận xét (từ dữ liệu đang lọc):**")
-                for f_ in facts:
-                    st.markdown(f"- {f_}")
-                st.markdown(f"**Giới hạn:** {spec['limits']}")
-                with st.expander("Syntax Matplotlib"):
+    if version != "raw":
+        with st.expander("Thống kê bản chuẩn hóa", expanded=True):
+            st.caption("KPI và biểu đồ vẫn dùng đơn vị gốc.")
+            proc = read_processed(version)
+            st.dataframe(proc[proc[cfg.ID_COL].isin(d[cfg.ID_COL])].drop(columns=cfg.ID_COL).describe())
+    single = d.language_group.nunique() <= 1
+    if single:
+        st.info("Đang xem một nhóm ngôn ngữ; các biểu đồ so sánh ngôn ngữ được ẩn tự động.")
+    labels = ["Tổng quan", "Độ phân bố-độ trải", "Tương quan", "So sánh", "So sánh với tổng thể", "Tiến triển", "Topics", "Gom nhóm & ANOVA", "Kết luận"]
+    # Radio navigation renders only the selected page, unlike eager Streamlit tabs.
+    page = st.radio("Nội dung phân tích", labels, horizontal=True, label_visibility="collapsed")
+    if page == "Tổng quan":
+        heading("Tổng quan dữ liệu", "Các chỉ số chính của tập repository đang lọc.", "database")
+        metrics = kpis(d)
+        if single:
+            metrics.pop("Số ngôn ngữ", None)
+        for i in range(0, len(metrics), 4):
+            batch = list(metrics.items())[i:i+4]
+            for col, (k, v) in zip(st.columns(len(batch)), batch):
+                col.metric(k, v)
+        heading("1. Thống kê mô tả (Descriptive Statistics)", "Tóm tắt hướng trung tâm, độ phân tán và hình dạng của các biến số trong tập đang lọc.")
+        nums = d[[c for c in cfg.ANALYSIS_NUMERIC if c in d]].apply(pd.to_numeric, errors="coerce")
+        stats = nums.describe().T.assign(skewness=nums.skew(), kurtosis=nums.kurt())
+        st.dataframe(stats, use_container_width=True)
+        heading("2. Chất lượng dữ liệu", "Tỷ lệ thiếu theo cột trong toàn bộ dữ liệu gốc, không áp dụng bộ lọc.")
+        path = cfg.TABLE_DIR / "missing_report.csv"
+        if path.exists():
+            st.dataframe(pd.read_csv(path).sort_values("missing_pct", ascending=False), hide_index=True)
+    elif page in labels[1:6]:
+        for spec in [c for c in visible_charts(d) if c["family"] == page]:
+            heading(f"{spec['n']:02d}. {spec['name']}", spec["question"] + " " + spec["why"])
+            with st.container(border=True):
+                fig = plt.figure(figsize=(8, 7)) if spec["kind"] == "fig" else plt.figure(figsize=(10, 5.5))
+                try:
+                    if spec["n"] == 2 and d.star_count.nunique() < 2:
+                        st.info("Không đủ giá trị khác nhau để ước lượng KDE.")
+                        continue
+                    if spec["n"] == 7 and d.star_count.nunique() < 2:
+                        st.info("Stars không có biến thiên để tính tương quan.")
+                        continue
+                    facts = spec["fn"](d, fig if spec["kind"] == "fig" else fig.add_subplot(111))
+                    fig.tight_layout()
+                    st.pyplot(fig)
+                    for fact in facts:
+                        st.markdown(f"- {fact}")
+                except (ValueError, IndexError, KeyError, np.linalg.LinAlgError) as exc:
+                    st.warning(f"Không thể vẽ với tập đang lọc: {exc}")
+                finally:
+                    plt.close(fig)
+                with st.expander("Dữ liệu, cách đọc, giới hạn và syntax"):
+                    st.write(spec["data"]); st.write(spec["reading"]); st.write(spec["limits"])
                     st.code(spec["syntax"], language="python")
-
-    with tabs[6]:
-        st.subheader("ANOVA (kết quả chạy trên toàn bộ dữ liệu, không theo bộ lọc)")
-        ap = cfg.TABLE_DIR / "anova_results.csv"
-        if ap.exists():
-            st.dataframe(pd.read_csv(ap), hide_index=True)
-        st.subheader("Bảng gom nhóm")
-        gp = cfg.TABLE_DIR / "groupby_summary.csv"
-        if gp.exists():
-            st.dataframe(pd.read_csv(gp), hide_index=True)
-        st.subheader("Hồ sơ cụm K-Means (mô tả, không đặt tên)")
-        cp = cfg.TABLE_DIR / "cluster_profile.csv"
-        if cp.exists():
-            st.dataframe(pd.read_csv(cp), hide_index=True)
-    with tabs[7]:
+    elif page == "Topics":
+        heading("Phân tích chủ đề", "Khám phá nhãn chủ đề GitHub theo số repository, mức độ phổ biến và cohort năm tạo.", "tag")
+        long, summary = topic_tables(d)
+        tagged = long[cfg.ID_COL].nunique()
+        a,b,c = st.columns(3)
+        a.metric("Chủ đề khác nhau", f"{len(summary):,}")
+        b.metric("Repo có chủ đề", f"{tagged:,}")
+        c.metric("Tỷ lệ có chủ đề", f"{100*tagged/len(d):.1f}%")
+        st.caption("Một repo có thể thuộc nhiều topic; tổng tỷ trọng có thể vượt 100%.")
+        if summary.empty:
+            st.info("Không có topic hợp lệ trong tập đang lọc.")
+            return
+        top_n = st.selectbox("Số chủ đề hiển thị", [5, 10, 15, 20], index=1)
+        top = summary.head(top_n)
+        heading("1. Chủ đề phổ biến nhất", "Đếm repository duy nhất theo từng topic và so sánh tỷ trọng trên toàn tập đang lọc.")
+        fig, ax = plt.subplots(figsize=(9, max(3, len(top)*.35)))
+        ax.barh(top.topic[::-1], top.repo_count[::-1], color="#0d9488"); ax.set_xlabel("Số repository")
+        fig.tight_layout(); st.pyplot(fig); plt.close(fig)
+        st.dataframe(top, hide_index=True, use_container_width=True)
+        heading("2. Mức độ phổ biến theo chủ đề", "So sánh median stars của các topic đủ ít nhất 30 repository; không suy ra tác động nhân quả.", "star")
+        eligible = summary[summary.repo_count >= 30].nlargest(top_n, "median_stars")
+        if eligible.empty:
+            st.info("Không có chủ đề đủ 30 repository.")
+        else:
+            fig, ax = plt.subplots(figsize=(9, max(3, len(eligible)*.35)))
+            ax.barh(eligible.topic[::-1], eligible.median_stars[::-1], color="#2563eb"); ax.set_xlabel("Median stars")
+            fig.tight_layout(); st.pyplot(fig); plt.close(fig)
+            st.dataframe(eligible, hide_index=True)
+        heading("3. Xu hướng chủ đề theo năm tạo", "Đếm repo theo cohort năm tạo hoặc tỷ lệ trong cohort. Topic là nhãn tại snapshot, không phải lịch sử gắn nhãn.", "activity")
+        selected = st.multiselect("Chủ đề theo dõi", summary.topic.tolist(), default=summary.topic.head(5).tolist())
+        cohort = d.drop_duplicates(cfg.ID_COL).dropna(subset=["created_year"]).groupby("created_year")[cfg.ID_COL].nunique()
+        if selected and not cohort.empty:
+            trend = pd.crosstab(long.created_year, long.topic).reindex(index=cohort.index, columns=selected, fill_value=0)
+            unit = st.radio("Thang đo xu hướng", ["Số repo", "% trong cohort"], horizontal=True)
+            if unit != "Số repo":
+                trend = trend.div(cohort, axis=0)*100
+            fig, ax = plt.subplots(figsize=(10, 4.5)); trend.plot(ax=ax, marker="o"); ax.set_ylabel(unit); ax.set_xlabel("Năm tạo repository")
+            fig.tight_layout(); st.pyplot(fig); plt.close(fig)
+            st.caption("Năm cuối có thể chưa đầy đủ; không đo tăng trưởng stars hoặc số lần topic được gắn.")
+        else:
+            st.info("Chọn chủ đề và dữ liệu có năm tạo để xem xu hướng.")
+        st.download_button("Tải thống kê Topics (CSV)", summary.to_csv(index=False).encode("utf-8-sig"), "topics_summary.csv", "text/csv")
+    elif page == "Gom nhóm & ANOVA":
+        st.info("Các bảng dưới đây là kết quả toàn mẫu, không thay đổi theo bộ lọc.")
+        for title, desc, name in [("ANOVA", "Kiểm định khác biệt trung bình log stars giữa các nhóm.", "anova_results"), ("Bảng gom nhóm", "Tóm tắt các thuộc tính theo nhóm.", "groupby_summary"), ("Hồ sơ cụm K-Means", "Mô tả đặc trưng của các cụm repository.", "cluster_profile")]:
+            heading(title, desc)
+            path = cfg.TABLE_DIR / (name + ".csv")
+            if path.exists():
+                table = pd.read_csv(path)
+                if single and "factor" in table:
+                    table = table[table.factor != "language_group"]
+                st.dataframe(table, hide_index=True)
+    else:
+        for title, desc, name in [("Thống kê mô tả", "Tóm tắt phân phối toàn mẫu.", "descriptive_stats"), ("Dữ liệu chuẩn hóa", "So sánh các thang đo toàn mẫu.", "normalized_versions_descriptive"), ("TF-IDF Topics", "Trọng số chủ đề tổng hợp toàn mẫu.", "tfidf_topics_summary"), ("TF-IDF Languages", "Trọng số ngôn ngữ tổng hợp toàn mẫu.", "tfidf_languages_summary"), ("TF-IDF Description", "Trọng số từ mô tả toàn mẫu.", "tfidf_description_summary"), ("One-hot Language", "Tần suất đặc trưng ngôn ngữ toàn mẫu.", "onehot_primary_language_summary")]:
+            if single and name in {"tfidf_languages_summary", "onehot_primary_language_summary"}: continue
+            path = cfg.TABLE_DIR / (name + ".csv")
+            if path.exists():
+                heading(title, desc); st.dataframe(pd.read_csv(path)); st.download_button("Tải CSV", path.read_bytes(), file_name=path.name, key=name)
         rq = cfg.REPORT_DIR / "rq_answers.md"
-        st.markdown(rq.read_text(encoding="utf-8") if rq.exists() else "Chưa có rq_answers.md; chạy 08_dashboard.py.")
+        heading("Kết luận nghiên cứu", "Kết quả toàn mẫu và giới hạn diễn giải.")
+        if rq.exists():
+            text = rq.read_text(encoding="utf-8")
+            if single:
+                st.caption("Kết luận nghiên cứu bên dưới vẫn mô tả toàn mẫu.")
+            st.markdown(text)
+        else:
+            st.info("Chưa có kết luận.")
 
 
 def main() -> None:
