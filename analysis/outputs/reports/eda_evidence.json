@@ -1,0 +1,3668 @@
+{
+  "metadata": {
+    "source_archive": "analysis(5).zip",
+    "date": "2026-12-12",
+    "description": "Fresh calculations from source CSVs/matrices; source files unchanged."
+  },
+  "sources": {
+    "data/processed/chuan_hoa/eda_numeric_log1p.csv": {
+      "bytes": 2293069,
+      "sha256": "55448ca2a6b57f917235a4722c610b6809a026f0955e6a10fd5bc91aadcfbb52"
+    },
+    "data/processed/chuan_hoa/eda_numeric_minmax.csv": {
+      "bytes": 2415774,
+      "sha256": "a620b948a2042072969af8b03d8d5e431d832401570b191591c43977c4050663"
+    },
+    "data/processed/chuan_hoa/eda_numeric_raw.csv": {
+      "bytes": 1725416,
+      "sha256": "87ea60d768a35d725e94b7bd241bfb74b6e4aa407e37a8a6085100495db4af8e"
+    },
+    "data/processed/chuan_hoa/eda_numeric_robust.csv": {
+      "bytes": 2704427,
+      "sha256": "f2eed35e81ca180a19e443f94e8c7555de5edd9bcc411fed09a1ba0e5b65ea3b"
+    },
+    "data/processed/chuan_hoa/eda_numeric_zscore.csv": {
+      "bytes": 2814994,
+      "sha256": "723b59a5d4bfba7cce7dc3a8e0ae5eeec078f143f86f20e64fd9c09117e851de"
+    },
+    "data/processed/chuyen_doi_phan_loai/feature_names.csv": {
+      "bytes": 2641,
+      "sha256": "02ac99b304e50c04397fae57d7b9492e0610f646a912d6882d13ab8aa1e230fd"
+    },
+    "data/processed/chuyen_doi_phan_loai/onehot_primary_language.npz": {
+      "bytes": 35901,
+      "sha256": "bc69380b4f9a306a1f8a5cdf493de181179701fa9a6eb843674c6c30bdad877d"
+    },
+    "data/processed/chuyen_doi_phan_loai/tfidf_description.npz": {
+      "bytes": 492164,
+      "sha256": "079e8d9c00897d1dde664b404f075670ff541dadd761d45e7014fc1b850ad815"
+    },
+    "data/processed/chuyen_doi_phan_loai/tfidf_description_features.csv": {
+      "bytes": 19273,
+      "sha256": "f16c740b5798e60c5f0c4a2e867c0b8d52720d7b5c2bc9b5a3a33c3eb481e7c8"
+    },
+    "data/processed/chuyen_doi_phan_loai/tfidf_languages.npz": {
+      "bytes": 216226,
+      "sha256": "72c1bf00194852714954881cbc7e4d2932f936c7ac42c811f47e0b724e99623d"
+    },
+    "data/processed/chuyen_doi_phan_loai/tfidf_languages_features.csv": {
+      "bytes": 1957,
+      "sha256": "e205a68352c56a3135da93cf3eb1e044a13640630f2f72218ef1b9c25425cfd8"
+    },
+    "data/processed/chuyen_doi_phan_loai/tfidf_topics.npz": {
+      "bytes": 295673,
+      "sha256": "48b7b9441966944e9839cd34247591250755438de28a00ce14af894869cfcc0a"
+    },
+    "data/processed/chuyen_doi_phan_loai/tfidf_topics_features.csv": {
+      "bytes": 11214,
+      "sha256": "6154e02cd77f83d214de3131d9f340a20d8fc17fd7d76ce498c17ced7231fb95"
+    },
+    "data/processed/eda_report.csv": {
+      "bytes": 1863,
+      "sha256": "4d19559995d2094febcaf9330ee2bb0f3bce52c9fbd5396494793974931e9600"
+    },
+    "data/processed/feature_manifest.json": {
+      "bytes": 1844,
+      "sha256": "3d7bb41835cbfd52afcf2c1b8122e6076fed0f31e8a8873c75f56e40ea321c98"
+    },
+    "data/processed/github_clean.csv": {
+      "bytes": 7150677,
+      "sha256": "0600b7f1311f83528d09b3eabb5c2be5dc1551faaa7a9e8aa32423564b1902ec"
+    },
+    "data/processed/github_features.csv": {
+      "bytes": 5789415,
+      "sha256": "764301a2fcb645c50157f4ec448e2e86da15eff43dbca244c8775871c4086cb4"
+    },
+    "data/processed/numeric_quality_report.csv": {
+      "bytes": 1260,
+      "sha256": "70d32efaa0cd15d1ef4c0404cacfb1274a55be0e69065c45a77565970e705d8a"
+    },
+    "data/processed/preprocessing_manifest.json": {
+      "bytes": 2128,
+      "sha256": "334c6da377dbd992c52a7cd70caeb2edaaa6f2ac725fa23e26c8dfd81e31df66"
+    },
+    "data/raw/github_repos_chua_chuan_hoa_raw.csv": {
+      "bytes": 5602790,
+      "sha256": "57adc96ad4d44e0c18defad9ef444539255714881d75043de62f61df4c4d6c2e"
+    }
+  },
+  "overview": {
+    "raw": {
+      "rows": 12000,
+      "columns": 21,
+      "unique_repo_ids": 12000,
+      "duplicate_repo_ids": 0,
+      "missing_cells": 2300,
+      "missing_cells_pct": 0.9126984126984128
+    },
+    "clean": {
+      "rows": 11926,
+      "columns": 40,
+      "unique_repo_ids": 11926,
+      "duplicate_repo_ids": 0,
+      "missing_cells": 38991,
+      "missing_cells_pct": 8.173528425289284
+    },
+    "features": {
+      "rows": 11926,
+      "columns": 32,
+      "unique_repo_ids": 11926,
+      "duplicate_repo_ids": 0,
+      "missing_cells": 3219,
+      "missing_cells_pct": 0.8434827268153614
+    }
+  },
+  "retention": {
+    "retained": 11926,
+    "raw_not_in_clean": 74,
+    "clean_not_in_raw": 0,
+    "clean_feature_id_symmetric_difference": 0,
+    "retained_pct": 99.38333333333334,
+    "manifest_status_counts": {
+      "ok": 11926,
+      "not_found": 74
+    },
+    "manifest_dropped_missing_target": 0,
+    "caveat": "74 missing IDs are confirmed; per-ID not_found cannot be independently checked in raw because raw has no enrichment_status. Cause comes from feature_manifest.json."
+  },
+  "missing": {
+    "raw": [
+      {
+        "variable": "repo_id",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 12000
+      },
+      {
+        "variable": "owner",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 12000
+      },
+      {
+        "variable": "repo_name",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 12000
+      },
+      {
+        "variable": "full_name",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 12000
+      },
+      {
+        "variable": "primary_language",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 12000
+      },
+      {
+        "variable": "languages",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 12000
+      },
+      {
+        "variable": "description",
+        "missing": 643,
+        "missing_pct": 5.358333333333333,
+        "valid": 11357
+      },
+      {
+        "variable": "read_me",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 12000
+      },
+      {
+        "variable": "topics",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 12000
+      },
+      {
+        "variable": "license_key",
+        "missing": 1657,
+        "missing_pct": 13.808333333333334,
+        "valid": 10343
+      },
+      {
+        "variable": "created_at",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 12000
+      },
+      {
+        "variable": "updated_at",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 12000
+      },
+      {
+        "variable": "pushed_at",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 12000
+      },
+      {
+        "variable": "collected_at",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 12000
+      },
+      {
+        "variable": "star_count",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 12000
+      },
+      {
+        "variable": "forks_count",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 12000
+      },
+      {
+        "variable": "open_issues_count",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 12000
+      },
+      {
+        "variable": "size_kb",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 12000
+      },
+      {
+        "variable": "has_issues",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 12000
+      },
+      {
+        "variable": "has_wiki",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 12000
+      },
+      {
+        "variable": "default_branch",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 12000
+      }
+    ],
+    "clean": [
+      {
+        "variable": "repo_id",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "owner",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "repo_name",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "full_name",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "primary_language",
+        "missing": 941,
+        "missing_pct": 7.8903236625859465,
+        "valid": 10985
+      },
+      {
+        "variable": "languages",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "description",
+        "missing": 637,
+        "missing_pct": 5.341271172228744,
+        "valid": 11289
+      },
+      {
+        "variable": "read_me",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "topics",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "license_key",
+        "missing": 1635,
+        "missing_pct": 13.709542176756667,
+        "valid": 10291
+      },
+      {
+        "variable": "created_at",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "updated_at",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "pushed_at",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "collected_at",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "star_count",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "forks_count",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "open_issues_count",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "size_kb",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "has_issues",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "has_wiki",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "default_branch",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "enrichment_status",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "enrichment_error",
+        "missing": 11926,
+        "missing_pct": 100.0,
+        "valid": 0
+      },
+      {
+        "variable": "enrichment_collected_at",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "subscribers_count",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "closed_issues_count",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "total_issues_count",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "open_pull_requests_count",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "closed_pull_requests_count",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "merged_pull_requests_count",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "commits_last_30_days",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "commits_last_90_days",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "total_commits_count",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "total_contributors_count",
+        "missing": 11926,
+        "missing_pct": 100.0,
+        "valid": 0
+      },
+      {
+        "variable": "total_releases_count",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "last_commit_date",
+        "missing": 11926,
+        "missing_pct": 100.0,
+        "valid": 0
+      },
+      {
+        "variable": "read_me_present",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "has_issues_flag",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "has_wiki_flag",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "popularity",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      }
+    ],
+    "features": [
+      {
+        "variable": "repo_id",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "full_name",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "popularity",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "size_kb",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "open_issues_count",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "subscribers_count",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "closed_issues_count",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "total_issues_count",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "open_pull_requests_count",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "closed_pull_requests_count",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "merged_pull_requests_count",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "commits_last_30_days",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "commits_last_90_days",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "total_commits_count",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "total_releases_count",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "repo_age_days",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "days_since_last_push",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "commit_rate_90d",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "issue_close_ratio",
+        "missing": 525,
+        "missing_pct": 4.4021465705181955,
+        "valid": 11401
+      },
+      {
+        "variable": "pr_merge_ratio",
+        "missing": 989,
+        "missing_pct": 8.29280563474761,
+        "valid": 10937
+      },
+      {
+        "variable": "description_length",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "num_languages",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "num_topics",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "readme_present",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "has_issues",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "has_wiki",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "primary_language",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "license_key",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "languages_list",
+        "missing": 0,
+        "missing_pct": 0.0,
+        "valid": 11926
+      },
+      {
+        "variable": "topics_text",
+        "missing": 129,
+        "missing_pct": 1.081670300184471,
+        "valid": 11797
+      },
+      {
+        "variable": "languages_text",
+        "missing": 939,
+        "missing_pct": 7.873553580412544,
+        "valid": 10987
+      },
+      {
+        "variable": "description_text",
+        "missing": 637,
+        "missing_pct": 5.341271172228744,
+        "valid": 11289
+      }
+    ]
+  },
+  "target": {
+    "formula": "popularity_v1 = (rank_pct(star_count)+rank_pct(forks_count))/2",
+    "rank_method": "average, pct=True",
+    "max_abs_formula_error": 1.1102230246251565e-16,
+    "max_abs_clean_feature_difference": 0.0,
+    "range": [
+      0.0073159483481469,
+      0.999916149589133
+    ],
+    "mean": 0.5000419252054336,
+    "median": 0.4831879926211638,
+    "rerank_after_filter": false
+  },
+  "descriptive": [
+    {
+      "variable": "popularity",
+      "n": 11926,
+      "missing": 0,
+      "mean": 0.5000419252054336,
+      "median": 0.4831879926211638,
+      "sd": 0.26806790621737425,
+      "variance": 0.07186040234376695,
+      "min": 0.0073159483481469,
+      "q1": 0.2717696629213483,
+      "q3": 0.7227066912627871,
+      "max": 0.999916149589133,
+      "iqr": 0.4509370283414388,
+      "range": 0.9926002012409861,
+      "skewness": 0.1235315500932016,
+      "excess_kurtosis": -1.1185687944425464,
+      "cv_pct": 53.609086099579194,
+      "iqr_outliers": 0,
+      "zeros": 0
+    },
+    {
+      "variable": "size_kb",
+      "n": 11926,
+      "missing": 0,
+      "mean": 107233.12099614288,
+      "median": 13565.0,
+      "sd": 858947.3662967231,
+      "variance": 737790578068.077,
+      "min": 0,
+      "q1": 2175.25,
+      "q3": 59046.25,
+      "max": 57192250,
+      "iqr": 56871.0,
+      "range": 57192250,
+      "skewness": 41.12259187159943,
+      "excess_kurtosis": 2208.5021014697163,
+      "cv_pct": 801.0093880673483,
+      "iqr_outliers": 1497,
+      "zeros": 6
+    },
+    {
+      "variable": "open_issues_count",
+      "n": 11926,
+      "missing": 0,
+      "mean": 79.18748951869864,
+      "median": 18.0,
+      "sd": 598.3156864147318,
+      "variance": 357981.6606099317,
+      "min": 0,
+      "q1": 5.0,
+      "q3": 53.0,
+      "max": 51103,
+      "iqr": 48.0,
+      "range": 51103,
+      "skewness": 60.67469033674018,
+      "excess_kurtosis": 4729.464686452705,
+      "cv_pct": 755.5684490710502,
+      "iqr_outliers": 1365,
+      "zeros": 834
+    },
+    {
+      "variable": "subscribers_count",
+      "n": 11926,
+      "missing": 0,
+      "mean": 35.369277209458325,
+      "median": 15.0,
+      "sd": 85.4395396971567,
+      "variance": 7299.914943662017,
+      "min": 0.0,
+      "q1": 8.0,
+      "q3": 31.0,
+      "max": 2071.0,
+      "iqr": 23.0,
+      "range": 2071.0,
+      "skewness": 10.393349595138556,
+      "excess_kurtosis": 159.732603555714,
+      "cv_pct": 241.56427961809968,
+      "iqr_outliers": 1330,
+      "zeros": 95
+    },
+    {
+      "variable": "closed_issues_count",
+      "n": 11926,
+      "missing": 0,
+      "mean": 203.61554586617476,
+      "median": 31.0,
+      "sd": 1410.5529970573853,
+      "variance": 1989659.7575075717,
+      "min": 0.0,
+      "q1": 6.0,
+      "q3": 121.0,
+      "max": 99213.0,
+      "iqr": 115.0,
+      "range": 99213.0,
+      "skewness": 42.751116048125986,
+      "excess_kurtosis": 2512.177010962781,
+      "cv_pct": 692.7530955737848,
+      "iqr_outliers": 1498,
+      "zeros": 1062
+    },
+    {
+      "variable": "total_issues_count",
+      "n": 11926,
+      "missing": 0,
+      "mean": 261.2712560791548,
+      "median": 53.0,
+      "sd": 1661.4116567312763,
+      "variance": 2760288.6931225643,
+      "min": 0.0,
+      "q1": 14.0,
+      "q3": 168.0,
+      "max": 112520.0,
+      "iqr": 154.0,
+      "range": 112520.0,
+      "skewness": 39.27447563855272,
+      "excess_kurtosis": 2160.216227925434,
+      "cv_pct": 635.8953073000631,
+      "iqr_outliers": 1416,
+      "zeros": 525
+    },
+    {
+      "variable": "open_pull_requests_count",
+      "n": 11926,
+      "missing": 0,
+      "mean": 33.378333053831966,
+      "median": 3.0,
+      "sd": 369.916136788745,
+      "variance": 136837.9482567095,
+      "min": 0.0,
+      "q1": 1.0,
+      "q3": 13.0,
+      "max": 34467.0,
+      "iqr": 12.0,
+      "range": 34467.0,
+      "skewness": 71.22213993798319,
+      "excess_kurtosis": 6360.913061933355,
+      "cv_pct": 1108.2522790822147,
+      "iqr_outliers": 1601,
+      "zeros": 2958
+    },
+    {
+      "variable": "closed_pull_requests_count",
+      "n": 11926,
+      "missing": 0,
+      "mean": 413.85519034043267,
+      "median": 35.0,
+      "sd": 2171.340698259325,
+      "variance": 4714720.427917293,
+      "min": 0.0,
+      "q1": 6.0,
+      "q3": 208.0,
+      "max": 141468.0,
+      "iqr": 202.0,
+      "range": 141468.0,
+      "skewness": 33.58257525973015,
+      "excess_kurtosis": 1793.2317574018602,
+      "cv_pct": 524.6619467242164,
+      "iqr_outliers": 1721,
+      "zeros": 989
+    },
+    {
+      "variable": "merged_pull_requests_count",
+      "n": 11926,
+      "missing": 0,
+      "mean": 316.7507127284924,
+      "median": 21.0,
+      "sd": 1439.525041630632,
+      "variance": 2072232.3454816723,
+      "min": 0.0,
+      "q1": 2.0,
+      "q3": 157.0,
+      "max": 82557.0,
+      "iqr": 155.0,
+      "range": 82557.0,
+      "skewness": 24.212813938481773,
+      "excess_kurtosis": 1055.4355320272116,
+      "cv_pct": 454.4662359969313,
+      "iqr_outliers": 1756,
+      "zeros": 1869
+    },
+    {
+      "variable": "commits_last_30_days",
+      "n": 11926,
+      "missing": 0,
+      "mean": 104.62845882944826,
+      "median": 0.0,
+      "sd": 756.7530236760587,
+      "variance": 572675.1388428574,
+      "min": 0.0,
+      "q1": 0.0,
+      "q3": 22.0,
+      "max": 36008.0,
+      "iqr": 22.0,
+      "range": 36008.0,
+      "skewness": 24.832555263482607,
+      "excess_kurtosis": 889.169160877385,
+      "cv_pct": 723.2764700372958,
+      "iqr_outliers": 2047,
+      "zeros": 6341
+    },
+    {
+      "variable": "commits_last_90_days",
+      "n": 11926,
+      "missing": 0,
+      "mean": 312.13105819218515,
+      "median": 5.0,
+      "sd": 2657.131803447768,
+      "variance": 7060349.420893588,
+      "min": 0.0,
+      "q1": 0.0,
+      "q3": 91.0,
+      "max": 200829.0,
+      "iqr": 91.0,
+      "range": 200829.0,
+      "skewness": 48.60453357369174,
+      "excess_kurtosis": 3208.3158114735515,
+      "cv_pct": 851.2872185284813,
+      "iqr_outliers": 1957,
+      "zeros": 4681
+    },
+    {
+      "variable": "total_commits_count",
+      "n": 11926,
+      "missing": 0,
+      "mean": 1726.8640784839845,
+      "median": 214.0,
+      "sd": 46326.458645110375,
+      "variance": 2146140770.597122,
+      "min": 1.0,
+      "q1": 54.0,
+      "q3": 859.0,
+      "max": 4911858.0,
+      "iqr": 805.0,
+      "range": 4911857.0,
+      "skewness": 100.82344307871124,
+      "excess_kurtosis": 10605.152914384515,
+      "cv_pct": 2682.6928200267166,
+      "iqr_outliers": 1432,
+      "zeros": 0
+    },
+    {
+      "variable": "total_releases_count",
+      "n": 11926,
+      "missing": 0,
+      "mean": 42.7254737548214,
+      "median": 3.0,
+      "sd": 338.21937222536155,
+      "variance": 114392.34374851767,
+      "min": 0.0,
+      "q1": 0.0,
+      "q3": 30.0,
+      "max": 32512.0,
+      "iqr": 30.0,
+      "range": 32512.0,
+      "skewness": 75.76110196227111,
+      "excess_kurtosis": 7137.906138219625,
+      "cv_pct": 791.6105838082013,
+      "iqr_outliers": 1403,
+      "zeros": 4930
+    },
+    {
+      "variable": "repo_age_days",
+      "n": 11926,
+      "missing": 0,
+      "mean": 574.3397716997875,
+      "median": 575.4120717592593,
+      "sd": 315.3669726725237,
+      "variance": 99456.3274526323,
+      "min": 25.392094907407408,
+      "q1": 300.40583333333336,
+      "q3": 847.5769155092592,
+      "max": 1120.8473032407408,
+      "iqr": 547.1710821759258,
+      "range": 1095.4552083333333,
+      "skewness": 0.002171724095292832,
+      "excess_kurtosis": -1.2000765437454213,
+      "cv_pct": 54.90947836316109,
+      "iqr_outliers": 0,
+      "zeros": 0
+    },
+    {
+      "variable": "days_since_last_push",
+      "n": 11926,
+      "missing": 0,
+      "mean": 139.95146334980063,
+      "median": 23.922112268518518,
+      "sd": 220.3459932754404,
+      "variance": 48552.35675254043,
+      "min": 0.0,
+      "q1": 2.266180555555556,
+      "q3": 192.62405092592593,
+      "max": 1101.820162037037,
+      "iqr": 190.35787037037036,
+      "range": 1101.820162037037,
+      "skewness": 1.8932251123679118,
+      "excess_kurtosis": 2.90077803767929,
+      "cv_pct": 157.4445797145388,
+      "iqr_outliers": 1220,
+      "zeros": 222
+    },
+    {
+      "variable": "commit_rate_90d",
+      "n": 11926,
+      "missing": 0,
+      "mean": 3.468122868802057,
+      "median": 0.0555555555555555,
+      "sd": 29.5236867049752,
+      "variance": 871.6480766535295,
+      "min": 0.0,
+      "q1": 0.0,
+      "q3": 1.011111111111111,
+      "max": 2231.4333333333334,
+      "iqr": 1.011111111111111,
+      "range": 2231.4333333333334,
+      "skewness": 48.60453357369173,
+      "excess_kurtosis": 3208.315811473551,
+      "cv_pct": 851.2872185284813,
+      "iqr_outliers": 1957,
+      "zeros": 4681
+    },
+    {
+      "variable": "issue_close_ratio",
+      "n": 11401,
+      "missing": 525,
+      "mean": 0.6414050736017735,
+      "median": 0.7101449275362319,
+      "sd": 0.3010388634303485,
+      "variance": 0.09062439729543605,
+      "min": 0.0,
+      "q1": 0.4146341463414634,
+      "q3": 0.9090909090909092,
+      "max": 1.0,
+      "iqr": 0.4944567627494458,
+      "range": 1.0,
+      "skewness": -0.5969741136880172,
+      "excess_kurtosis": -0.7995605463672755,
+      "cv_pct": 46.93428159834814,
+      "iqr_outliers": 0,
+      "zeros": 537
+    },
+    {
+      "variable": "pr_merge_ratio",
+      "n": 10937,
+      "missing": 989,
+      "mean": 0.6627470234005048,
+      "median": 0.7578125,
+      "sd": 0.29561459004361995,
+      "variance": 0.08738798584665748,
+      "min": 0.0,
+      "q1": 0.5,
+      "q3": 0.8865309657860546,
+      "max": 1.0,
+      "iqr": 0.3865309657860546,
+      "range": 1.0,
+      "skewness": -0.9999813081239854,
+      "excess_kurtosis": -0.0556805146712156,
+      "cv_pct": 44.60443873845617,
+      "iqr_outliers": 0,
+      "zeros": 880
+    },
+    {
+      "variable": "description_length",
+      "n": 11926,
+      "missing": 0,
+      "mean": 91.57622002347811,
+      "median": 75.0,
+      "sd": 68.24721262214092,
+      "variance": 4657.682030691711,
+      "min": 0,
+      "q1": 44.0,
+      "q3": 123.0,
+      "max": 350,
+      "iqr": 79.0,
+      "range": 350,
+      "skewness": 1.2864222709552056,
+      "excess_kurtosis": 1.7661581556731663,
+      "cv_pct": 74.52503783694485,
+      "iqr_outliers": 505,
+      "zeros": 637
+    },
+    {
+      "variable": "num_languages",
+      "n": 11926,
+      "missing": 0,
+      "mean": 4.708955223880597,
+      "median": 4.0,
+      "sd": 4.057023142449681,
+      "variance": 16.459436778372286,
+      "min": 0,
+      "q1": 2.0,
+      "q3": 7.0,
+      "max": 30,
+      "iqr": 5.0,
+      "range": 30,
+      "skewness": 1.7428636414789767,
+      "excess_kurtosis": 5.278868145447564,
+      "cv_pct": 86.15548353221193,
+      "iqr_outliers": 304,
+      "zeros": 939
+    },
+    {
+      "variable": "num_topics",
+      "n": 11926,
+      "missing": 0,
+      "mean": 7.033875565990273,
+      "median": 4.0,
+      "sd": 5.046785840349416,
+      "variance": 25.470047318351355,
+      "min": 0,
+      "q1": 4.0,
+      "q3": 9.0,
+      "max": 20,
+      "iqr": 5.0,
+      "range": 20,
+      "skewness": 1.3133590892718494,
+      "excess_kurtosis": 0.6795136267993831,
+      "cv_pct": 71.74971739266043,
+      "iqr_outliers": 1084,
+      "zeros": 129
+    },
+    {
+      "variable": "readme_present",
+      "n": 11926,
+      "missing": 0,
+      "mean": 0.9754318296159651,
+      "median": 1.0,
+      "sd": 0.15481144982208164,
+      "variance": 0.0239665849960149,
+      "min": 0,
+      "q1": 1.0,
+      "q3": 1.0,
+      "max": 1,
+      "iqr": 0.0,
+      "range": 1,
+      "skewness": -6.14310600209528,
+      "excess_kurtosis": 35.74374558044314,
+      "cv_pct": 15.871068087149881,
+      "iqr_outliers": 293,
+      "zeros": 293
+    },
+    {
+      "variable": "has_issues",
+      "n": 11926,
+      "missing": 0,
+      "mean": 0.9798759013919168,
+      "median": 1.0,
+      "sd": 0.14043066922222547,
+      "variance": 0.019720772858202104,
+      "min": 0,
+      "q1": 1.0,
+      "q3": 1.0,
+      "max": 1,
+      "iqr": 0.0,
+      "range": 1,
+      "skewness": -6.835492462312277,
+      "excess_kurtosis": 44.73145867668501,
+      "cv_pct": 14.331474937055116,
+      "iqr_outliers": 240,
+      "zeros": 240
+    },
+    {
+      "variable": "has_wiki",
+      "n": 11926,
+      "missing": 0,
+      "mean": 0.6120241489183297,
+      "median": 1.0,
+      "sd": 0.48730945205104553,
+      "variance": 0.23747050205829026,
+      "min": 0,
+      "q1": 0.0,
+      "q3": 1.0,
+      "max": 1,
+      "iqr": 1.0,
+      "range": 1,
+      "skewness": -0.45984307564577176,
+      "excess_kurtosis": -1.7888443645806744,
+      "cv_pct": 79.62258563037085,
+      "iqr_outliers": 0,
+      "zeros": 4627
+    },
+    {
+      "variable": "star_count",
+      "n": 11926,
+      "missing": 0,
+      "mean": 4670.527754485997,
+      "median": 1713.0,
+      "sd": 13554.606081922298,
+      "variance": 183727346.03608498,
+      "min": 612,
+      "q1": 1065.25,
+      "q3": 3487.0,
+      "max": 393057,
+      "iqr": 2421.75,
+      "range": 392445,
+      "skewness": 12.548678539420095,
+      "excess_kurtosis": 235.5510964817738,
+      "cv_pct": 290.2157270964342,
+      "iqr_outliers": 1406,
+      "zeros": 0
+    },
+    {
+      "variable": "forks_count",
+      "n": 11926,
+      "missing": 0,
+      "mean": 602.6328190508134,
+      "median": 174.0,
+      "sd": 2525.519717094917,
+      "variance": 6378249.841435188,
+      "min": 0,
+      "q1": 88.0,
+      "q3": 392.0,
+      "max": 107748,
+      "iqr": 304.0,
+      "range": 107748,
+      "skewness": 21.966394919932604,
+      "excess_kurtosis": 711.9518171705505,
+      "cv_pct": 419.08101206183517,
+      "iqr_outliers": 1423,
+      "zeros": 32
+    }
+  ],
+  "categorical": {
+    "primary_language": [
+      {
+        "primary_language": "Python",
+        "n": 3831,
+        "mean": 0.5137363651155501,
+        "median": 0.498134328358209,
+        "sd": 0.2695120379051801,
+        "share_pct": 32.123092403152775
+      },
+      {
+        "primary_language": "TypeScript",
+        "n": 2312,
+        "mean": 0.5400098473458299,
+        "median": 0.5377117222874392,
+        "sd": 0.2675641980561373,
+        "share_pct": 19.386214992453464
+      },
+      {
+        "primary_language": "Unknown",
+        "n": 941,
+        "mean": 0.4690922128185803,
+        "median": 0.4426043937615294,
+        "sd": 0.259371538773586,
+        "share_pct": 7.8903236625859465
+      },
+      {
+        "primary_language": "JavaScript",
+        "n": 742,
+        "mean": 0.5239723182898313,
+        "median": 0.5214342612778802,
+        "sd": 0.2603446381264718,
+        "share_pct": 6.221700486332383
+      },
+      {
+        "primary_language": "Rust",
+        "n": 707,
+        "mean": 0.47640352185957674,
+        "median": 0.4467340264967298,
+        "sd": 0.27012330327091727,
+        "share_pct": 5.928224048297837
+      },
+      {
+        "primary_language": "Go",
+        "n": 571,
+        "mean": 0.4890630281951779,
+        "median": 0.463546033875566,
+        "sd": 0.2657229988696352,
+        "share_pct": 4.787858460506456
+      },
+      {
+        "primary_language": "C++",
+        "n": 311,
+        "mean": 0.4427636690998564,
+        "median": 0.3932793895690089,
+        "sd": 0.26431788219285834,
+        "share_pct": 2.607747777964112
+      },
+      {
+        "primary_language": "Jupyter Notebook",
+        "n": 274,
+        "mean": 0.5558439911081842,
+        "median": 0.5379947174241153,
+        "sd": 0.26021533096024063,
+        "share_pct": 2.297501257756163
+      },
+      {
+        "primary_language": "Shell",
+        "n": 256,
+        "mean": 0.4781185638258846,
+        "median": 0.4353094080160992,
+        "sd": 0.28115559812025975,
+        "share_pct": 2.1465705181955395
+      },
+      {
+        "primary_language": "Swift",
+        "n": 242,
+        "mean": 0.46541161889503174,
+        "median": 0.4540185309408016,
+        "sd": 0.2588744811856173,
+        "share_pct": 2.0291799429817203
+      },
+      {
+        "primary_language": "HTML",
+        "n": 237,
+        "mean": 0.513050856512488,
+        "median": 0.5161621666946168,
+        "sd": 0.2709458714431602,
+        "share_pct": 1.987254737548214
+      },
+      {
+        "primary_language": "Kotlin",
+        "n": 226,
+        "mean": 0.4436689415109992,
+        "median": 0.39159190005031025,
+        "sd": 0.25589050073345454,
+        "share_pct": 1.8950192855944994
+      },
+      {
+        "primary_language": "C",
+        "n": 192,
+        "mean": 0.44585185029906643,
+        "median": 0.42947132315948344,
+        "sd": 0.2632409085493108,
+        "share_pct": 1.6099278886466544
+      },
+      {
+        "primary_language": "C#",
+        "n": 172,
+        "mean": 0.4259021962957618,
+        "median": 0.40493459667952375,
+        "sd": 0.25442505685362743,
+        "share_pct": 1.4422270669126278
+      },
+      {
+        "primary_language": "Java",
+        "n": 161,
+        "mean": 0.48939201160781337,
+        "median": 0.4706733187992621,
+        "sd": 0.2634855477796879,
+        "share_pct": 1.3499916149589133
+      },
+      {
+        "primary_language": "Dart",
+        "n": 78,
+        "mean": 0.4379977274388644,
+        "median": 0.40066870702666435,
+        "sd": 0.25351209873806074,
+        "share_pct": 0.6540332047627033
+      },
+      {
+        "primary_language": "Lua",
+        "n": 70,
+        "mean": 0.37554981912268515,
+        "median": 0.3052679020627201,
+        "sd": 0.24426477574976116,
+        "share_pct": 0.5869528760690927
+      },
+      {
+        "primary_language": "Vue",
+        "n": 69,
+        "mean": 0.4863190155718719,
+        "median": 0.4566074123763206,
+        "sd": 0.24274263437267418,
+        "share_pct": 0.5785678349823914
+      },
+      {
+        "primary_language": "PHP",
+        "n": 63,
+        "mean": 0.40599936380164453,
+        "median": 0.324605903068925,
+        "sd": 0.2534646640785161,
+        "share_pct": 0.5282575884621834
+      },
+      {
+        "primary_language": "CSS",
+        "n": 49,
+        "mean": 0.3765841738338804,
+        "median": 0.2801232601039745,
+        "sd": 0.26410440099521393,
+        "share_pct": 0.4108670132483649
+      },
+      {
+        "primary_language": "PowerShell",
+        "n": 27,
+        "mean": 0.4057102129800436,
+        "median": 0.3842025825926547,
+        "sd": 0.24924878997957486,
+        "share_pct": 0.22639610934093576
+      },
+      {
+        "primary_language": "Zig",
+        "n": 26,
+        "mean": 0.411392690824185,
+        "median": 0.4589237799765219,
+        "sd": 0.25788079816090187,
+        "share_pct": 0.21801106825423444
+      },
+      {
+        "primary_language": "MDX",
+        "n": 21,
+        "mean": 0.539681208723637,
+        "median": 0.4971490860305215,
+        "sd": 0.27446775434851656,
+        "share_pct": 0.17608586282072783
+      },
+      {
+        "primary_language": "Elixir",
+        "n": 21,
+        "mean": 0.31577365979093297,
+        "median": 0.2538361562971658,
+        "sd": 0.24154522158113975,
+        "share_pct": 0.17608586282072783
+      },
+      {
+        "primary_language": "Ruby",
+        "n": 20,
+        "mean": 0.45022639610934095,
+        "median": 0.32283456313935943,
+        "sd": 0.3376480081934861,
+        "share_pct": 0.1677008217340265
+      },
+      {
+        "primary_language": "Svelte",
+        "n": 19,
+        "mean": 0.3686218522997078,
+        "median": 0.2932248868019453,
+        "sd": 0.235017191801685,
+        "share_pct": 0.15931578064732516
+      },
+      {
+        "primary_language": "QML",
+        "n": 19,
+        "mean": 0.45660630908144073,
+        "median": 0.4092109676337414,
+        "sd": 0.26513852453118103,
+        "share_pct": 0.15931578064732516
+      },
+      {
+        "primary_language": "TeX",
+        "n": 18,
+        "mean": 0.48862080049192236,
+        "median": 0.48045237296662757,
+        "sd": 0.26814949447331154,
+        "share_pct": 0.15093073956062383
+      },
+      {
+        "primary_language": "Astro",
+        "n": 17,
+        "mean": 0.4692848546428466,
+        "median": 0.4701282911286265,
+        "sd": 0.22545819354832994,
+        "share_pct": 0.1425456984739225
+      },
+      {
+        "primary_language": "Cuda",
+        "n": 15,
+        "mean": 0.5744130471239309,
+        "median": 0.6514338420258259,
+        "sd": 0.2958577092308613,
+        "share_pct": 0.1257756163005199
+      },
+      {
+        "primary_language": "GDScript",
+        "n": 14,
+        "mean": 0.3354585419611413,
+        "median": 0.2699144725809156,
+        "sd": 0.22561256458922646,
+        "share_pct": 0.11739057521381856
+      },
+      {
+        "primary_language": "Markdown",
+        "n": 14,
+        "mean": 0.5932955607196762,
+        "median": 0.6329343451282912,
+        "sd": 0.27165230119571165,
+        "share_pct": 0.11739057521381856
+      },
+      {
+        "primary_language": "Nix",
+        "n": 13,
+        "mean": 0.21485055276770854,
+        "median": 0.1618522555760523,
+        "sd": 0.15591586822640047,
+        "share_pct": 0.10900553412711722
+      },
+      {
+        "primary_language": "Batchfile",
+        "n": 13,
+        "mean": 0.520659451231311,
+        "median": 0.5211093409357705,
+        "sd": 0.22067659608835125,
+        "share_pct": 0.10900553412711722
+      },
+      {
+        "primary_language": "Dockerfile",
+        "n": 10,
+        "mean": 0.5415730337078651,
+        "median": 0.613229498574543,
+        "sd": 0.2721572526135257,
+        "share_pct": 0.08385041086701325
+      },
+      {
+        "primary_language": "Objective-C",
+        "n": 10,
+        "mean": 0.4524966459835653,
+        "median": 0.37823872211973836,
+        "sd": 0.25313260044339647,
+        "share_pct": 0.08385041086701325
+      },
+      {
+        "primary_language": "Lean",
+        "n": 9,
+        "mean": 0.4091923342091043,
+        "median": 0.3694658728827771,
+        "sd": 0.15535352148257967,
+        "share_pct": 0.07546536978031192
+      },
+      {
+        "primary_language": "Makefile",
+        "n": 6,
+        "mean": 0.5213049918944602,
+        "median": 0.5056703840348817,
+        "sd": 0.24090096144926484,
+        "share_pct": 0.05031024652020795
+      },
+      {
+        "primary_language": "Emacs Lisp",
+        "n": 6,
+        "mean": 0.3873609480686455,
+        "median": 0.3334626027167533,
+        "sd": 0.2195598329889458,
+        "share_pct": 0.05031024652020795
+      },
+      {
+        "primary_language": "Go Template",
+        "n": 5,
+        "mean": 0.4748197216166359,
+        "median": 0.6325465369780312,
+        "sd": 0.3000160547281088,
+        "share_pct": 0.04192520543350663
+      },
+      {
+        "primary_language": "SCSS",
+        "n": 5,
+        "mean": 0.319034043266812,
+        "median": 0.3804083515009224,
+        "sd": 0.15853876420063026,
+        "share_pct": 0.04192520543350663
+      },
+      {
+        "primary_language": "Solidity",
+        "n": 5,
+        "mean": 0.43207697467717593,
+        "median": 0.4901895019285594,
+        "sd": 0.1584125526543969,
+        "share_pct": 0.04192520543350663
+      },
+      {
+        "primary_language": "HCL",
+        "n": 5,
+        "mean": 0.4540751299681368,
+        "median": 0.4357705852758678,
+        "sd": 0.3210647826041137,
+        "share_pct": 0.04192520543350663
+      },
+      {
+        "primary_language": "Assembly",
+        "n": 4,
+        "mean": 0.2410437279892671,
+        "median": 0.24531485829280558,
+        "sd": 0.18402039261691552,
+        "share_pct": 0.033540164346805304
+      },
+      {
+        "primary_language": "Just",
+        "n": 4,
+        "mean": 0.1702058527586785,
+        "median": 0.1211219184974006,
+        "sd": 0.10819541721386583,
+        "share_pct": 0.033540164346805304
+      },
+      {
+        "primary_language": "GLSL",
+        "n": 4,
+        "mean": 0.3176620409190005,
+        "median": 0.3122170048633238,
+        "sd": 0.138707489170782,
+        "share_pct": 0.033540164346805304
+      },
+      {
+        "primary_language": "R",
+        "n": 4,
+        "mean": 0.2680488009391246,
+        "median": 0.23311462351165518,
+        "sd": 0.2085283807871622,
+        "share_pct": 0.033540164346805304
+      },
+      {
+        "primary_language": "Typst",
+        "n": 4,
+        "mean": 0.2345977276538655,
+        "median": 0.2040394935435183,
+        "sd": 0.16090472036655,
+        "share_pct": 0.033540164346805304
+      },
+      {
+        "primary_language": "Rich Text Format",
+        "n": 3,
+        "mean": 0.1966571636201017,
+        "median": 0.2312803957739393,
+        "sd": 0.08138915719572792,
+        "share_pct": 0.025155123260103975
+      },
+      {
+        "primary_language": "PLpgSQL",
+        "n": 3,
+        "mean": 0.33818966962938113,
+        "median": 0.3063684387053496,
+        "sd": 0.20006654879510222,
+        "share_pct": 0.025155123260103975
+      },
+      {
+        "primary_language": "Objective-C++",
+        "n": 3,
+        "mean": 0.20193973950472355,
+        "median": 0.1552071105148415,
+        "sd": 0.11727905797219856,
+        "share_pct": 0.025155123260103975
+      },
+      {
+        "primary_language": "OCaml",
+        "n": 3,
+        "mean": 0.3556305550897199,
+        "median": 0.3021130303538487,
+        "sd": 0.3147156303503626,
+        "share_pct": 0.025155123260103975
+      },
+      {
+        "primary_language": "Verilog",
+        "n": 3,
+        "mean": 0.19527363184079596,
+        "median": 0.1361521046453127,
+        "sd": 0.16422082408850242,
+        "share_pct": 0.025155123260103975
+      },
+      {
+        "primary_language": "AutoIt",
+        "n": 3,
+        "mean": 0.506288780815026,
+        "median": 0.4323327184303203,
+        "sd": 0.19794881853406263,
+        "share_pct": 0.025155123260103975
+      },
+      {
+        "primary_language": "G-code",
+        "n": 3,
+        "mean": 0.3114204259600872,
+        "median": 0.2570015093073956,
+        "sd": 0.11059822508161589,
+        "share_pct": 0.025155123260103975
+      },
+      {
+        "primary_language": "Bikeshed",
+        "n": 2,
+        "mean": 0.4849278886466543,
+        "median": 0.4849278886466543,
+        "sd": 0.3945532513337146,
+        "share_pct": 0.016770082173402652
+      },
+      {
+        "primary_language": "SystemVerilog",
+        "n": 2,
+        "mean": 0.6308800100620493,
+        "median": 0.6308800100620493,
+        "sd": 0.4209230099227401,
+        "share_pct": 0.016770082173402652
+      },
+      {
+        "primary_language": "Stata",
+        "n": 2,
+        "mean": 0.6220757169210129,
+        "median": 0.6220757169210129,
+        "sd": 0.2812922477481367,
+        "share_pct": 0.016770082173402652
+      },
+      {
+        "primary_language": "Vala",
+        "n": 2,
+        "mean": 0.26232601039745096,
+        "median": 0.26232601039745096,
+        "sd": 0.0032906612741786,
+        "share_pct": 0.016770082173402652
+      },
+      {
+        "primary_language": "Scala",
+        "n": 2,
+        "mean": 0.5251970484655375,
+        "median": 0.5251970484655375,
+        "sd": 0.04793693045357398,
+        "share_pct": 0.016770082173402652
+      },
+      {
+        "primary_language": "TSQL",
+        "n": 2,
+        "mean": 0.6086491698809324,
+        "median": 0.6086491698809324,
+        "sd": 0.08161432871904095,
+        "share_pct": 0.016770082173402652
+      },
+      {
+        "primary_language": "Smali",
+        "n": 2,
+        "mean": 0.3707026664430655,
+        "median": 0.3707026664430655,
+        "sd": 0.014200240993977667,
+        "share_pct": 0.016770082173402652
+      },
+      {
+        "primary_language": "ShaderLab",
+        "n": 2,
+        "mean": 0.5667134831460674,
+        "median": 0.5667134831460674,
+        "sd": 0.2473183935120231,
+        "share_pct": 0.016770082173402652
+      },
+      {
+        "primary_language": "Logos",
+        "n": 2,
+        "mean": 0.5531087539828945,
+        "median": 0.5531087539828945,
+        "sd": 0.0668359985823022,
+        "share_pct": 0.016770082173402652
+      },
+      {
+        "primary_language": "AutoHotkey",
+        "n": 2,
+        "mean": 0.19804418916652688,
+        "median": 0.19804418916652688,
+        "sd": 0.13184879294512708,
+        "share_pct": 0.016770082173402652
+      },
+      {
+        "primary_language": "Perl",
+        "n": 2,
+        "mean": 0.488952708368271,
+        "median": 0.488952708368271,
+        "sd": 0.03109823132084051,
+        "share_pct": 0.016770082173402652
+      },
+      {
+        "primary_language": "HLSL",
+        "n": 2,
+        "mean": 0.34950947509642794,
+        "median": 0.34950947509642794,
+        "sd": 0.46940838392201045,
+        "share_pct": 0.016770082173402652
+      },
+      {
+        "primary_language": "Clojure",
+        "n": 2,
+        "mean": 0.5111311420425959,
+        "median": 0.5111311420425959,
+        "sd": 0.36893945546983836,
+        "share_pct": 0.016770082173402652
+      },
+      {
+        "primary_language": "Odin",
+        "n": 2,
+        "mean": 0.13955852758678514,
+        "median": 0.13955852758678514,
+        "sd": 0.07074921739483878,
+        "share_pct": 0.016770082173402652
+      },
+      {
+        "primary_language": "Adblock Filter List",
+        "n": 1,
+        "mean": 0.0189292302532282,
+        "median": 0.0189292302532282,
+        "sd": null,
+        "share_pct": 0.008385041086701326
+      },
+      {
+        "primary_language": "ASL",
+        "n": 1,
+        "mean": 0.1179356028844541,
+        "median": 0.1179356028844541,
+        "sd": null,
+        "share_pct": 0.008385041086701326
+      },
+      {
+        "primary_language": "GDShader",
+        "n": 1,
+        "mean": 0.1727318463860472,
+        "median": 0.1727318463860472,
+        "sd": null,
+        "share_pct": 0.008385041086701326
+      },
+      {
+        "primary_language": "KerboScript",
+        "n": 1,
+        "mean": 0.1669461680362234,
+        "median": 0.1669461680362234,
+        "sd": null,
+        "share_pct": 0.008385041086701326
+      },
+      {
+        "primary_language": "KiCad Layout",
+        "n": 1,
+        "mean": 0.7140281737380513,
+        "median": 0.7140281737380513,
+        "sd": null,
+        "share_pct": 0.008385041086701326
+      },
+      {
+        "primary_language": "Jinja",
+        "n": 1,
+        "mean": 0.8096386047291632,
+        "median": 0.8096386047291632,
+        "sd": null,
+        "share_pct": 0.008385041086701326
+      },
+      {
+        "primary_language": "Gleam",
+        "n": 1,
+        "mean": 0.0359927888646654,
+        "median": 0.0359927888646654,
+        "sd": null,
+        "share_pct": 0.008385041086701326
+      },
+      {
+        "primary_language": "Blade",
+        "n": 1,
+        "mean": 0.2655752138185477,
+        "median": 0.2655752138185477,
+        "sd": null,
+        "share_pct": 0.008385041086701326
+      },
+      {
+        "primary_language": "F#",
+        "n": 1,
+        "mean": 0.2592235451953715,
+        "median": 0.2592235451953715,
+        "sd": null,
+        "share_pct": 0.008385041086701326
+      },
+      {
+        "primary_language": "GCC Machine Description",
+        "n": 1,
+        "mean": 0.4980295153446251,
+        "median": 0.4980295153446251,
+        "sd": null,
+        "share_pct": 0.008385041086701326
+      },
+      {
+        "primary_language": "Pascal",
+        "n": 1,
+        "mean": 0.1057144055005869,
+        "median": 0.1057144055005869,
+        "sd": null,
+        "share_pct": 0.008385041086701326
+      },
+      {
+        "primary_language": "Nim",
+        "n": 1,
+        "mean": 0.1991237632064397,
+        "median": 0.1991237632064397,
+        "sd": null,
+        "share_pct": 0.008385041086701326
+      },
+      {
+        "primary_language": "MoonBit",
+        "n": 1,
+        "mean": 0.4141791044776119,
+        "median": 0.4141791044776119,
+        "sd": null,
+        "share_pct": 0.008385041086701326
+      },
+      {
+        "primary_language": "MATLAB",
+        "n": 1,
+        "mean": 0.2607747777964112,
+        "median": 0.2607747777964112,
+        "sd": null,
+        "share_pct": 0.008385041086701326
+      },
+      {
+        "primary_language": "Metal",
+        "n": 1,
+        "mean": 0.5689250377326849,
+        "median": 0.5689250377326849,
+        "sd": null,
+        "share_pct": 0.008385041086701326
+      },
+      {
+        "primary_language": "PDDL",
+        "n": 1,
+        "mean": 0.6387724299849069,
+        "median": 0.6387724299849069,
+        "sd": null,
+        "share_pct": 0.008385041086701326
+      },
+      {
+        "primary_language": "NSIS",
+        "n": 1,
+        "mean": 0.5681074962267315,
+        "median": 0.5681074962267315,
+        "sd": null,
+        "share_pct": 0.008385041086701326
+      },
+      {
+        "primary_language": "Move",
+        "n": 1,
+        "mean": 0.6311839678014423,
+        "median": 0.6311839678014423,
+        "sd": null,
+        "share_pct": 0.008385041086701326
+      },
+      {
+        "primary_language": "Nushell",
+        "n": 1,
+        "mean": 0.5483397618648331,
+        "median": 0.5483397618648331,
+        "sd": null,
+        "share_pct": 0.008385041086701326
+      },
+      {
+        "primary_language": "ReScript",
+        "n": 1,
+        "mean": 0.0632232097937279,
+        "median": 0.0632232097937279,
+        "sd": null,
+        "share_pct": 0.008385041086701326
+      },
+      {
+        "primary_language": "OpenSCAD",
+        "n": 1,
+        "mean": 0.3282114707362066,
+        "median": 0.3282114707362066,
+        "sd": null,
+        "share_pct": 0.008385041086701326
+      },
+      {
+        "primary_language": "PLSQL",
+        "n": 1,
+        "mean": 0.9790373972832468,
+        "median": 0.9790373972832468,
+        "sd": null,
+        "share_pct": 0.008385041086701326
+      },
+      {
+        "primary_language": "Tape",
+        "n": 1,
+        "mean": 0.8285678349823914,
+        "median": 0.8285678349823914,
+        "sd": null,
+        "share_pct": 0.008385041086701326
+      },
+      {
+        "primary_language": "SQL",
+        "n": 1,
+        "mean": 0.4743836994801275,
+        "median": 0.4743836994801275,
+        "sd": null,
+        "share_pct": 0.008385041086701326
+      },
+      {
+        "primary_language": "Stylus",
+        "n": 1,
+        "mean": 0.324773603890659,
+        "median": 0.324773603890659,
+        "sd": null,
+        "share_pct": 0.008385041086701326
+      },
+      {
+        "primary_language": "Sage",
+        "n": 1,
+        "mean": 0.0392000670803286,
+        "median": 0.0392000670803286,
+        "sd": null,
+        "share_pct": 0.008385041086701326
+      },
+      {
+        "primary_language": "Smarty",
+        "n": 1,
+        "mean": 0.7288696964615127,
+        "median": 0.7288696964615127,
+        "sd": null,
+        "share_pct": 0.008385041086701326
+      },
+      {
+        "primary_language": "VHDL",
+        "n": 1,
+        "mean": 0.2949438202247191,
+        "median": 0.2949438202247191,
+        "sd": null,
+        "share_pct": 0.008385041086701326
+      },
+      {
+        "primary_language": "Tcl",
+        "n": 1,
+        "mean": 0.2908141874895187,
+        "median": 0.2908141874895187,
+        "sd": null,
+        "share_pct": 0.008385041086701326
+      },
+      {
+        "primary_language": "Vim Snippet",
+        "n": 1,
+        "mean": 0.6778047962435017,
+        "median": 0.6778047962435017,
+        "sd": null,
+        "share_pct": 0.008385041086701326
+      },
+      {
+        "primary_language": "Vim Script",
+        "n": 1,
+        "mean": 0.4952834143887305,
+        "median": 0.4952834143887305,
+        "sd": null,
+        "share_pct": 0.008385041086701326
+      },
+      {
+        "primary_language": "Visual Basic .NET",
+        "n": 1,
+        "mean": 0.8525071272849237,
+        "median": 0.8525071272849237,
+        "sd": null,
+        "share_pct": 0.008385041086701326
+      },
+      {
+        "primary_language": "YAML",
+        "n": 1,
+        "mean": 0.166799429817206,
+        "median": 0.166799429817206,
+        "sd": null,
+        "share_pct": 0.008385041086701326
+      },
+      {
+        "primary_language": "YARA",
+        "n": 1,
+        "mean": 0.4740063726312259,
+        "median": 0.4740063726312259,
+        "sd": null,
+        "share_pct": 0.008385041086701326
+      },
+      {
+        "primary_language": "templ",
+        "n": 1,
+        "mean": 0.4107831628374979,
+        "median": 0.4107831628374979,
+        "sd": null,
+        "share_pct": 0.008385041086701326
+      }
+    ],
+    "license_key": [
+      {
+        "license_key": "mit",
+        "n": 4611,
+        "mean": 0.5092325194260725,
+        "median": 0.4972538990441053,
+        "sd": 0.2699444324821301,
+        "share_pct": 38.66342445077981
+      },
+      {
+        "license_key": "apache-2.0",
+        "n": 2398,
+        "mean": 0.5288005443493144,
+        "median": 0.5183003521717255,
+        "sd": 0.2690204091523463,
+        "share_pct": 20.107328525909775
+      },
+      {
+        "license_key": "none",
+        "n": 1635,
+        "mean": 0.4486970235924798,
+        "median": 0.4194197551568002,
+        "sd": 0.2563276948077714,
+        "share_pct": 13.709542176756667
+      },
+      {
+        "license_key": "other",
+        "n": 1347,
+        "mean": 0.5089623296893576,
+        "median": 0.5028299513667617,
+        "sd": 0.26361323469258713,
+        "share_pct": 11.294650343786685
+      },
+      {
+        "license_key": "gpl-3.0",
+        "n": 872,
+        "mean": 0.4454224695253759,
+        "median": 0.4103115042763709,
+        "sd": 0.2581205380773547,
+        "share_pct": 7.311755827603555
+      },
+      {
+        "license_key": "agpl-3.0",
+        "n": 632,
+        "mean": 0.5452604483980326,
+        "median": 0.5376802783833641,
+        "sd": 0.271351635762088,
+        "share_pct": 5.299345966795237
+      },
+      {
+        "license_key": "bsd-3-clause",
+        "n": 99,
+        "mean": 0.43272253814346723,
+        "median": 0.4107831628374979,
+        "sd": 0.2547022290725934,
+        "share_pct": 0.8301190675834312
+      },
+      {
+        "license_key": "cc0-1.0",
+        "n": 69,
+        "mean": 0.48003448803855664,
+        "median": 0.5051568002683213,
+        "sd": 0.28750695317392383,
+        "share_pct": 0.5785678349823914
+      },
+      {
+        "license_key": "gpl-2.0",
+        "n": 60,
+        "mean": 0.49464195874559785,
+        "median": 0.5395878752305887,
+        "sd": 0.26476690774816175,
+        "share_pct": 0.5031024652020796
+      },
+      {
+        "license_key": "mpl-2.0",
+        "n": 52,
+        "mean": 0.4019587133476954,
+        "median": 0.36039954720778133,
+        "sd": 0.22069152085898872,
+        "share_pct": 0.4360221365084689
+      },
+      {
+        "license_key": "cc-by-4.0",
+        "n": 21,
+        "mean": 0.5132293987526253,
+        "median": 0.5508552741908435,
+        "sd": 0.2733777591704478,
+        "share_pct": 0.17608586282072783
+      },
+      {
+        "license_key": "bsd-2-clause",
+        "n": 21,
+        "mean": 0.482920469881731,
+        "median": 0.3597811504276371,
+        "sd": 0.28753017483461957,
+        "share_pct": 0.17608586282072783
+      },
+      {
+        "license_key": "lgpl-3.0",
+        "n": 20,
+        "mean": 0.5069386214992453,
+        "median": 0.5074626865671642,
+        "sd": 0.2892455463479115,
+        "share_pct": 0.1677008217340265
+      },
+      {
+        "license_key": "unlicense",
+        "n": 15,
+        "mean": 0.41557102129800433,
+        "median": 0.3627788026161328,
+        "sd": 0.26959778151849073,
+        "share_pct": 0.1257756163005199
+      },
+      {
+        "license_key": "isc",
+        "n": 12,
+        "mean": 0.4080685057856783,
+        "median": 0.28625482139862485,
+        "sd": 0.2871978642399005,
+        "share_pct": 0.1006204930404159
+      },
+      {
+        "license_key": "cc-by-sa-4.0",
+        "n": 12,
+        "mean": 0.6411429509754597,
+        "median": 0.6583619822237129,
+        "sd": 0.25035345677908377,
+        "share_pct": 0.1006204930404159
+      },
+      {
+        "license_key": "lgpl-2.1",
+        "n": 10,
+        "mean": 0.290895941640114,
+        "median": 0.19307605232265634,
+        "sd": 0.2463715024059507,
+        "share_pct": 0.08385041086701325
+      },
+      {
+        "license_key": "ofl-1.1",
+        "n": 8,
+        "mean": 0.3006797123930907,
+        "median": 0.31200737883615626,
+        "sd": 0.17340739281601972,
+        "share_pct": 0.06708032869361061
+      },
+      {
+        "license_key": "zlib",
+        "n": 5,
+        "mean": 0.3548172061043099,
+        "median": 0.1921641791044776,
+        "sd": 0.37728347810304874,
+        "share_pct": 0.04192520543350663
+      },
+      {
+        "license_key": "wtfpl",
+        "n": 5,
+        "mean": 0.4372211973838672,
+        "median": 0.3652733523394265,
+        "sd": 0.24102682663725788,
+        "share_pct": 0.04192520543350663
+      },
+      {
+        "license_key": "mit-0",
+        "n": 4,
+        "mean": 0.3971365084688915,
+        "median": 0.2933716250209626,
+        "sd": 0.32663013582459605,
+        "share_pct": 0.033540164346805304
+      },
+      {
+        "license_key": "eupl-1.2",
+        "n": 3,
+        "mean": 0.416296327352004,
+        "median": 0.4239057521381855,
+        "sd": 0.0275582813804864,
+        "share_pct": 0.025155123260103975
+      },
+      {
+        "license_key": "0bsd",
+        "n": 2,
+        "mean": 0.26403446251886636,
+        "median": 0.26403446251886636,
+        "sd": 0.21497504711446627,
+        "share_pct": 0.016770082173402652
+      },
+      {
+        "license_key": "cern-ohl-s-2.0",
+        "n": 2,
+        "mean": 0.26139317457655536,
+        "median": 0.26139317457655536,
+        "sd": 0.10161028393916198,
+        "share_pct": 0.016770082173402652
+      },
+      {
+        "license_key": "cern-ohl-p-2.0",
+        "n": 2,
+        "mean": 0.08534923696126105,
+        "median": 0.08534923696126105,
+        "sd": 0.03864303577379947,
+        "share_pct": 0.016770082173402652
+      },
+      {
+        "license_key": "odbl-1.0",
+        "n": 2,
+        "mean": 0.5676463189669629,
+        "median": 0.5676463189669629,
+        "sd": 0.46866724399539367,
+        "share_pct": 0.016770082173402652
+      },
+      {
+        "license_key": "cern-ohl-w-2.0",
+        "n": 1,
+        "mean": 0.7958661747442562,
+        "median": 0.7958661747442562,
+        "sd": null,
+        "share_pct": 0.008385041086701326
+      },
+      {
+        "license_key": "artistic-2.0",
+        "n": 1,
+        "mean": 0.4706733187992621,
+        "median": 0.4706733187992621,
+        "sd": null,
+        "share_pct": 0.008385041086701326
+      },
+      {
+        "license_key": "epl-2.0",
+        "n": 1,
+        "mean": 0.7743795069595841,
+        "median": 0.7743795069595841,
+        "sd": null,
+        "share_pct": 0.008385041086701326
+      },
+      {
+        "license_key": "mulanpsl-2.0",
+        "n": 1,
+        "mean": 0.1725431829615965,
+        "median": 0.1725431829615965,
+        "sd": null,
+        "share_pct": 0.008385041086701326
+      },
+      {
+        "license_key": "ms-pl",
+        "n": 1,
+        "mean": 0.7639401308066409,
+        "median": 0.7639401308066409,
+        "sd": null,
+        "share_pct": 0.008385041086701326
+      },
+      {
+        "license_key": "osl-3.0",
+        "n": 1,
+        "mean": 0.6998574543015261,
+        "median": 0.6998574543015261,
+        "sd": null,
+        "share_pct": 0.008385041086701326
+      },
+      {
+        "license_key": "postgresql",
+        "n": 1,
+        "mean": 0.589824752641288,
+        "median": 0.589824752641288,
+        "sd": null,
+        "share_pct": 0.008385041086701326
+      }
+    ],
+    "has_issues": [
+      {
+        "has_issues": 1,
+        "n": 11686,
+        "mean": 0.4997041897996743,
+        "median": 0.4833137682374643,
+        "sd": 0.2680963810871518,
+        "share_pct": 97.98759013919168
+      },
+      {
+        "has_issues": 0,
+        "n": 240,
+        "mean": 0.5164868250041925,
+        "median": 0.47831418748951865,
+        "sd": 0.2667161367960343,
+        "share_pct": 2.0124098608083183
+      }
+    ],
+    "has_wiki": [
+      {
+        "has_wiki": 1,
+        "n": 7299,
+        "mean": 0.4989168316735685,
+        "median": 0.484194197551568,
+        "sd": 0.2646858216483307,
+        "share_pct": 61.202414891832966
+      },
+      {
+        "has_wiki": 0,
+        "n": 4627,
+        "mean": 0.5018167377598063,
+        "median": 0.4822237128961931,
+        "sd": 0.2733374206440675,
+        "share_pct": 38.797585108167034
+      }
+    ],
+    "readme_present": [
+      {
+        "readme_present": 1,
+        "n": 11633,
+        "mean": 0.5019300460954533,
+        "median": 0.4852213650846889,
+        "sd": 0.2681123440139762,
+        "share_pct": 97.54318296159651
+      },
+      {
+        "readme_present": 0,
+        "n": 293,
+        "mean": 0.42507772618290607,
+        "median": 0.3789409693107496,
+        "sd": 0.25568818298906476,
+        "share_pct": 2.456817038403488
+      }
+    ]
+  },
+  "times": {
+    "created_at": {
+      "min": "2023-10-01 05:44:50+00:00",
+      "max": "2026-09-30 16:40:20+00:00",
+      "invalid": 0,
+      "distinct_dates": 1096
+    },
+    "updated_at": {
+      "min": "2026-04-06 01:14:13+00:00",
+      "max": "2026-10-26 02:24:06+00:00",
+      "invalid": 0,
+      "distinct_dates": 56
+    },
+    "pushed_at": {
+      "min": "2023-10-20 06:23:55+00:00",
+      "max": "2026-10-26 02:23:40+00:00",
+      "invalid": 0,
+      "distinct_dates": 938
+    },
+    "collected_at": {
+      "min": "2026-10-26 02:04:57+00:00",
+      "max": "2026-10-26 02:04:57+00:00",
+      "invalid": 0,
+      "distinct_dates": 1
+    },
+    "enrichment_collected_at": {
+      "min": "2026-12-10 04:06:17.026252+00:00",
+      "max": "2026-12-10 04:48:31.148053+00:00",
+      "invalid": 0,
+      "distinct_dates": 1
+    },
+    "manifest_snapshot": "2026-10-26 02:04:57+00:00",
+    "enrichment_delay_days_vs_snapshot": {
+      "min": 45.08425956310185,
+      "max": 45.113589676539355
+    },
+    "batch_timestamp_checks": {
+      "pushed_at": {
+        "rows_after_collected_at": 222,
+        "maximum_seconds_after": 1123.0
+      },
+      "updated_at": {
+        "rows_after_collected_at": 1034,
+        "maximum_seconds_after": 1149.0
+      }
+    },
+    "days_since_last_push_clipped_reconstruction_max_error": 2.2737367544323206e-13,
+    "batch_timestamp_note": "Some pushed_at/updated_at values occur up to ~19 minutes after the common collected_at. A shared batch-start timestamp could explain this, but that explanation is an inference; clipped days_since_last_push matches the supplied feature."
+  },
+  "owner_dependence": {
+    "unique_owners": 9068,
+    "owners_with_multiple_repos": 1220,
+    "repos_from_multiple_repo_owners": 4078,
+    "repos_from_multiple_repo_owners_pct": 34.194197551568,
+    "max_repos_one_owner": 94,
+    "top_owners": [
+      {
+        "owner": "microsoft",
+        "n": 94
+      },
+      {
+        "owner": "openai",
+        "n": 40
+      },
+      {
+        "owner": "facebookresearch",
+        "n": 36
+      },
+      {
+        "owner": "deepseek-ai",
+        "n": 35
+      },
+      {
+        "owner": "NVlabs",
+        "n": 33
+      },
+      {
+        "owner": "Tencent-Hunyuan",
+        "n": 31
+      },
+      {
+        "owner": "huggingface",
+        "n": 29
+      },
+      {
+        "owner": "AhmadHassan-BTed",
+        "n": 26
+      },
+      {
+        "owner": "anthropics",
+        "n": 26
+      },
+      {
+        "owner": "NVIDIA",
+        "n": 25
+      }
+    ]
+  },
+  "topics": {
+    "source": "data/processed/github_clean.csv:topics",
+    "repo_with_topic": 11797,
+    "repo_without_topic": 129,
+    "coverage_pct": 98.91832969981553,
+    "unique_topics": 18401,
+    "repo_topic_assignments": 83886,
+    "top_30": [
+      {
+        "topic": "ai",
+        "repositories": 1420,
+        "mean_popularity": 0.5893135013333396,
+        "median_popularity": 0.6080831796075801,
+        "coverage_pct": 11.90675834311588
+      },
+      {
+        "topic": "llm",
+        "repositories": 1087,
+        "mean_popularity": 0.5946792247377688,
+        "median_popularity": 0.6118564480965957,
+        "coverage_pct": 9.11453966124434
+      },
+      {
+        "topic": "agent",
+        "repositories": 863,
+        "mean_popularity": 0.5892979427598036,
+        "median_popularity": 0.613952708368271,
+        "coverage_pct": 7.236290457823244
+      },
+      {
+        "topic": "data",
+        "repositories": 721,
+        "mean_popularity": 0.4557243082224806,
+        "median_popularity": 0.416464028173738,
+        "coverage_pct": 6.045614623511655
+      },
+      {
+        "topic": "mcp",
+        "repositories": 713,
+        "mean_popularity": 0.6132895492281881,
+        "median_popularity": 0.6341396947845044,
+        "coverage_pct": 5.978534294818045
+      },
+      {
+        "topic": "api",
+        "repositories": 703,
+        "mean_popularity": 0.5112463916293674,
+        "median_popularity": 0.5128920006708033,
+        "coverage_pct": 5.894683883951032
+      },
+      {
+        "topic": "claude-code",
+        "repositories": 661,
+        "mean_popularity": 0.6442913346372221,
+        "median_popularity": 0.677679020627201,
+        "coverage_pct": 5.5425121583095756
+      },
+      {
+        "topic": "python",
+        "repositories": 658,
+        "mean_popularity": 0.5433613348679572,
+        "median_popularity": 0.5315277544859969,
+        "coverage_pct": 5.517357035049471
+      },
+      {
+        "topic": "ai-agents",
+        "repositories": 618,
+        "mean_popularity": 0.6199702303905367,
+        "median_popularity": 0.633542260607077,
+        "coverage_pct": 5.181955391581418
+      },
+      {
+        "topic": "claude",
+        "repositories": 611,
+        "mean_popularity": 0.6276058127684826,
+        "median_popularity": 0.6677217843367432,
+        "coverage_pct": 5.123260103974509
+      },
+      {
+        "topic": "app",
+        "repositories": 506,
+        "mean_popularity": 0.473836848974473,
+        "median_popularity": 0.45569553915814187,
+        "coverage_pct": 4.242830789870871
+      },
+      {
+        "topic": "typescript",
+        "repositories": 492,
+        "mean_popularity": 0.5361996880492031,
+        "median_popularity": 0.5316744927050143,
+        "coverage_pct": 4.1254402146570515
+      },
+      {
+        "topic": "codex",
+        "repositories": 467,
+        "mean_popularity": 0.6251064289743928,
+        "median_popularity": 0.6587497903739729,
+        "coverage_pct": 3.9158141874895183
+      },
+      {
+        "topic": "rust",
+        "repositories": 453,
+        "mean_popularity": 0.48222477722260043,
+        "median_popularity": 0.4467340264967298,
+        "coverage_pct": 3.7984236122757005
+      },
+      {
+        "topic": "agents",
+        "repositories": 445,
+        "mean_popularity": 0.6314147919661885,
+        "median_popularity": 0.6752892839174911,
+        "coverage_pct": 3.731343283582089
+      },
+      {
+        "topic": "windows",
+        "repositories": 435,
+        "mean_popularity": 0.4847124798325305,
+        "median_popularity": 0.4724761026329029,
+        "coverage_pct": 3.647492872715076
+      },
+      {
+        "topic": "docker",
+        "repositories": 407,
+        "mean_popularity": 0.4971926594012792,
+        "median_popularity": 0.4856825423444575,
+        "coverage_pct": 3.412711722287439
+      },
+      {
+        "topic": "server",
+        "repositories": 403,
+        "mean_popularity": 0.4935754044065783,
+        "median_popularity": 0.4824333389233607,
+        "coverage_pct": 3.379171557940634
+      },
+      {
+        "topic": "cli",
+        "repositories": 389,
+        "mean_popularity": 0.5516388120918759,
+        "median_popularity": 0.5448390072111353,
+        "coverage_pct": 3.2617809827268154
+      },
+      {
+        "topic": "react",
+        "repositories": 382,
+        "mean_popularity": 0.5047925338891752,
+        "median_popularity": 0.4922857622002347,
+        "coverage_pct": 3.2030856951199063
+      },
+      {
+        "topic": "macos",
+        "repositories": 377,
+        "mean_popularity": 0.4871861781605488,
+        "median_popularity": 0.4603387556599028,
+        "coverage_pct": 3.1611604896863996
+      },
+      {
+        "topic": "linux",
+        "repositories": 366,
+        "mean_popularity": 0.46710515162261995,
+        "median_popularity": 0.4434953043769914,
+        "coverage_pct": 3.0689250377326847
+      },
+      {
+        "topic": "open-source",
+        "repositories": 363,
+        "mean_popularity": 0.5423798571447711,
+        "median_popularity": 0.5370199563977863,
+        "coverage_pct": 3.043769914472581
+      },
+      {
+        "topic": "openai",
+        "repositories": 354,
+        "mean_popularity": 0.6199045479136407,
+        "median_popularity": 0.6547878584605065,
+        "coverage_pct": 2.9683045446922693
+      },
+      {
+        "topic": "video",
+        "repositories": 353,
+        "mean_popularity": 0.463820685540056,
+        "median_popularity": 0.4280144222706691,
+        "coverage_pct": 2.9599195036055677
+      },
+      {
+        "topic": "inference",
+        "repositories": 348,
+        "mean_popularity": 0.5089748853562486,
+        "median_popularity": 0.4908288613114204,
+        "coverage_pct": 2.917994298172061
+      },
+      {
+        "topic": "self-hosted",
+        "repositories": 342,
+        "mean_popularity": 0.5543212137616667,
+        "median_popularity": 0.5510544189166527,
+        "coverage_pct": 2.867684051651853
+      },
+      {
+        "topic": "skills",
+        "repositories": 333,
+        "mean_popularity": 0.647391836747027,
+        "median_popularity": 0.6699018950192857,
+        "coverage_pct": 2.792218681871541
+      },
+      {
+        "topic": "android",
+        "repositories": 332,
+        "mean_popularity": 0.4657556942510946,
+        "median_popularity": 0.42734361898373296,
+        "coverage_pct": 2.78383364078484
+      },
+      {
+        "topic": "github",
+        "repositories": 326,
+        "mean_popularity": 0.49451602880338774,
+        "median_popularity": 0.4778634915311085,
+        "coverage_pct": 2.733523394264632
+      }
+    ],
+    "topic_count_vs_feature_num_topics_max_abs_error": 0,
+    "cohort_coverage": {
+      "ai": [
+        {
+          "year": 2023,
+          "n_cohort": 1000,
+          "repos_with_topic": 74,
+          "coverage_pct": 7.3999999999999995
+        },
+        {
+          "year": 2024,
+          "n_cohort": 3984,
+          "repos_with_topic": 394,
+          "coverage_pct": 9.889558232931726
+        },
+        {
+          "year": 2025,
+          "n_cohort": 3986,
+          "repos_with_topic": 600,
+          "coverage_pct": 15.052684395383844
+        },
+        {
+          "year": 2026,
+          "n_cohort": 2956,
+          "repos_with_topic": 352,
+          "coverage_pct": 11.907983761840326
+        }
+      ],
+      "llm": [
+        {
+          "year": 2023,
+          "n_cohort": 1000,
+          "repos_with_topic": 82,
+          "coverage_pct": 8.200000000000001
+        },
+        {
+          "year": 2024,
+          "n_cohort": 3984,
+          "repos_with_topic": 326,
+          "coverage_pct": 8.182730923694779
+        },
+        {
+          "year": 2025,
+          "n_cohort": 3986,
+          "repos_with_topic": 386,
+          "coverage_pct": 9.68389362769694
+        },
+        {
+          "year": 2026,
+          "n_cohort": 2956,
+          "repos_with_topic": 293,
+          "coverage_pct": 9.912043301759134
+        }
+      ],
+      "agent": [
+        {
+          "year": 2023,
+          "n_cohort": 1000,
+          "repos_with_topic": 25,
+          "coverage_pct": 2.5
+        },
+        {
+          "year": 2024,
+          "n_cohort": 3984,
+          "repos_with_topic": 153,
+          "coverage_pct": 3.8403614457831323
+        },
+        {
+          "year": 2025,
+          "n_cohort": 3986,
+          "repos_with_topic": 327,
+          "coverage_pct": 8.203712995484194
+        },
+        {
+          "year": 2026,
+          "n_cohort": 2956,
+          "repos_with_topic": 358,
+          "coverage_pct": 12.110960757780784
+        }
+      ],
+      "data": [
+        {
+          "year": 2023,
+          "n_cohort": 1000,
+          "repos_with_topic": 68,
+          "coverage_pct": 6.800000000000001
+        },
+        {
+          "year": 2024,
+          "n_cohort": 3984,
+          "repos_with_topic": 275,
+          "coverage_pct": 6.902610441767068
+        },
+        {
+          "year": 2025,
+          "n_cohort": 3986,
+          "repos_with_topic": 254,
+          "coverage_pct": 6.372303060712493
+        },
+        {
+          "year": 2026,
+          "n_cohort": 2956,
+          "repos_with_topic": 124,
+          "coverage_pct": 4.194857916102842
+        }
+      ],
+      "mcp": [
+        {
+          "year": 2023,
+          "n_cohort": 1000,
+          "repos_with_topic": 7,
+          "coverage_pct": 0.7000000000000001
+        },
+        {
+          "year": 2024,
+          "n_cohort": 3984,
+          "repos_with_topic": 108,
+          "coverage_pct": 2.710843373493976
+        },
+        {
+          "year": 2025,
+          "n_cohort": 3986,
+          "repos_with_topic": 361,
+          "coverage_pct": 9.056698444555945
+        },
+        {
+          "year": 2026,
+          "n_cohort": 2956,
+          "repos_with_topic": 237,
+          "coverage_pct": 8.017591339648174
+        }
+      ]
+    }
+  },
+  "cohorts": {
+    "created_at": [
+      {
+        "year": 2023,
+        "n": 1000,
+        "mean_popularity": 0.48389156045614623,
+        "median_popularity": 0.44648247526412876,
+        "median_stars": 1564.5
+      },
+      {
+        "year": 2024,
+        "n": 3984,
+        "mean_popularity": 0.45294411862610595,
+        "median_popularity": 0.4177637095421768,
+        "median_stars": 1467.5
+      },
+      {
+        "year": 2025,
+        "n": 3986,
+        "mean_popularity": 0.4925518547264916,
+        "median_popularity": 0.47010732852590975,
+        "median_stars": 1619.0
+      },
+      {
+        "year": 2026,
+        "n": 2956,
+        "mean_popularity": 0.579082333558069,
+        "median_popularity": 0.5967948180446083,
+        "median_stars": 2308.5
+      }
+    ],
+    "pushed_at": [
+      {
+        "year": 2023,
+        "n": 23,
+        "mean_popularity": 0.3671672779240096,
+        "median_popularity": 0.3152146570518195,
+        "median_stars": 1146.0
+      },
+      {
+        "year": 2024,
+        "n": 576,
+        "mean_popularity": 0.4170421738451935,
+        "median_popularity": 0.3813097434177427,
+        "median_stars": 1238.5
+      },
+      {
+        "year": 2025,
+        "n": 1528,
+        "mean_popularity": 0.41384215258930945,
+        "median_popularity": 0.37590139191682037,
+        "median_stars": 1304.5
+      },
+      {
+        "year": 2026,
+        "n": 9799,
+        "mean_popularity": 0.5186741556604196,
+        "median_popularity": 0.5102087875230589,
+        "median_stars": 1850.0
+      }
+    ]
+  },
+  "sparse": {
+    "topics": {
+      "source_matrix": "data/processed/chuyen_doi_phan_loai/tfidf_topics.npz",
+      "rows": 11926,
+      "columns": 1000,
+      "names_count": 1000,
+      "zero_rows": 499,
+      "nonzero_entries": 55050,
+      "density_pct": 0.4615965118229079,
+      "top_12": [
+        {
+          "token": "ai",
+          "documents": 1420
+        },
+        {
+          "token": "llm",
+          "documents": 1087
+        },
+        {
+          "token": "agent",
+          "documents": 863
+        },
+        {
+          "token": "data",
+          "documents": 721
+        },
+        {
+          "token": "mcp",
+          "documents": 713
+        },
+        {
+          "token": "api",
+          "documents": 703
+        },
+        {
+          "token": "claude-code",
+          "documents": 661
+        },
+        {
+          "token": "python",
+          "documents": 658
+        },
+        {
+          "token": "ai-agents",
+          "documents": 618
+        },
+        {
+          "token": "claude",
+          "documents": 612
+        },
+        {
+          "token": "app",
+          "documents": 506
+        },
+        {
+          "token": "typescript",
+          "documents": 492
+        }
+      ],
+      "row_key_metadata_present": false
+    },
+    "languages": {
+      "source_matrix": "data/processed/chuyen_doi_phan_loai/tfidf_languages.npz",
+      "rows": 11926,
+      "columns": 237,
+      "names_count": 237,
+      "zero_rows": 942,
+      "nonzero_entries": 55009,
+      "density_pct": 1.9462140301196338,
+      "top_12": [
+        {
+          "token": "python",
+          "documents": 6654
+        },
+        {
+          "token": "shell",
+          "documents": 6043
+        },
+        {
+          "token": "javascript",
+          "documents": 5649
+        },
+        {
+          "token": "html",
+          "documents": 4373
+        },
+        {
+          "token": "css",
+          "documents": 4235
+        },
+        {
+          "token": "typescript",
+          "documents": 4124
+        },
+        {
+          "token": "dockerfile",
+          "documents": 3212
+        },
+        {
+          "token": "c",
+          "documents": 1941
+        },
+        {
+          "token": "makefile",
+          "documents": 1651
+        },
+        {
+          "token": "rust",
+          "documents": 1373
+        },
+        {
+          "token": "powershell",
+          "documents": 1269
+        },
+        {
+          "token": "go",
+          "documents": 1023
+        }
+      ],
+      "row_key_metadata_present": false
+    },
+    "description": {
+      "source_matrix": "data/processed/chuyen_doi_phan_loai/tfidf_description.npz",
+      "rows": 11926,
+      "columns": 2000,
+      "names_count": 2000,
+      "zero_rows": 1273,
+      "nonzero_entries": 93304,
+      "density_pct": 0.39117893677679016,
+      "top_12": [
+        {
+          "token": "ai",
+          "documents": 2051
+        },
+        {
+          "token": "open",
+          "documents": 1103
+        },
+        {
+          "token": "agent",
+          "documents": 1073
+        },
+        {
+          "token": "source",
+          "documents": 981
+        },
+        {
+          "token": "code",
+          "documents": 979
+        },
+        {
+          "token": "open source",
+          "documents": 907
+        },
+        {
+          "token": "agents",
+          "documents": 838
+        },
+        {
+          "token": "claude",
+          "documents": 708
+        },
+        {
+          "token": "model",
+          "documents": 576
+        },
+        {
+          "token": "claude code",
+          "documents": 515
+        },
+        {
+          "token": "models",
+          "documents": 504
+        },
+        {
+          "token": "built",
+          "documents": 489
+        }
+      ],
+      "row_key_metadata_present": false
+    },
+    "onehot": {
+      "source_matrix": "data/processed/chuyen_doi_phan_loai/onehot_primary_language.npz",
+      "rows": 11926,
+      "columns": 104,
+      "names_count": 104,
+      "zero_rows": 0,
+      "nonzero_entries": 11926,
+      "density_pct": 0.9615384615384616,
+      "top_12": [
+        {
+          "token": "primary_language_Python",
+          "documents": 3831
+        },
+        {
+          "token": "primary_language_TypeScript",
+          "documents": 2312
+        },
+        {
+          "token": "primary_language_Unknown",
+          "documents": 941
+        },
+        {
+          "token": "primary_language_JavaScript",
+          "documents": 742
+        },
+        {
+          "token": "primary_language_Rust",
+          "documents": 707
+        },
+        {
+          "token": "primary_language_Go",
+          "documents": 571
+        },
+        {
+          "token": "primary_language_C++",
+          "documents": 311
+        },
+        {
+          "token": "primary_language_Jupyter Notebook",
+          "documents": 274
+        },
+        {
+          "token": "primary_language_Shell",
+          "documents": 256
+        },
+        {
+          "token": "primary_language_Swift",
+          "documents": 242
+        },
+        {
+          "token": "primary_language_HTML",
+          "documents": 237
+        },
+        {
+          "token": "primary_language_Kotlin",
+          "documents": 226
+        }
+      ],
+      "row_key_metadata_present": false
+    }
+  },
+  "correlation": [
+    {
+      "variable": "size_kb",
+      "n": 11926,
+      "pearson": 0.04468741486897981,
+      "spearman": 0.15911144361150623
+    },
+    {
+      "variable": "open_issues_count",
+      "n": 11926,
+      "pearson": 0.12994180058971008,
+      "spearman": 0.3871025490852847
+    },
+    {
+      "variable": "subscribers_count",
+      "n": 11926,
+      "pearson": 0.3685979050428874,
+      "spearman": 0.610662744412452
+    },
+    {
+      "variable": "closed_issues_count",
+      "n": 11926,
+      "pearson": 0.13006855336039894,
+      "spearman": 0.30267855785535025
+    },
+    {
+      "variable": "total_issues_count",
+      "n": 11926,
+      "pearson": 0.14095301404831662,
+      "spearman": 0.347654568716858
+    },
+    {
+      "variable": "open_pull_requests_count",
+      "n": 11926,
+      "pearson": 0.10539052060165863,
+      "spearman": 0.4243790546986534
+    },
+    {
+      "variable": "closed_pull_requests_count",
+      "n": 11926,
+      "pearson": 0.16670478194544963,
+      "spearman": 0.33589653671828273
+    },
+    {
+      "variable": "merged_pull_requests_count",
+      "n": 11926,
+      "pearson": 0.17492792171353513,
+      "spearman": 0.26593998420585024
+    },
+    {
+      "variable": "commits_last_30_days",
+      "n": 11926,
+      "pearson": 0.0983369625101591,
+      "spearman": 0.2075662829931264
+    },
+    {
+      "variable": "commits_last_90_days",
+      "n": 11926,
+      "pearson": 0.07196198212596874,
+      "spearman": 0.21291799638014275
+    },
+    {
+      "variable": "total_commits_count",
+      "n": 11926,
+      "pearson": 0.0021433337111551277,
+      "spearman": 0.2246550725730447
+    },
+    {
+      "variable": "total_releases_count",
+      "n": 11926,
+      "pearson": 0.037500900378931876,
+      "spearman": 0.11000440118491354
+    },
+    {
+      "variable": "repo_age_days",
+      "n": 11926,
+      "pearson": -0.11176386898197148,
+      "spearman": -0.11317905583574592
+    },
+    {
+      "variable": "days_since_last_push",
+      "n": 11926,
+      "pearson": -0.1609800731421628,
+      "spearman": -0.20287623970992855
+    },
+    {
+      "variable": "commit_rate_90d",
+      "n": 11926,
+      "pearson": 0.0719619821259688,
+      "spearman": 0.21291799638014275
+    },
+    {
+      "variable": "issue_close_ratio",
+      "n": 11401,
+      "pearson": 0.020384746020293627,
+      "spearman": 0.0055004785988586645
+    },
+    {
+      "variable": "pr_merge_ratio",
+      "n": 10937,
+      "pearson": -0.16220589574155017,
+      "spearman": -0.21675355565030563
+    },
+    {
+      "variable": "description_length",
+      "n": 11926,
+      "pearson": 0.07697473318521904,
+      "spearman": 0.0695385515174002
+    },
+    {
+      "variable": "num_languages",
+      "n": 11926,
+      "pearson": 0.16139884208857955,
+      "spearman": 0.15616539157361717
+    },
+    {
+      "variable": "num_topics",
+      "n": 11926,
+      "pearson": 0.12169516099697658,
+      "spearman": 0.11080288486729427
+    },
+    {
+      "variable": "readme_present",
+      "n": 11926,
+      "pearson": 0.04438285520909846,
+      "spearman": 0.04420201741565914
+    },
+    {
+      "variable": "has_issues",
+      "n": 11926,
+      "pearson": -0.00879178983541529,
+      "spearman": -0.008599400207886639
+    },
+    {
+      "variable": "has_wiki",
+      "n": 11926,
+      "pearson": -0.00527161817251669,
+      "spearman": -0.0038843579187211224
+    }
+  ],
+  "anova": {
+    "source": "data/processed/github_features.csv",
+    "group_variable": "primary_language",
+    "selection": "Top 5 categories by repository count; includes Unknown",
+    "n": 8533,
+    "groups": [
+      {
+        "group": "Python",
+        "n": 3831,
+        "mean": 0.5137363651155501,
+        "median": 0.498134328358209,
+        "sd": 0.26951203790517997
+      },
+      {
+        "group": "TypeScript",
+        "n": 2312,
+        "mean": 0.5400098473458299,
+        "median": 0.5377117222874392,
+        "sd": 0.2675641980561372
+      },
+      {
+        "group": "Unknown",
+        "n": 941,
+        "mean": 0.4690922128185804,
+        "median": 0.4426043937615294,
+        "sd": 0.2593715387735861
+      },
+      {
+        "group": "JavaScript",
+        "n": 742,
+        "mean": 0.5239723182898313,
+        "median": 0.5214342612778802,
+        "sd": 0.2603446381264718
+      },
+      {
+        "group": "Rust",
+        "n": 707,
+        "mean": 0.47640352185957674,
+        "median": 0.4467340264967298,
+        "sd": 0.2701233032709174
+      }
+    ],
+    "F": 15.884678120212882,
+    "p": 5.837566007287718e-13,
+    "df1": 4,
+    "df2": 8528,
+    "Levene_statistic": 2.238843404861856,
+    "Levene_p": 0.062317537606632105,
+    "Kruskal_statistic": 62.874457783574805,
+    "Kruskal_p": 7.211551534435524e-13,
+    "eta_squared": 0.0073954985954436244,
+    "Welch_F": 16.190452110178878,
+    "Welch_p": 4.3849031016558394e-13
+  },
+  "scaling": {
+    "raw": {
+      "rows": 11926,
+      "columns": 21,
+      "size_median": 13565.0,
+      "size_skewness": 41.12259187159943,
+      "size_sd": 858947.3662967231,
+      "size_iqr_outliers": 1497,
+      "max_abs_reconstruction_error": 0.0
+    },
+    "log1p": {
+      "rows": 11926,
+      "columns": 12,
+      "size_median": 9.515321898036351,
+      "size_skewness": -0.4345624690028614,
+      "size_sd": 2.454410259006587,
+      "size_iqr_outliers": 94,
+      "max_abs_reconstruction_error": 1.7763568394002505e-15
+    },
+    "minmax": {
+      "rows": 11926,
+      "columns": 12,
+      "size_median": 0.5327152465602705,
+      "size_skewness": -0.43456246900286294,
+      "size_sd": 0.13741014547879632,
+      "size_iqr_outliers": 94,
+      "max_abs_reconstruction_error": 1.1102230246251565e-16
+    },
+    "zscore": {
+      "rows": 11926,
+      "columns": 12,
+      "size_median": 0.116719223914168,
+      "size_skewness": -0.4345624690028619,
+      "size_sd": 1.000041927842202,
+      "size_iqr_outliers": 94,
+      "max_abs_reconstruction_error": 8.881784197001252e-16
+    },
+    "robust": {
+      "rows": 11926,
+      "columns": 12,
+      "size_median": 0.0,
+      "size_skewness": -0.43456246900286194,
+      "size_sd": 0.7435951168986659,
+      "size_iqr_outliers": 94,
+      "max_abs_reconstruction_error": 8.881784197001252e-16
+    }
+  },
+  "clustering": {
+    "features": [
+      "repo_age_days",
+      "num_topics",
+      "commits_last_90_days",
+      "size_kb"
+    ],
+    "n": 11926,
+    "selected_k": 2,
+    "scores": [
+      {
+        "k": 2,
+        "inertia": 33600.161332190146,
+        "silhouette": 0.28591901785614093
+      },
+      {
+        "k": 3,
+        "inertia": 28030.45320886923,
+        "silhouette": 0.2740714150461886
+      },
+      {
+        "k": 4,
+        "inertia": 23607.529671148193,
+        "silhouette": 0.23164180886157146
+      },
+      {
+        "k": 5,
+        "inertia": 20583.34878786931,
+        "silhouette": 0.24365015665708098
+      },
+      {
+        "k": 6,
+        "inertia": 18259.640517922307,
+        "silhouette": 0.25350052257648853
+      }
+    ],
+    "profiles": [
+      {
+        "cluster": 0,
+        "n": 4787,
+        "median_popularity": 0.5791338252557438,
+        "median_age_days": 376.6526157407407,
+        "median_topics": 9.0,
+        "median_commits_90d": 144.0,
+        "median_size_kb": 45484.0
+      },
+      {
+        "cluster": 1,
+        "n": 7139,
+        "median_popularity": 0.4289158141874895,
+        "median_age_days": 687.4675,
+        "median_topics": 4.0,
+        "median_commits_90d": 0.0,
+        "median_size_kb": 4504.0
+      }
+    ],
+    "pca_explained_variance_ratio": [
+      0.42986916439695977,
+      0.24974413241778223
+    ],
+    "pca_two_components_variance": 0.679613296814742,
+    "target_used_for_fit": false,
+    "seed": 42,
+    "n_init": 10,
+    "silhouette_sample_size": 2000
+  },
+  "report_claim_audit": [
+    {
+      "claim": "Clean 11926 / raw12000 / features11926",
+      "status": "verified"
+    },
+    {
+      "claim": "Popularity median .4832",
+      "status": "verified"
+    },
+    {
+      "claim": "Strongest absolute Spearman subscribers_count .611",
+      "status": "verified"
+    },
+    {
+      "claim": "Contributors/last commit dropped",
+      "status": "verified with precision: clean retains all-missing source fields; modeled derived features absent in features per manifest."
+    },
+    {
+      "claim": "Report ready",
+      "status": "REPORT.md is only 8 lines; not a substantive EDA report and no eda.docx is in original archive."
+    }
+  ],
+  "caveats": [
+    "Mẫu có stars thấp nhất612, không đại diện toàn GitHub; không đủ metadata suy ra đầy đủ cơ chế chọn mẫu.",
+    "74 repo bị loại được xác nhận bằng ID; lý do not_found lấy từ manifest, raw không có trạng thái enrichment.",
+    "popularity là trung bình percentile ranks, mean gần0.5 là hệ quả định nghĩa.",
+    "Target/snapshot tháng10/2026 nhưng enrichment tháng12/2026; tương quan khác thời điểm có thể gây look-ahead khi modeling.",
+    "Repo cùng owner có thể phụ thuộc; giả định độc lập trong ANOVA chưa được xác nhận.",
+    "Top5 ANOVA gồm Unknown; không gọi đó là năm ngôn ngữ đã xác định.",
+    "Levene p>.05 không chứng minh phương sai bằng nhau; p nhỏ không hàm ý hiệu ứng lớn hoặc mọi cặp khác nhau.",
+    "Kruskal kiểm định rank/distribution, không thay thế trực tiếp kiểm định mean; chưa có hậu nghiệm.",
+    "Topic đa nhãn; tỷ lệ repo có tag không cộng thành100%; zero sparse vector không đồng nhất thiếu topic/văn bản gốc.",
+    "Các file chuẩn hóa/sparse không có khóa dòng; chỉ có thể xác minh phép biến đổi/toàn mẫu, không gắn sparse theo thứ tự với target.",
+    "MinMax/Zscore/Robust được fit sau log1p; giảm skew đến từ log1p, không phải scale tuyến tính.",
+    "Cohort theo created_at/pushed_at không phải lịch sử tăng trưởng; năm2023 và2026 không trọn12tháng.",
+    "K2 là lựa chọn tốt nhất trong K2..6 đã thử, không phải tối ưu toàn cục; PCA chỉ minh họa.",
+    "25 charts hiện có là5dạnglặp lại trong5nhóm, chưa đủ chứng minh5loạikhácnhautrongmỗinhóm.",
+    "222 pushed_at và1.034 updated_at muộn hơn collected_at chung, tối đa~19phút. Giải thích batch-start chỉ là suy luận; feature days_since_last_push đã đượcclip về0 và tái tạo khớp."
+  ],
+  "figure_plan": [
+    {
+      "key": "quality_missing",
+      "purpose": "Trường thiếu / độ phủ trước phân tích",
+      "source": "github_clean.csv"
+    },
+    {
+      "key": "descriptive_popularity",
+      "purpose": "Hướng trung tâm / độ trải của target và ý nghĩa rank",
+      "source": "github_features.csv"
+    },
+    {
+      "key": "stars_raw_log",
+      "purpose": "Phân phối stars raw/log1p và đuôi phải",
+      "source": "github_clean.csv"
+    },
+    {
+      "key": "numeric_scaling",
+      "purpose": "5 phiên bản size_kb, biến đổi trước scaler",
+      "source": "chuan_hoa/*.csv"
+    },
+    {
+      "key": "top_topics",
+      "purpose": "Độ phủ topic JSON trực tiếp",
+      "source": "github_clean.csv:topics"
+    },
+    {
+      "key": "topic_cohorts",
+      "purpose": "Tỷ lệ ai/llm/mcp theo cohort tạo repo",
+      "source": "github_clean.csv:topics,created_at"
+    },
+    {
+      "key": "sparse_coverage",
+      "purpose": "Đặc trưng sparse và zero-vector, không ghép target",
+      "source": "chuyen_doi_phan_loai/*.npz"
+    },
+    {
+      "key": "correlations",
+      "purpose": "Pearson/Spearman với target và n từng cặp",
+      "source": "github_features.csv"
+    },
+    {
+      "key": "anova_boxes",
+      "purpose": "Độ chồng lấn phân bố top5 categories; mean khác biệt nhỏ",
+      "source": "github_features.csv"
+    },
+    {
+      "key": "cluster_selection",
+      "purpose": "K2..6 và silhouette mẫu",
+      "source": "KMeans tái tính từ4biến features"
+    },
+    {
+      "key": "cluster_pca",
+      "purpose": "Hình chiếu2D với68%phươngsai, profilegốc",
+      "source": "PCA trên dữ liệu dùngKMeans"
+    },
+    {
+      "key": "gallery_01",
+      "purpose": "Biểu đồ gốc notebook07 kèm purpose,numericalreading,why,syntax",
+      "source": "GALLERY_SPECS và make_gallery_chart trong dashboard/app.py"
+    },
+    {
+      "key": "gallery_02",
+      "purpose": "Biểu đồ gốc notebook07 kèm purpose,numericalreading,why,syntax",
+      "source": "GALLERY_SPECS và make_gallery_chart trong dashboard/app.py"
+    },
+    {
+      "key": "gallery_03",
+      "purpose": "Biểu đồ gốc notebook07 kèm purpose,numericalreading,why,syntax",
+      "source": "GALLERY_SPECS và make_gallery_chart trong dashboard/app.py"
+    },
+    {
+      "key": "gallery_04",
+      "purpose": "Biểu đồ gốc notebook07 kèm purpose,numericalreading,why,syntax",
+      "source": "GALLERY_SPECS và make_gallery_chart trong dashboard/app.py"
+    },
+    {
+      "key": "gallery_05",
+      "purpose": "Biểu đồ gốc notebook07 kèm purpose,numericalreading,why,syntax",
+      "source": "GALLERY_SPECS và make_gallery_chart trong dashboard/app.py"
+    },
+    {
+      "key": "gallery_06",
+      "purpose": "Biểu đồ gốc notebook07 kèm purpose,numericalreading,why,syntax",
+      "source": "GALLERY_SPECS và make_gallery_chart trong dashboard/app.py"
+    },
+    {
+      "key": "gallery_07",
+      "purpose": "Biểu đồ gốc notebook07 kèm purpose,numericalreading,why,syntax",
+      "source": "GALLERY_SPECS và make_gallery_chart trong dashboard/app.py"
+    },
+    {
+      "key": "gallery_08",
+      "purpose": "Biểu đồ gốc notebook07 kèm purpose,numericalreading,why,syntax",
+      "source": "GALLERY_SPECS và make_gallery_chart trong dashboard/app.py"
+    },
+    {
+      "key": "gallery_09",
+      "purpose": "Biểu đồ gốc notebook07 kèm purpose,numericalreading,why,syntax",
+      "source": "GALLERY_SPECS và make_gallery_chart trong dashboard/app.py"
+    },
+    {
+      "key": "gallery_10",
+      "purpose": "Biểu đồ gốc notebook07 kèm purpose,numericalreading,why,syntax",
+      "source": "GALLERY_SPECS và make_gallery_chart trong dashboard/app.py"
+    },
+    {
+      "key": "gallery_11",
+      "purpose": "Biểu đồ gốc notebook07 kèm purpose,numericalreading,why,syntax",
+      "source": "GALLERY_SPECS và make_gallery_chart trong dashboard/app.py"
+    },
+    {
+      "key": "gallery_12",
+      "purpose": "Biểu đồ gốc notebook07 kèm purpose,numericalreading,why,syntax",
+      "source": "GALLERY_SPECS và make_gallery_chart trong dashboard/app.py"
+    },
+    {
+      "key": "gallery_13",
+      "purpose": "Biểu đồ gốc notebook07 kèm purpose,numericalreading,why,syntax",
+      "source": "GALLERY_SPECS và make_gallery_chart trong dashboard/app.py"
+    },
+    {
+      "key": "gallery_14",
+      "purpose": "Biểu đồ gốc notebook07 kèm purpose,numericalreading,why,syntax",
+      "source": "GALLERY_SPECS và make_gallery_chart trong dashboard/app.py"
+    },
+    {
+      "key": "gallery_15",
+      "purpose": "Biểu đồ gốc notebook07 kèm purpose,numericalreading,why,syntax",
+      "source": "GALLERY_SPECS và make_gallery_chart trong dashboard/app.py"
+    },
+    {
+      "key": "gallery_16",
+      "purpose": "Biểu đồ gốc notebook07 kèm purpose,numericalreading,why,syntax",
+      "source": "GALLERY_SPECS và make_gallery_chart trong dashboard/app.py"
+    },
+    {
+      "key": "gallery_17",
+      "purpose": "Biểu đồ gốc notebook07 kèm purpose,numericalreading,why,syntax",
+      "source": "GALLERY_SPECS và make_gallery_chart trong dashboard/app.py"
+    },
+    {
+      "key": "gallery_18",
+      "purpose": "Biểu đồ gốc notebook07 kèm purpose,numericalreading,why,syntax",
+      "source": "GALLERY_SPECS và make_gallery_chart trong dashboard/app.py"
+    },
+    {
+      "key": "gallery_19",
+      "purpose": "Biểu đồ gốc notebook07 kèm purpose,numericalreading,why,syntax",
+      "source": "GALLERY_SPECS và make_gallery_chart trong dashboard/app.py"
+    },
+    {
+      "key": "gallery_20",
+      "purpose": "Biểu đồ gốc notebook07 kèm purpose,numericalreading,why,syntax",
+      "source": "GALLERY_SPECS và make_gallery_chart trong dashboard/app.py"
+    },
+    {
+      "key": "gallery_21",
+      "purpose": "Biểu đồ gốc notebook07 kèm purpose,numericalreading,why,syntax",
+      "source": "GALLERY_SPECS và make_gallery_chart trong dashboard/app.py"
+    },
+    {
+      "key": "gallery_22",
+      "purpose": "Biểu đồ gốc notebook07 kèm purpose,numericalreading,why,syntax",
+      "source": "GALLERY_SPECS và make_gallery_chart trong dashboard/app.py"
+    },
+    {
+      "key": "gallery_23",
+      "purpose": "Biểu đồ gốc notebook07 kèm purpose,numericalreading,why,syntax",
+      "source": "GALLERY_SPECS và make_gallery_chart trong dashboard/app.py"
+    },
+    {
+      "key": "gallery_24",
+      "purpose": "Biểu đồ gốc notebook07 kèm purpose,numericalreading,why,syntax",
+      "source": "GALLERY_SPECS và make_gallery_chart trong dashboard/app.py"
+    },
+    {
+      "key": "gallery_25",
+      "purpose": "Biểu đồ gốc notebook07 kèm purpose,numericalreading,why,syntax",
+      "source": "GALLERY_SPECS và make_gallery_chart trong dashboard/app.py"
+    }
+  ]
+}

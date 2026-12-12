@@ -1,0 +1,14 @@
+Command: python -m unittest discover -s tests -p test_dashboard_demo.py -v
+The test process exited with code 0. The following is the final output chunk, not the full transcript.
+ok
+test_single_language_chart_empty_state_and_reset (test_dashboard_demo.StreamlitInteractionTests.test_single_language_chart_empty_state_and_reset) ... 2026-12-12 05:36:05.512 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_word_download_appears_only_for_existing_relative_report (test_dashboard_demo.StreamlitInteractionTests.test_word_download_appears_only_for_existing_relative_report) ... 2026-12-12 05:36:08.208 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-12 05:36:08.229 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 27.989s
+
+OK
+

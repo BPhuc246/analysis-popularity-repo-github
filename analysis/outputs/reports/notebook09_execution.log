@@ -1,0 +1,19 @@
+Executing notebook09 code cell 1
+Executing notebook09 code cell 2
+Đọc dữ liệu, kiểm tra khóa và tính lại thống kê…
+2026-12-12 05:45:59.507 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-12 05:45:59.508 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-12 05:45:59.508 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-12 05:45:59.509 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-12 05:46:00.214 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/joblib/externals/loky/backend/context.py:131: UserWarning: Could not find the number of physical cores for the following reason:
+found 0 physical cores < 1
+Returning the number of logical cores instead. You can silence this warning by setting LOKY_MAX_CPU_COUNT to the number of cores you want to use.
+  warnings.warn(
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/joblib/externals/loky/backend/context.py", line 255, in _count_physical_cores
+    raise ValueError(f"found {cpu_count_physical} physical cores < 1")
+2026-12-12 05:46:00.837 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+Tạo báo cáo Word và các hình Matplotlib…
+Đã tạo: outputs/reports/eda.docx | 36 hình | 20 bảng | 7 chú thích nguồn.
+<IPython.core.display.Markdown object>
+PASS: all notebook09 code cells executed; report and markdown regenerated.

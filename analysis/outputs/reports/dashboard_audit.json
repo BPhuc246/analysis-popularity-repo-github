@@ -1,0 +1,353 @@
+{
+  "version": "2026.12-eda-handoff",
+  "scope": "Audit of the uploaded analysis(5).zip; no input dataset modified",
+  "source_app_sha256": "104167d8e7ff7b9d91480321e117b5b5af191b7f249a7012fc2a479f7ec760f0",
+  "final_app_sha256": "29d50a220d15ec1cb7b8ffb319294acc6d39ea1ec8b9f23bef07ab4cd84ad857",
+  "findings_before": [
+    "The uploaded dashboard already had purpose, numeric reading, explanation and full syntax for all 25 gallery charts.",
+    "Syntax was inside an expander closed by default, so users could miss it during presentation.",
+    "Axis/unit captions and source/scope captions lacked consistent explicit labels.",
+    "No Word report download control existed."
+  ],
+  "fixes": [
+    "Plot syntax extracted from the actual full snippet is always visible outside expanders.",
+    "Purpose, quantitative reading, interpretation, figure/axis/legend annotation and source/scope are explicitly labeled.",
+    "Full data preparation and plotting code remains expandable; the sidebar toggle only controls this full code.",
+    "Download control reads outputs/reports/eda.docx via the resolved project root when the file exists.",
+    "Pie percentage text uses white on dark wedges and ink on light wedges; actual RGBA luminance selects the stronger contrast, including one-group filters. Full syntax uses the same rule."
+  ],
+  "gallery_chart_count": 25,
+  "additional_chart_card_types": 12,
+  "gallery_inventory": [
+    {
+      "chart_id": 1,
+      "family": "Phân bố và độ trải",
+      "title": "Phân bố mức độ phổ biến",
+      "purpose": true,
+      "quantitative_reading": true,
+      "explanation": true,
+      "full_syntax": true,
+      "visible_plot_syntax": true,
+      "figure_annotation": true
+    },
+    {
+      "chart_id": 2,
+      "family": "Phân bố và độ trải",
+      "title": "Phân bố kích thước repository",
+      "purpose": true,
+      "quantitative_reading": true,
+      "explanation": true,
+      "full_syntax": true,
+      "visible_plot_syntax": true,
+      "figure_annotation": true
+    },
+    {
+      "chart_id": 3,
+      "family": "Phân bố và độ trải",
+      "title": "Phân bố số commit trong 90 ngày",
+      "purpose": true,
+      "quantitative_reading": true,
+      "explanation": true,
+      "full_syntax": true,
+      "visible_plot_syntax": true,
+      "figure_annotation": true
+    },
+    {
+      "chart_id": 4,
+      "family": "Phân bố và độ trải",
+      "title": "Phân bố tổng số commit",
+      "purpose": true,
+      "quantitative_reading": true,
+      "explanation": true,
+      "full_syntax": true,
+      "visible_plot_syntax": true,
+      "figure_annotation": true
+    },
+    {
+      "chart_id": 5,
+      "family": "Phân bố và độ trải",
+      "title": "Phân bố tuổi repository",
+      "purpose": true,
+      "quantitative_reading": true,
+      "explanation": true,
+      "full_syntax": true,
+      "visible_plot_syntax": true,
+      "figure_annotation": true
+    },
+    {
+      "chart_id": 6,
+      "family": "Tương quan",
+      "title": "Kích thước và mức độ phổ biến",
+      "purpose": true,
+      "quantitative_reading": true,
+      "explanation": true,
+      "full_syntax": true,
+      "visible_plot_syntax": true,
+      "figure_annotation": true
+    },
+    {
+      "chart_id": 7,
+      "family": "Tương quan",
+      "title": "Commit trong 90 ngày và mức độ phổ biến",
+      "purpose": true,
+      "quantitative_reading": true,
+      "explanation": true,
+      "full_syntax": true,
+      "visible_plot_syntax": true,
+      "figure_annotation": true
+    },
+    {
+      "chart_id": 8,
+      "family": "Tương quan",
+      "title": "Tuổi repository và mức độ phổ biến",
+      "purpose": true,
+      "quantitative_reading": true,
+      "explanation": true,
+      "full_syntax": true,
+      "visible_plot_syntax": true,
+      "figure_annotation": true
+    },
+    {
+      "chart_id": 9,
+      "family": "Tương quan",
+      "title": "Số chủ đề và mức độ phổ biến",
+      "purpose": true,
+      "quantitative_reading": true,
+      "explanation": true,
+      "full_syntax": true,
+      "visible_plot_syntax": true,
+      "figure_annotation": true
+    },
+    {
+      "chart_id": 10,
+      "family": "Tương quan",
+      "title": "Người theo dõi và mức độ phổ biến",
+      "purpose": true,
+      "quantitative_reading": true,
+      "explanation": true,
+      "full_syntax": true,
+      "visible_plot_syntax": true,
+      "figure_annotation": true
+    },
+    {
+      "chart_id": 11,
+      "family": "So sánh",
+      "title": "Popularity trung bình theo ngôn ngữ",
+      "purpose": true,
+      "quantitative_reading": true,
+      "explanation": true,
+      "full_syntax": true,
+      "visible_plot_syntax": true,
+      "figure_annotation": true
+    },
+    {
+      "chart_id": 12,
+      "family": "So sánh",
+      "title": "Popularity trung bình theo giấy phép",
+      "purpose": true,
+      "quantitative_reading": true,
+      "explanation": true,
+      "full_syntax": true,
+      "visible_plot_syntax": true,
+      "figure_annotation": true
+    },
+    {
+      "chart_id": 13,
+      "family": "So sánh",
+      "title": "Popularity trung bình theo trạng thái Issues",
+      "purpose": true,
+      "quantitative_reading": true,
+      "explanation": true,
+      "full_syntax": true,
+      "visible_plot_syntax": true,
+      "figure_annotation": true
+    },
+    {
+      "chart_id": 14,
+      "family": "So sánh",
+      "title": "Popularity trung bình theo trạng thái Wiki",
+      "purpose": true,
+      "quantitative_reading": true,
+      "explanation": true,
+      "full_syntax": true,
+      "visible_plot_syntax": true,
+      "figure_annotation": true
+    },
+    {
+      "chart_id": 15,
+      "family": "So sánh",
+      "title": "Popularity trung bình theo README",
+      "purpose": true,
+      "quantitative_reading": true,
+      "explanation": true,
+      "full_syntax": true,
+      "visible_plot_syntax": true,
+      "figure_annotation": true
+    },
+    {
+      "chart_id": 16,
+      "family": "Thành phần tổng thể",
+      "title": "Cơ cấu repository theo ngôn ngữ",
+      "purpose": true,
+      "quantitative_reading": true,
+      "explanation": true,
+      "full_syntax": true,
+      "visible_plot_syntax": true,
+      "figure_annotation": true
+    },
+    {
+      "chart_id": 17,
+      "family": "Thành phần tổng thể",
+      "title": "Cơ cấu repository theo giấy phép",
+      "purpose": true,
+      "quantitative_reading": true,
+      "explanation": true,
+      "full_syntax": true,
+      "visible_plot_syntax": true,
+      "figure_annotation": true
+    },
+    {
+      "chart_id": 18,
+      "family": "Thành phần tổng thể",
+      "title": "Tỷ trọng repository bật Issues",
+      "purpose": true,
+      "quantitative_reading": true,
+      "explanation": true,
+      "full_syntax": true,
+      "visible_plot_syntax": true,
+      "figure_annotation": true
+    },
+    {
+      "chart_id": 19,
+      "family": "Thành phần tổng thể",
+      "title": "Tỷ trọng repository bật Wiki",
+      "purpose": true,
+      "quantitative_reading": true,
+      "explanation": true,
+      "full_syntax": true,
+      "visible_plot_syntax": true,
+      "figure_annotation": true
+    },
+    {
+      "chart_id": 20,
+      "family": "Thành phần tổng thể",
+      "title": "Tỷ trọng repository có README",
+      "purpose": true,
+      "quantitative_reading": true,
+      "explanation": true,
+      "full_syntax": true,
+      "visible_plot_syntax": true,
+      "figure_annotation": true
+    },
+    {
+      "chart_id": 21,
+      "family": "Theo thời gian",
+      "title": "Số repository theo năm tạo",
+      "purpose": true,
+      "quantitative_reading": true,
+      "explanation": true,
+      "full_syntax": true,
+      "visible_plot_syntax": true,
+      "figure_annotation": true
+    },
+    {
+      "chart_id": 22,
+      "family": "Theo thời gian",
+      "title": "Popularity trung vị theo năm tạo",
+      "purpose": true,
+      "quantitative_reading": true,
+      "explanation": true,
+      "full_syntax": true,
+      "visible_plot_syntax": true,
+      "figure_annotation": true
+    },
+    {
+      "chart_id": 23,
+      "family": "Theo thời gian",
+      "title": "Stars trung vị theo năm tạo",
+      "purpose": true,
+      "quantitative_reading": true,
+      "explanation": true,
+      "full_syntax": true,
+      "visible_plot_syntax": true,
+      "figure_annotation": true
+    },
+    {
+      "chart_id": 24,
+      "family": "Theo thời gian",
+      "title": "Số repository theo năm push cuối",
+      "purpose": true,
+      "quantitative_reading": true,
+      "explanation": true,
+      "full_syntax": true,
+      "visible_plot_syntax": true,
+      "figure_annotation": true
+    },
+    {
+      "chart_id": 25,
+      "family": "Theo thời gian",
+      "title": "Popularity trung vị theo năm push cuối",
+      "purpose": true,
+      "quantitative_reading": true,
+      "explanation": true,
+      "full_syntax": true,
+      "visible_plot_syntax": true,
+      "figure_annotation": true
+    }
+  ],
+  "verification": {
+    "unittest_passed": 15,
+    "unittest_total": 15,
+    "exit_code": 0,
+    "seconds": 28.114,
+    "command": "python -m unittest discover -s tests -p test_dashboard_demo.py -v",
+    "all_eight_pages_full_empty_singleton": true,
+    "all_five_gallery_families_have_five_always_visible_code_blocks": true,
+    "report_control_tested_with_missing_and_valid_docx_fixture": true,
+    "kmeans_ui_additional_check": {
+      "exceptions": 0,
+      "figures": 2,
+      "always_visible_code_blocks": 2
+    },
+    "real_report_download_control": {
+      "tested_without_fixture_or_report_replacement": true,
+      "docx_zip_valid": true,
+      "button_label": "Tải báo cáo EDA (.docx)",
+      "full_sample_scope_caption": true,
+      "app_exceptions": 0,
+      "report_hash_unchanged_by_check": true
+    },
+    "pie_contrast_refinement": {
+      "targeted_unittest_passed": 2,
+      "targeted_unittest_total": 2,
+      "seconds": 1.79,
+      "tests": [
+        "test_all_25_charts_have_explanation_and_executable_syntax",
+        "test_chart_denominators_and_cohort_counts"
+      ],
+      "five_pies_checked_with_scopes": [
+        "full sample",
+        "Python-only",
+        "one repository"
+      ],
+      "dark_wedge_percentage_text_white": true,
+      "light_wedge_percentage_text_ink": true,
+      "counts_unchanged": true
+    },
+    "unittest_log": "outputs/reports/dashboard_tests_final.txt",
+    "unittest_stage": "Full 15-test regression before the pie text contrast refinement; the two targeted tests and 15 pie/scope checks recorded below were rerun after that refinement."
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "streamlit": "1.40.2",
+    "pandas": "2.2.3",
+    "numpy": "2.3.5",
+    "matplotlib": "3.10.8",
+    "scipy": "1.17.0",
+    "scikit-learn": "1.8.0"
+  },
+  "limitations": [
+    "AppTest and Matplotlib verification; browser CSS/pixel layout and Windows execution not verified.",
+    "25 charts keep notebook 07 definitions; chart count is not 25 distinct chart types."
+  ]
+}

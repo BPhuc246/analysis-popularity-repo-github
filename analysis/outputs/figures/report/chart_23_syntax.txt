@@ -1,0 +1,20 @@
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+year = pd.to_datetime(df['created_at'], errors='coerce', utc=True).dt.year
+temp = pd.DataFrame({'year': year})
+temp['star_count'] = pd.to_numeric(df['star_count'], errors='coerce').replace([np.inf, -np.inf], np.nan)
+temp = temp.dropna(subset=['year'])
+temp['year'] = temp['year'].astype(int)
+if not temp.empty:
+    years = pd.Index(range(int(temp.year.min()), int(temp.year.max()) + 1), name='year')
+    groups = temp.groupby('year')
+    y = groups['star_count'].median().reindex(years)
+    fig, ax = plt.subplots(figsize=(8.4, 4.5), layout='constrained')
+    ax.plot(y.index, y.values, marker='o', color='#26445D', linewidth=1.8)
+    ax.set_xticks(years)
+    ax.set_xlabel('Năm tạo repository')
+    ax.set_ylabel('Stars trung vị tại snapshot')
+# Năm không có dữ liệu: count=0, median=NaN; không nội suy median.
+# Đây là so sánh cohort trong mẫu snapshot, không phải lịch sử tăng trưởng.

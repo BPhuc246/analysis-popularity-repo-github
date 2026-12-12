@@ -1,0 +1,29 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+def _g_pie_text_color(rgba):
+    """Choose white or ink by contrast against the actual wedge RGBA on white."""
+    rgb = [channel * rgba[3] + 1 - rgba[3] for channel in rgba[:3]]
+
+    def luminance(channels):
+        linear = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in channels]
+        return sum(c * weight for c, weight in zip(linear, (0.2126, 0.7152, 0.0722)))
+
+    background = luminance(rgb)
+    ink = luminance((30 / 255, 41 / 255, 59 / 255))
+    white_contrast = 1.05 / (background + 0.05)
+    ink_contrast = (max(background, ink) + 0.05) / (min(background, ink) + 0.05)
+    return "white" if white_contrast >= ink_contrast else "#1e293b"
+
+values = df['readme_present'].astype('object')
+counts = values.where(values.notna(), 'Missing').value_counts()
+counts = pd.concat([counts.head(5), pd.Series({'Khác (ngoài top 5)': counts.iloc[5:].sum()})])
+counts = counts[counts > 0]
+labels = ['Có (1)', 'Không (0)']
+fig, ax = plt.subplots(figsize=(8.4, 4.5), layout='constrained')
+wedges, labels_text, percentage_text = ax.pie(counts, labels=labels, autopct='%1.1f%%', startangle=90, colors=['#26445D', '#147D80', '#54778D', '#6F999B', '#A6B9C1', '#D2DBDF'],
+       wedgeprops={'edgecolor': 'white', 'linewidth': 1}, textprops={'fontsize': 9})
+for wedge, text in zip(wedges, percentage_text):
+    text.set_color(_g_pie_text_color(wedge.get_facecolor()))
+ax.axis('equal')
+# Mẫu số là tổng số repo sau lọc; nhóm Khác giữ các repo ngoài top 5.

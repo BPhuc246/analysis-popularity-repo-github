@@ -1,0 +1,14 @@
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+pairs = df[['repo_age_days', 'popularity']].apply(pd.to_numeric, errors='coerce')
+pairs = pairs.replace([np.inf, -np.inf], np.nan).dropna()
+x_plot = np.log1p(pairs['repo_age_days'])
+fig, ax = plt.subplots(figsize=(8.4, 4.5), layout='constrained')
+ax.scatter(x_plot, pairs['popularity'], s=10, alpha=0.30, color='#26445D', edgecolors='none', rasterized=True)
+ax.set_xlabel('log1p(Tuổi repository (ngày))')
+ax.set_ylabel('Mức độ phổ biến (popularity)')
+# Hệ số dùng biến gốc, kể cả khi trục x đang hiển thị log1p.
+pearson = pairs['repo_age_days'].corr(pairs['popularity'], method='pearson')
+spearman = pairs['repo_age_days'].corr(pairs['popularity'], method='spearman')
