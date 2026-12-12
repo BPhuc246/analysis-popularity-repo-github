@@ -1,0 +1,26 @@
+chart,title,note
+viz_01,popularity histogram,n=11926; median=0.483; skew=0.12.
+viz_02,size_kb histogram,n=11926; median=1.36e+04; skew=41.12.
+viz_03,commits_last_90_days histogram,n=11926; median=5; skew=48.60.
+viz_04,total_commits_count histogram,n=11926; median=214; skew=100.82.
+viz_05,repo_age_days histogram,n=11926; median=575; skew=0.00.
+viz_06,size_kb vs popularity,n=11926; Spearman=0.159; không suy ra nhân quả.
+viz_07,commits_last_90_days vs popularity,n=11926; Spearman=0.213; không suy ra nhân quả.
+viz_08,repo_age_days vs popularity,n=11926; Spearman=-0.113; không suy ra nhân quả.
+viz_09,num_topics vs popularity,n=11926; Spearman=0.111; không suy ra nhân quả.
+viz_10,subscribers_count vs popularity,n=11926; Spearman=0.611; không suy ra nhân quả.
+viz_11,primary_language mean popularity,n=10187 trong nhóm hiển thị; mean cao nhất=Jupyter Notebook.
+viz_12,license_key mean popularity,n=11775 trong nhóm hiển thị; mean cao nhất=agpl-3.0.
+viz_13,has_issues mean popularity,n=11926 trong nhóm hiển thị; mean cao nhất=0.
+viz_14,has_wiki mean popularity,n=11926 trong nhóm hiển thị; mean cao nhất=0.
+viz_15,readme_present mean popularity,n=11926 trong nhóm hiển thị; mean cao nhất=1.
+viz_16,primary_language composition,N=11926; nhóm lớn nhất=Python (32.1%).
+viz_17,license_key composition,N=11926; nhóm lớn nhất=mit (38.7%).
+viz_18,has_issues composition,N=11926; nhóm lớn nhất=1 (98.0%).
+viz_19,has_wiki composition,N=11926; nhóm lớn nhất=1 (61.2%).
+viz_20,readme_present composition,N=11926; nhóm lớn nhất=1 (97.5%).
+viz_21,created_at / count,"4 cohort năm; N=11926. Đây là snapshot theo cohort, không phải lịch sử tăng trưởng."
+viz_22,created_at / popularity,"4 cohort năm; N=11926. Đây là snapshot theo cohort, không phải lịch sử tăng trưởng."
+viz_23,created_at / star_count,"4 cohort năm; N=11926. Đây là snapshot theo cohort, không phải lịch sử tăng trưởng."
+viz_24,pushed_at / count,"4 cohort năm; N=11926. Đây là snapshot theo cohort, không phải lịch sử tăng trưởng."
+viz_25,pushed_at / popularity,"4 cohort năm; N=11926. Đây là snapshot theo cohort, không phải lịch sử tăng trưởng."

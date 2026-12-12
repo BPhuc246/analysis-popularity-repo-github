@@ -1,4 +1,0 @@
-2026-12-11 14:36:30,420 | INFO | Số repo phân tích: 11926
-2026-12-11 14:36:30,505 | INFO | star_count   mean=4670.53 median=1713.00 mode=832.0 std=13554.61 IQR=2421.75 skew=12.55 exKurt=235.55 outlier=11.79%
-2026-12-11 14:36:30,505 | INFO | forks_count  mean=602.63 median=174.00 mode=62.0 std=2525.52 IQR=304.00 skew=21.97 exKurt=711.95 outlier=11.93%
-2026-12-11 14:36:31,379 | INFO | Hoàn tất 03_descriptive_eda

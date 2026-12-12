@@ -1,6 +1,0 @@
-version,check,value,status
-raw,numeric reconstruction and row consistency,11926,OK
-log1p,numeric reconstruction and row consistency,11926,OK
-minmax,numeric reconstruction and row consistency,11926,OK
-zscore,numeric reconstruction and row consistency,11926,OK
-robust,numeric reconstruction and row consistency,11926,OK
