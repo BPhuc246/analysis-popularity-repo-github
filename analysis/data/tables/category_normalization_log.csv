@@ -1,9 +1,0 @@
-column,from,to,rows_affected
-primary_language,(khoảng trắng thừa),(đã trim),0
-license_key,(khoảng trắng thừa),(đã trim),0
-default_branch,V2,v2,1
-default_branch,Development,development,1
-default_branch,Master,master,1
-default_branch,Dev,dev,1
-default_branch,Main,main,1
-default_branch,(khoảng trắng thừa),(đã trim),0

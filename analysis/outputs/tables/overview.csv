@@ -1,0 +1,4 @@
+,source,rows,cols,duplicate_id
+0,raw,12000,21,0
+1,clean,11926,40,0
+2,features,11926,32,0
