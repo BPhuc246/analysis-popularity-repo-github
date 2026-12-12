@@ -1,0 +1,58 @@
+{
+  "report": "outputs/reports/eda.docx",
+  "sha256": "be9fdaf24bd634bad78fd4be516ecdae9054fe8f6b26093b7982cb3c977f165d",
+  "document_structure": {
+    "images": 36,
+    "tables": 20,
+    "native_footnotes": 7,
+    "gallery_sections": 25,
+    "valid_docx_package": true
+  },
+  "render": {
+    "engine": "LibreOffice headless through document renderer",
+    "pages": 50,
+    "visual_review": "PASS, all 50 pages",
+    "blank_or_orphan_syntax_pages": false,
+    "pie_pages_rechecked": [
+      40,
+      41,
+      42,
+      43,
+      44
+    ],
+    "other_45_pages_identical_to_reviewed_render": true,
+    "note": "Pagination on another Word/font installation may vary."
+  },
+  "source_data": {
+    "unchanged_files_compared_byte_for_byte_to_input_zip": 20,
+    "input_archive": "analysis(5).zip",
+    "row_key_join": "repo_id, one-to-one"
+  },
+  "generation": {
+    "script_from_project_directory": "PASS",
+    "script_from_outside_project": "PASS",
+    "notebook09_all_python_code_cells_executed": "PASS",
+    "full_00_to_08_notebook_pipeline_rerun": false
+  },
+  "dashboard": {
+    "full_regression_tests_passed": 15,
+    "full_regression_tests_total": 15,
+    "full_suite_seconds": 28.114,
+    "full_suite_stage": "before final color-only refinement",
+    "targeted_tests_after_pie_contrast": {
+      "passed": 2,
+      "total": 2,
+      "seconds": 1.79
+    },
+    "http_health": "200 ok",
+    "report_download_control": "PASS with actual DOCX, not replacement fixture",
+    "windows_browser_visual_tested": false
+  },
+  "numerical_independent_review": "ANOVA, correlations, cluster profiles, topic denominators and source hashes agree with eda_evidence.json.",
+  "paths": "No required personal absolute paths in Python/Markdown/notebook source runtime instructions. Historical preprocessing provenance retained.",
+  "environment": {
+    "python": "3.12.16",
+    "python_docx": "1.2.0",
+    "report_build_environment": "same Python 3.12 runtime used for Dashboard tests; see KIEM_THU.md"
+  }
+}

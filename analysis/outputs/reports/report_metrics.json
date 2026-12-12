@@ -1,0 +1,125 @@
+{
+  "generated_at": "2026-12-12T12:50:10.147330+07:00",
+  "n_raw": 12000,
+  "n": 11926,
+  "retention_pct": 99.38333333333334,
+  "removed_ids": 74,
+  "target_max_error": 1.1102230246251565e-16,
+  "topic_covered": 11797,
+  "topic_unique": 18401,
+  "topic_assignments": 83886,
+  "owners": 9068,
+  "multi_owners": 1220,
+  "multi_owner_repos": 4078,
+  "snapshot": "2026-10-26 02:04:57+00:00",
+  "enrichment_delay_min_days": 45.08425956310185,
+  "enrichment_delay_max_days": 45.113589676539355,
+  "push_after_snapshot": 222,
+  "update_after_snapshot": 1034,
+  "scaling_reconstruction_max_errors": {
+    "log1p": 1.7763568394002505e-15,
+    "minmax": 1.1102230246251565e-16,
+    "zscore": 8.881784197001252e-16,
+    "robust": 8.881784197001252e-16
+  },
+  "anova": {
+    "skipped": [],
+    "status": "ok",
+    "F": 15.884678120212882,
+    "p": 5.837566007287718e-13,
+    "Levene_p": 0.062317537606632105,
+    "Kruskal_p": 7.211551534435524e-13,
+    "eta_squared": 0.007395498595443616,
+    "n": 8533,
+    "df1": 4,
+    "df2": 8528,
+    "Welch_F": 16.190452110178878,
+    "Welch_p": 4.3849031016558394e-13,
+    "Welch_df2": 2317.358518455839
+  },
+  "cluster_k": 2,
+  "cluster_silhouette": 0.28591901785614093,
+  "cluster_pca_variance": 0.679613296814742,
+  "sources": [
+    {
+      "path": "data/processed/chuan_hoa/eda_numeric_log1p.csv",
+      "sha256": "55448ca2a6b57f917235a4722c610b6809a026f0955e6a10fd5bc91aadcfbb52"
+    },
+    {
+      "path": "data/processed/chuan_hoa/eda_numeric_minmax.csv",
+      "sha256": "a620b948a2042072969af8b03d8d5e431d832401570b191591c43977c4050663"
+    },
+    {
+      "path": "data/processed/chuan_hoa/eda_numeric_raw.csv",
+      "sha256": "87ea60d768a35d725e94b7bd241bfb74b6e4aa407e37a8a6085100495db4af8e"
+    },
+    {
+      "path": "data/processed/chuan_hoa/eda_numeric_robust.csv",
+      "sha256": "f2eed35e81ca180a19e443f94e8c7555de5edd9bcc411fed09a1ba0e5b65ea3b"
+    },
+    {
+      "path": "data/processed/chuan_hoa/eda_numeric_zscore.csv",
+      "sha256": "723b59a5d4bfba7cce7dc3a8e0ae5eeec078f143f86f20e64fd9c09117e851de"
+    },
+    {
+      "path": "data/processed/chuyen_doi_phan_loai/feature_names.csv",
+      "sha256": "02ac99b304e50c04397fae57d7b9492e0610f646a912d6882d13ab8aa1e230fd"
+    },
+    {
+      "path": "data/processed/chuyen_doi_phan_loai/onehot_primary_language.npz",
+      "sha256": "bc69380b4f9a306a1f8a5cdf493de181179701fa9a6eb843674c6c30bdad877d"
+    },
+    {
+      "path": "data/processed/chuyen_doi_phan_loai/tfidf_description.npz",
+      "sha256": "079e8d9c00897d1dde664b404f075670ff541dadd761d45e7014fc1b850ad815"
+    },
+    {
+      "path": "data/processed/chuyen_doi_phan_loai/tfidf_description_features.csv",
+      "sha256": "f16c740b5798e60c5f0c4a2e867c0b8d52720d7b5c2bc9b5a3a33c3eb481e7c8"
+    },
+    {
+      "path": "data/processed/chuyen_doi_phan_loai/tfidf_languages.npz",
+      "sha256": "72c1bf00194852714954881cbc7e4d2932f936c7ac42c811f47e0b724e99623d"
+    },
+    {
+      "path": "data/processed/chuyen_doi_phan_loai/tfidf_languages_features.csv",
+      "sha256": "e205a68352c56a3135da93cf3eb1e044a13640630f2f72218ef1b9c25425cfd8"
+    },
+    {
+      "path": "data/processed/chuyen_doi_phan_loai/tfidf_topics.npz",
+      "sha256": "48b7b9441966944e9839cd34247591250755438de28a00ce14af894869cfcc0a"
+    },
+    {
+      "path": "data/processed/chuyen_doi_phan_loai/tfidf_topics_features.csv",
+      "sha256": "6154e02cd77f83d214de3131d9f340a20d8fc17fd7d76ce498c17ced7231fb95"
+    },
+    {
+      "path": "data/processed/eda_report.csv",
+      "sha256": "4d19559995d2094febcaf9330ee2bb0f3bce52c9fbd5396494793974931e9600"
+    },
+    {
+      "path": "data/processed/feature_manifest.json",
+      "sha256": "3d7bb41835cbfd52afcf2c1b8122e6076fed0f31e8a8873c75f56e40ea321c98"
+    },
+    {
+      "path": "data/processed/github_clean.csv",
+      "sha256": "0600b7f1311f83528d09b3eabb5c2be5dc1551faaa7a9e8aa32423564b1902ec"
+    },
+    {
+      "path": "data/processed/github_features.csv",
+      "sha256": "764301a2fcb645c50157f4ec448e2e86da15eff43dbca244c8775871c4086cb4"
+    },
+    {
+      "path": "data/processed/numeric_quality_report.csv",
+      "sha256": "70d32efaa0cd15d1ef4c0404cacfb1274a55be0e69065c45a77565970e705d8a"
+    },
+    {
+      "path": "data/processed/preprocessing_manifest.json",
+      "sha256": "334c6da377dbd992c52a7cd70caeb2edaaa6f2ac725fa23e26c8dfd81e31df66"
+    },
+    {
+      "path": "data/raw/github_repos_chua_chuan_hoa_raw.csv",
+      "sha256": "57adc96ad4d44e0c18defad9ef444539255714881d75043de62f61df4c4d6c2e"
+    }
+  ]
+}

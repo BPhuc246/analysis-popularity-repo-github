@@ -1,0 +1,17 @@
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+data = df[['license_key', 'popularity']].copy()
+data['popularity'] = pd.to_numeric(data['popularity'], errors='coerce').replace([np.inf, -np.inf], np.nan)
+groups = (data.groupby('license_key', observed=True)['popularity']
+          .agg(['mean', 'size', 'count', 'median'])
+          .sort_values('size', ascending=False).head(10))
+labels = ['mit', 'apache-2.0', 'none', 'other', 'gpl-3.0', 'agpl-3.0', 'bsd-3-clause', 'cc0-1.0', 'gpl-2.0', 'mpl-2.0']  # Nhãn theo đúng thứ tự các nhóm đang hiển thị.
+fig, ax = plt.subplots(figsize=(8.4, 4.5), layout='constrained')
+ax.barh(range(len(groups)), groups['mean'], color='#26445D')
+ax.set_yticks(range(len(groups)), labels)
+ax.invert_yaxis()
+ax.set_xlabel('Popularity trung bình')
+# 'size': tổng repo của nhóm; 'count': số popularity hợp lệ.
+# Top 10 được chọn theo 'size', không chọn theo mean cao nhất.

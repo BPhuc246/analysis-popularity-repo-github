@@ -1,0 +1,31 @@
+2026-12-12 05:48:26.178 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-12 05:48:26.178 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-12 05:48:26.179 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-12 05:48:26.179 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+test_all_25_charts_have_explanation_and_executable_syntax (test_dashboard_demo.DataAndStatisticsTests.test_all_25_charts_have_explanation_and_executable_syntax) ... ok
+test_anova_matches_notebook_and_welch_matches_scipy (test_dashboard_demo.DataAndStatisticsTests.test_anova_matches_notebook_and_welch_matches_scipy) ... ok
+test_chart_denominators_and_cohort_counts (test_dashboard_demo.DataAndStatisticsTests.test_chart_denominators_and_cohort_counts) ... ok
+test_correlations_respect_pairwise_missing_values (test_dashboard_demo.DataAndStatisticsTests.test_correlations_respect_pairwise_missing_values) ... ok
+test_descriptive_matches_supplied_statistics (test_dashboard_demo.DataAndStatisticsTests.test_descriptive_matches_supplied_statistics) ... ok
+test_empty_and_small_samples_have_explicit_states (test_dashboard_demo.DataAndStatisticsTests.test_empty_and_small_samples_have_explicit_states) ... 2026-12-12 05:48:27.840 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+ok
+test_filter_does_not_rerank_target_or_hide_single_language (test_dashboard_demo.DataAndStatisticsTests.test_filter_does_not_rerank_target_or_hide_single_language) ... ok
+test_join_uses_repo_id_after_features_are_reordered (test_dashboard_demo.DataAndStatisticsTests.test_join_uses_repo_id_after_features_are_reordered) ... ok
+test_supplied_ids_and_target_are_preserved (test_dashboard_demo.DataAndStatisticsTests.test_supplied_ids_and_target_are_preserved) ... ok
+test_topic_counts_are_repo_coverage_with_correct_denominator (test_dashboard_demo.DataAndStatisticsTests.test_topic_counts_are_repo_coverage_with_correct_denominator) ... ok
+test_all_gallery_families_show_visible_syntax_without_opening_expanders (test_dashboard_demo.StreamlitInteractionTests.test_all_gallery_families_show_visible_syntax_without_opening_expanders) ... 2026-12-12 05:48:28.902 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_all_menu_sections_render_and_have_explanatory_content (test_dashboard_demo.StreamlitInteractionTests.test_all_menu_sections_render_and_have_explanatory_content) ... 2026-12-12 05:48:39.075 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_empty_and_singleton_filters_do_not_break_other_pages (test_dashboard_demo.StreamlitInteractionTests.test_empty_and_singleton_filters_do_not_break_other_pages) ... 2026-12-12 05:48:44.507 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_single_language_chart_empty_state_and_reset (test_dashboard_demo.StreamlitInteractionTests.test_single_language_chart_empty_state_and_reset) ... 2026-12-12 05:48:51.464 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_word_download_appears_only_for_existing_relative_report (test_dashboard_demo.StreamlitInteractionTests.test_word_download_appears_only_for_existing_relative_report) ... 2026-12-12 05:48:54.258 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-12 05:48:54.288 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 28.114s
+
+OK

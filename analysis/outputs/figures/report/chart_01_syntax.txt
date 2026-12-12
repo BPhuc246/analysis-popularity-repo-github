@@ -1,0 +1,14 @@
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+x = pd.to_numeric(df['popularity'], errors='coerce')
+x = x.replace([np.inf, -np.inf], np.nan).dropna()
+x_plot = x
+fig, ax = plt.subplots(figsize=(8.4, 4.5), layout='constrained')
+counts, edges, _ = ax.hist(x_plot, bins=40, color='#26445D', edgecolor='white')
+if len(x):
+    ax.axvline(float(x.median()), color='#147D80', linestyle='--', label='Trung vị')
+ax.set_xlabel('Mức độ phổ biến (popularity)')
+ax.set_ylabel('Số repository')
+ax.legend()

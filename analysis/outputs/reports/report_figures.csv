@@ -1,0 +1,37 @@
+﻿figure,title,file,source
+1,Độ thiếu khác nhau giữa các trường,outputs/figures/report/quality_missing.png,github_clean.csv; mỗi cột dùng cùng mẫu số n = 11.926.
+2,Cùng dữ liệu dung lượng trên thang gốc và log1p,outputs/figures/report/raw_log_size.png,github_features.csv kết hợp github_clean.csv theo repo_id; tập nền 11.926 repository.
+3,Ba thang chuẩn hóa của log1p(size_kb),outputs/figures/report/scaling.png,"data/processed/chuan_hoa/eda_numeric_*.csv; toàn mẫu, không lọc theo vị trí dòng."
+4,Mười topic có độ phủ lớn nhất,outputs/figures/report/topics_top10.png,"github_clean.csv:topics; đếm trực tiếp nhãn JSON, không dùng tổng trọng số TF-IDF."
+5,Độ phủ năm topic trong từng cohort,outputs/figures/report/topic_cohorts.png,"topics và created_at của clean; mẫu số riêng cho từng năm, chỉ mô tả tại snapshot."
+6,Token ngôn ngữ và mô tả thường gặp,outputs/figures/report/encoded_tokens.png,"chuyen_doi_phan_loai/tfidf_languages.npz và tfidf_description.npz, kèm tên đặc trưng; toàn mẫu."
+7,Độ mạnh và chiều của liên hệ thứ hạng,outputs/figures/report/correlation_rank.png,github_features.csv kết hợp github_clean.csv theo repo_id; tập nền 11.926 repository.
+8,Liên hệ giữa target và một số đặc trưng,outputs/figures/report/correlation_heatmap.png,github_features.csv kết hợp github_clean.csv theo repo_id; tập nền 11.926 repository.
+9,Phân phối popularity trong năm nhóm,outputs/figures/report/anova_boxplot.png,"github_features.csv; 5 nhóm primary_language đông nhất, n = 8.533; tập nền 11.926 repo. Unknown là nhóm thiếu thông tin."
+10,Lựa chọn số cụm trong dải đã thử,outputs/figures/report/cluster_selection.png,log1p + StandardScaler trên bốn đặc trưng; toàn mẫu.
+11,PCA dùng để quan sát nhãn K-means,outputs/figures/report/cluster_pca.png,PCA trên đúng ma trận bốn đặc trưng đã log1p + chuẩn hóa; không dùng target khi fit.
+12,Phân bố mức độ phổ biến,outputs/figures/report/chart_01.png,github_features.csv kết hợp github_clean.csv theo repo_id; tập nền 11.926 repository.
+13,Phân bố kích thước repository,outputs/figures/report/chart_02.png,github_features.csv kết hợp github_clean.csv theo repo_id; tập nền 11.926 repository.
+14,Phân bố số commit trong 90 ngày,outputs/figures/report/chart_03.png,github_features.csv kết hợp github_clean.csv theo repo_id; tập nền 11.926 repository.
+15,Phân bố tổng số commit,outputs/figures/report/chart_04.png,github_features.csv kết hợp github_clean.csv theo repo_id; tập nền 11.926 repository.
+16,Phân bố tuổi repository,outputs/figures/report/chart_05.png,github_features.csv kết hợp github_clean.csv theo repo_id; tập nền 11.926 repository.
+17,Kích thước và mức độ phổ biến,outputs/figures/report/chart_06.png,github_features.csv kết hợp github_clean.csv theo repo_id; tập nền 11.926 repository.
+18,Commit trong 90 ngày và mức độ phổ biến,outputs/figures/report/chart_07.png,github_features.csv kết hợp github_clean.csv theo repo_id; tập nền 11.926 repository.
+19,Tuổi repository và mức độ phổ biến,outputs/figures/report/chart_08.png,github_features.csv kết hợp github_clean.csv theo repo_id; tập nền 11.926 repository.
+20,Số chủ đề và mức độ phổ biến,outputs/figures/report/chart_09.png,github_features.csv kết hợp github_clean.csv theo repo_id; tập nền 11.926 repository.
+21,Người theo dõi và mức độ phổ biến,outputs/figures/report/chart_10.png,github_features.csv kết hợp github_clean.csv theo repo_id; tập nền 11.926 repository.
+22,Popularity trung bình theo ngôn ngữ,outputs/figures/report/chart_11.png,github_features.csv kết hợp github_clean.csv theo repo_id; tập nền 11.926 repository.
+23,Popularity trung bình theo giấy phép,outputs/figures/report/chart_12.png,github_features.csv kết hợp github_clean.csv theo repo_id; tập nền 11.926 repository.
+24,Popularity trung bình theo trạng thái Issues,outputs/figures/report/chart_13.png,github_features.csv kết hợp github_clean.csv theo repo_id; tập nền 11.926 repository.
+25,Popularity trung bình theo trạng thái Wiki,outputs/figures/report/chart_14.png,github_features.csv kết hợp github_clean.csv theo repo_id; tập nền 11.926 repository.
+26,Popularity trung bình theo README,outputs/figures/report/chart_15.png,github_features.csv kết hợp github_clean.csv theo repo_id; tập nền 11.926 repository.
+27,Cơ cấu repository theo ngôn ngữ,outputs/figures/report/chart_16.png,github_features.csv kết hợp github_clean.csv theo repo_id; tập nền 11.926 repository.
+28,Cơ cấu repository theo giấy phép,outputs/figures/report/chart_17.png,github_features.csv kết hợp github_clean.csv theo repo_id; tập nền 11.926 repository.
+29,Tỷ trọng repository bật Issues,outputs/figures/report/chart_18.png,github_features.csv kết hợp github_clean.csv theo repo_id; tập nền 11.926 repository.
+30,Tỷ trọng repository bật Wiki,outputs/figures/report/chart_19.png,github_features.csv kết hợp github_clean.csv theo repo_id; tập nền 11.926 repository.
+31,Tỷ trọng repository có README,outputs/figures/report/chart_20.png,github_features.csv kết hợp github_clean.csv theo repo_id; tập nền 11.926 repository.
+32,Số repository theo năm tạo,outputs/figures/report/chart_21.png,github_features.csv kết hợp github_clean.csv theo repo_id; tập nền 11.926 repository.
+33,Popularity trung vị theo năm tạo,outputs/figures/report/chart_22.png,github_features.csv kết hợp github_clean.csv theo repo_id; tập nền 11.926 repository.
+34,Stars trung vị theo năm tạo,outputs/figures/report/chart_23.png,github_features.csv kết hợp github_clean.csv theo repo_id; tập nền 11.926 repository.
+35,Số repository theo năm push cuối,outputs/figures/report/chart_24.png,github_features.csv kết hợp github_clean.csv theo repo_id; tập nền 11.926 repository.
+36,Popularity trung vị theo năm push cuối,outputs/figures/report/chart_25.png,github_features.csv kết hợp github_clean.csv theo repo_id; tập nền 11.926 repository.
